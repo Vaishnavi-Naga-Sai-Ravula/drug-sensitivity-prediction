@@ -405,7 +405,8 @@ class IeeeDocxBuilder:
 
     def _link_run(self, url: str, label: str | None = None, *, size_half_pt: int = 18, bold: bool = False) -> str:
         rid = self._add_hyperlink_rid(url)
-        txt = label or url
+        # Allow clean line breaks after slashes/hyphens in narrow IEEE columns without changing hyperlink target
+        txt = (label or url).replace("/", "/\u200b").replace("-", "-\u200b")
         rpr = [
             '<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>',
             f'<w:sz w:val="{size_half_pt}"/>',
@@ -422,16 +423,15 @@ class IeeeDocxBuilder:
         title: str,
         authors: list[tuple[str, str]],
         affiliation_lines: list[str],
-        urls: list[tuple[str, str]],
     ) -> None:
-        # Centered IEEE 22pt Bold Title
+        # Centered IEEE 21pt Bold Title
         self.blocks.append(
             f'<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="40" w:after="140" w:line="260" w:lineRule="auto"/></w:pPr>'
             f'{self._run(title, size_half_pt=42, bold=True)}</w:p>'
         )
 
         # Horizontal 5-column borderless author grid matching IDENTRA & OncoPath pattern
-        total_w = 10440  # Full single-column printable width (7.25 in)
+        total_w = 10440
         col_w = total_w // len(authors)
         grid = "".join(f'<w:gridCol w:w="{col_w}"/>' for _ in authors)
         cells = []
@@ -455,20 +455,11 @@ class IeeeDocxBuilder:
         self.blocks.append(author_tbl)
 
         for idx, line in enumerate(affiliation_lines):
+            after = 130 if idx == len(affiliation_lines) - 1 else 25
             self.blocks.append(
-                f'<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="{40 if idx == 0 else 0}" w:after="25"/></w:pPr>'
+                f'<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="{40 if idx == 0 else 0}" w:after="{after}"/></w:pPr>'
                 f'{self._run(line, size_half_pt=18, italic=(idx == 1))}</w:p>'
             )
-
-        url_parts = []
-        for idx, (lbl, url) in enumerate(urls):
-            if idx > 0:
-                url_parts.append(self._run("   |   ", size_half_pt=17))
-            url_parts.append(self._run(f"{lbl}: ", size_half_pt=17, bold=True))
-            url_parts.append(self._link_run(url, url, size_half_pt=17))
-        self.blocks.append(
-            f'<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="30" w:after="130"/></w:pPr>{"".join(url_parts)}</w:p>'
-        )
 
         # Continuous Section Break into IEEE 2-column body
         self.blocks.append(
@@ -480,15 +471,16 @@ class IeeeDocxBuilder:
         )
 
     def add_abstract(self, abstract_text: str, index_terms: str) -> None:
+        # Only the labels "Abstract—" and "Index Terms—" are bold italic; body text is regular (non-bold)
         self.blocks.append(
             f'<w:p><w:pPr><w:jc w:val="both"/><w:spacing w:before="40" w:after="80" w:line="228" w:lineRule="auto"/></w:pPr>'
             f'{self._run("Abstract—", size_half_pt=18, bold=True, italic=True)}'
-            f'{self._run(abstract_text, size_half_pt=18, bold=True)}</w:p>'
+            f'{self._run(abstract_text, size_half_pt=18, bold=False)}</w:p>'
         )
         self.blocks.append(
             f'<w:p><w:pPr><w:jc w:val="both"/><w:spacing w:before="0" w:after="140" w:line="228" w:lineRule="auto"/></w:pPr>'
             f'{self._run("Index Terms—", size_half_pt=18, bold=True, italic=True)}'
-            f'{self._run(index_terms, size_half_pt=18, bold=True)}</w:p>'
+            f'{self._run(index_terms, size_half_pt=18, bold=False)}</w:p>'
         )
 
     def add_h1(self, text: str) -> None:
@@ -592,16 +584,17 @@ class IeeeDocxBuilder:
             is_highlight = any(tag in row[0] for tag in ("BIOVYRA v8", "All", "Joint GDSC+CCLE"))
             fill = "EDF9F6" if is_highlight else ("F8FAFC" if r_idx % 2 == 1 else "FFFFFF")
             bot_border = '<w:bottom w:val="single" w:sz="8" w:color="1E293B"/>' if is_last else '<w:bottom w:val="single" w:sz="2" w:color="CBD5E1"/>'
+            keep_next = '<w:keepNext/>' if (not is_last or note is not None) else ''
             c_xml = []
             for c_idx, (val, w) in enumerate(zip(row, col_widths_twips)):
                 align = "left" if c_idx == 0 else "center"
                 c_xml.append(
                     f'<w:tc><w:tcPr><w:tcW w:w="{w}" w:type="dxa"/><w:shd w:val="clear" w:color="auto" w:fill="{fill}"/>'
                     f'<w:tcBorders><w:top w:val="none"/>{bot_border}<w:left w:val="none"/><w:right w:val="none"/></w:tcBorders></w:tcPr>'
-                    f'<w:p><w:pPr><w:jc w:val="{align}"/><w:spacing w:before="20" w:after="20"/></w:pPr>'
+                    f'<w:p><w:pPr><w:jc w:val="{align}"/>{keep_next}<w:spacing w:before="20" w:after="20"/></w:pPr>'
                     f'{self._run(val, size_half_pt=font_half_pt, bold=is_highlight)}</w:p></w:tc>'
                 )
-            tr_xml.append(f'<w:tr>{"".join(c_xml)}</w:tr>')
+            tr_xml.append(f'<w:tr><w:trPr><w:cantSplit/></w:trPr>{"".join(c_xml)}</w:tr>')
         tbl = (
             f'<w:tbl><w:tblPr><w:tblW w:w="{sum(col_widths_twips)}" w:type="dxa"/><w:jc w:val="center"/>'
             f'<w:tblCellMar><w:top w:w="25" w:type="dxa"/><w:left w:w="45" w:type="dxa"/><w:bottom w:w="25" w:type="dxa"/><w:right w:w="45" w:type="dxa"/></w:tblCellMar>'
@@ -624,7 +617,7 @@ class IeeeDocxBuilder:
                 parts.append(self._run(sep, size_half_pt=16))
                 parts.append(self._link_run(url, url, size_half_pt=16))
         self.blocks.append(
-            f'<w:p><w:pPr><w:jc w:val="both"/><w:ind w:left="260" w:hanging="260"/><w:spacing w:before="0" w:after="32" w:line="210" w:lineRule="auto"/></w:pPr>'
+            f'<w:p><w:pPr><w:jc w:val="left"/><w:ind w:left="260" w:hanging="260"/><w:spacing w:before="0" w:after="32" w:line="210" w:lineRule="auto"/></w:pPr>'
             f'{"".join(parts)}</w:p>'
         )
 
@@ -647,7 +640,10 @@ class IeeeDocxBuilder:
             'xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">'
             f'<w:body>{"".join(self.blocks)}{body_sect_pr}</w:body></w:document>'
         )
-        rels = ['<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>']
+        rels = [
+            '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>',
+            '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/>',
+        ]
         for rid, img_path in self.media:
             rels.append(f'<Relationship Id="{rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/{img_path.name}"/>')
         for rid, url in self.links:
@@ -667,14 +663,29 @@ class IeeeDocxBuilder:
             '<Default Extension="png" ContentType="image/png"/>'
             '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'
             '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>'
+            '<Override PartName="/word/settings.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml"/>'
             '</Types>'
+        )
+        # Modern Word (compatibilityMode=15) + auto-hyphenation eliminates wide word gaps and kerning artifacts
+        settings_xml = (
+            '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+            '<w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+            '<w:autoHyphenation/>'
+            '<w:hyphenationZone w:val="360"/>'
+            '<w:consecutiveHyphenLimit w:val="2"/>'
+            '<w:compat>'
+            '<w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="15"/>'
+            '<w:compatSetting w:name="overrideTableStyleFontSizeAndJustification" w:uri="http://schemas.microsoft.com/office/word" w:val="1"/>'
+            '<w:compatSetting w:name="enableOpenTypeFeatures" w:uri="http://schemas.microsoft.com/office/word" w:val="1"/>'
+            '</w:compat>'
+            '</w:settings>'
         )
         styles_xml = (
             '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
             '<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
             '<w:docDefaults><w:rPrDefault><w:rPr>'
             '<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>'
-            '<w:sz w:val="20"/><w:szCs w:val="20"/>'
+            '<w:sz w:val="20"/><w:szCs w:val="20"/><w:lang w:val="en-US"/>'
             '</w:rPr></w:rPrDefault></w:docDefaults>'
             '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style>'
             '</w:styles>'
@@ -685,6 +696,7 @@ class IeeeDocxBuilder:
             zf.writestr("word/document.xml", document_xml)
             zf.writestr("word/_rels/document.xml.rels", doc_rels_xml)
             zf.writestr("word/styles.xml", styles_xml)
+            zf.writestr("word/settings.xml", settings_xml)
             for _, img_path in self.media:
                 zf.write(img_path, arcname=f"word/media/{img_path.name}")
 
@@ -707,7 +719,7 @@ def build_paper() -> None:
 
     doc = IeeeDocxBuilder()
 
-    # Title & 5-Author Block (IDENTRA Pattern — exact requested author order)
+    # Title & 5-Author Block (Exact IDENTRA pattern — no URLs cluttering the title header)
     doc.add_title_block(
         title="BIOVYRA: An Explainable Pathway-Enriched Ensemble Platform for Cancer Drug Sensitivity Prediction",
         authors=[
@@ -721,21 +733,16 @@ def build_paper() -> None:
             "Keshav Memorial Engineering College, Uppal, Hyderabad, Telangana, India",
             "Affiliated to Osmania University, Hyderabad",
         ],
-        urls=[
-            ("Live Platform", LIVE_URL),
-            ("GitHub Repository", GITHUB_URL),
-        ],
     )
 
-    # Abstract & Index Terms (IDENTRA direct, factual academic style)
+    # Abstract & Index Terms (Clean prose — URLs placed in Section IV-C, Section V-I, and Reference [25], matching IDENTRA)
     doc.add_abstract(
         "PathDSP predicts cancer cell-line drug sensitivity by combining Morgan chemical fingerprints with cancer-pathway enrichment scores across drug targets, gene expression, somatic mutation, and copy-number variation, reporting 5×10-fold cross-validation R² = 0.92, RMSE = 0.35, MAE = 0.24, and PCC = 0.96 on GDSC [1]. "
         "Although effective as a regression baseline, reproducing a single feedforward network on the aligned 144-drug GDSC corpus (37,732 pairs) yields higher error (RMSE = 0.378–0.420), degrades sharply under cross-study transfer to CCLE's 8 μM-capped assays (MAE = 0.886), and leaves practical gaps in relative sensitivity grouping, uncertainty reporting, and interactive usability. "
         "Building directly on PathDSP's GDSC and CCLE datasets while integrating key biological methods from four complementary pathway studies—Wang et al. [21], Precily [22], PASO [23], and DeepCCDS [24]—this paper presents BIOVYRA, an end-to-end research benchmark and deployed web platform. "
         "Under PathDSP's exact 5×10-fold repeated cross-validation protocol (50 outer folds, zero leakage), the BIOVYRA v8 ensemble achieves RMSE = 0.3412 (improving on PathDSP's 0.35), MSE = 0.11645, MAE = 0.2515, R² = 0.9196, PCC = 0.9590, and Spearman ρ = 0.9385, with a sister-drug residual audit confirming saturation at GDSC's wet-lab assay noise floor. "
         "For external generalization, a source-calibrated Joint GDSC+CCLE neural network reduces unseen-cell CCLE MAE by 70.1% (0.8862 to 0.2647 across 96 completely unseen cell lines; PCC = 0.8598). "
-        "BIOVYRA pairs these models with drug-specific Q25–Q75 classification (73.08% 3-class OOF accuracy; 99.80% extreme-reversal safety), 30-pass Monte Carlo Dropout uncertainty summaries audited on held-out pairs, dual SHAP and Integrated Gradients explanations, cancer tissue/lineage keyword filtering, 144-drug wet-lab screening, 3D WebGL views, FastAPI endpoints, and PDF report export. "
-        "The live platform (" + LIVE_URL + ") and open-source repository (" + GITHUB_URL + ") are designed strictly as transparent computational oncology research tools rather than validated clinical treatment systems.",
+        "BIOVYRA pairs these models with drug-specific Q25–Q75 classification (73.08% 3-class OOF accuracy; 99.80% extreme-reversal safety), 30-pass Monte Carlo Dropout uncertainty summaries audited on held-out pairs, dual SHAP and Integrated Gradients explanations, cancer tissue/lineage keyword filtering, 144-drug wet-lab screening, 3D WebGL views, FastAPI endpoints, and PDF report export strictly as a transparent research decision-support tool rather than a validated clinical treatment system.",
         "drug sensitivity prediction, cancer pathways, ensemble learning, explainable AI, SHAP, Integrated Gradients, Monte Carlo dropout, uncertainty estimation, precision oncology, web application.",
     )
 
@@ -753,7 +760,7 @@ def build_paper() -> None:
         "At the same time, reviewing PathDSP alongside four complementary pathway studies—Wang et al. [21], Precily [22], PASO [23], and DeepCCDS [24]—reveals five practical limitations that still restrict day-to-day research use: (i) reproducing a single PathDSP FNN on the aligned 144-drug GDSC corpus yields RMSE between 0.378 and 0.420 rather than 0.35; (ii) direct transfer from GDSC to CCLE suffers severe assay-scale shift (MAE 0.886–0.930); (iii) continuous −log10(IC50) values are difficult to interpret without drug-specific relative thresholds and consistent z-score directions; (iv) deterministic predictions hide stochastic model variability and require empirical coverage checks; and (v) command-line scripts make it difficult for researchers to search by cancer tissue (such as skin or lung), rank candidate drugs for a cell line, or export auditable reports."
     )
     doc.add_p(
-        "To address these gaps cleanly without replacing PathDSP's GDSC and CCLE datasets, we developed BIOVYRA (live at " + LIVE_URL + "; source code at " + GITHUB_URL + "). Rather than proposing an unrelated predictor on separate corpora, BIOVYRA retains PathDSP's pathway foundation, integrates methodological advances from the four companion papers to resolve their respective flaws, and delivers a tested interactive platform. Specifically, this work makes five contributions:"
+        "To address these gaps cleanly without replacing PathDSP's GDSC and CCLE datasets, we developed BIOVYRA, an interactive web platform and reproducible research benchmark grounded in PathDSP [1]. Rather than proposing an unrelated predictor on separate corpora, BIOVYRA retains PathDSP's pathway foundation, integrates methodological advances from the four companion papers to resolve their respective flaws, and delivers a tested interactive platform. Specifically, this work makes five contributions:"
     )
     doc.add_numbered_item(
         1,
@@ -915,7 +922,7 @@ def build_paper() -> None:
 
     doc.add_h2("C. Full-Stack Interactive Web Platform")
     doc.add_p(
-        "To make pathway-based drug sensitivity analysis usable without writing code, we built BIOVYRA as a deployed web application and REST service (Fig. 4 and Table III). The live platform runs at " + LIVE_URL + ", with complete reproducible code, notebooks, and Docker packaging at " + GITHUB_URL + ". Its Python-native stack unites a seven-workspace Streamlit 1.65 interface (dark and light themes, embedded 3D WebGL scenes, PBKDF2-SHA256 SQLite WAL authentication with Member Access, Register Lab Profile, and Explore as Guest demo access) with a FastAPI microservice (api.py exposing /health/live, /health/ready, /v1/predict, and /v1/model-card)."
+        "To make pathway-based drug sensitivity analysis usable without writing code, we built BIOVYRA as a deployed web application and REST service (Fig. 4 and Table III). Its Python-native stack unites a seven-workspace Streamlit 1.65 interface (dark and light themes, embedded 3D WebGL scenes, PBKDF2-SHA256 SQLite WAL authentication with Member Access, Register Lab Profile, and Explore as Guest demo access) with a FastAPI microservice (api.py exposing /health/live, /health/ready, /v1/predict, and /v1/model-card). For full reproducibility, BIOVYRA is deployed live at " + LIVE_URL + ", and the complete source code, training notebooks, trained serving checkpoints, test suite, and verified v8 out-of-fold benchmarks are maintained openly at " + GITHUB_URL + " [25]."
     )
 
     doc.add_figure(
@@ -1047,7 +1054,7 @@ def build_paper() -> None:
         lead_bold="CLASSIFICATION VALIDATION. ",
     )
     doc.add_p(
-        "In live operation at " + LIVE_URL + ", BIOVYRA screens all 144 GDSC compounds for a cell line in ~250 ms (>500 pairs/s on CPU), filters 797 cell lines instantaneously by cancer tissue or keyword (e.g., 50 Skin/Melanoma lines on 'skin'), exports deterministic PDF/CSV bundles, persists SQLite histories, and passes all 122 automated tests.",
+        "In live operation, BIOVYRA screens all 144 GDSC compounds for a cell line in ~250 ms (>500 pairs/s on CPU), filters 797 cell lines instantaneously by cancer tissue or keyword (e.g., 50 Skin/Melanoma lines on 'skin'), exports deterministic PDF/CSV bundles, persists SQLite histories, and passes all 122 automated tests.",
         lead_bold="PRACTICAL IMPACT. ",
     )
 
@@ -1077,7 +1084,7 @@ def build_paper() -> None:
 
     doc.add_h2("G. Research questions for an evidence-based follow-up evaluation")
     doc.add_p(
-        "Five research questions structure our validation: RQ1 (Regression Equivalence & Gain) is verified by deterministic SHA-256 serving checks and 50-fold v1 → v8 progression (RMSE 0.4197 → 0.3412); RQ2 (Drug-Relative Classification Consistency) is verified across 37,732 OOF pairs (73.08% accuracy, 99.80% extreme-reversal safety); RQ3 (MC Dropout Error Association & Coverage) is verified on GDSC and CCLE holdouts (Spearman ρ = +0.2033; 56.30% uncalibrated vs. 91.86% calibrated coverage); RQ4 (Explanation Stability) is supported by exact 5-group Shapley enumeration and live IG-vs-SHAP agreement, with multi-seed perturbation stability planned next; and RQ5 (Web & API Reliability) is verified by 122 automated tests and live deployment at " + LIVE_URL + "."
+        "Five research questions structure our validation: RQ1 (Regression Equivalence & Gain) is verified by deterministic SHA-256 serving checks and 50-fold v1 → v8 progression (RMSE 0.4197 → 0.3412); RQ2 (Drug-Relative Classification Consistency) is verified across 37,732 OOF pairs (73.08% accuracy, 99.80% extreme-reversal safety); RQ3 (MC Dropout Error Association & Coverage) is verified on GDSC and CCLE holdouts (Spearman ρ = +0.2033; 56.30% uncalibrated vs. 91.86% calibrated coverage); RQ4 (Explanation Stability) is supported by exact 5-group Shapley enumeration and live IG-vs-SHAP agreement, with multi-seed perturbation stability planned next; and RQ5 (Web & API Reliability) is verified by 122 automated tests and live cloud deployment [25]."
     )
 
     doc.add_h2("H. Interpretation boundaries and responsible use")
@@ -1120,7 +1127,7 @@ def build_paper() -> None:
     # =========================================================================
     doc.add_h1("VII. CONCLUSION")
     doc.add_p(
-        "This paper presented BIOVYRA, an explainable pathway-enriched ensemble and interactive web platform extending PathDSP [1] with complementary biological methods from Wang et al. [21], Precily [22], PASO [23], and DeepCCDS [24]. Under PathDSP's exact 5×10-fold cross-validation across all 37,732 GDSC pairs, BIOVYRA v8 reaches RMSE = 0.3412 (improving on PathDSP's 0.35), MSE = 0.11645, MAE = 0.2515, R² = 0.9196, PCC = 0.9590, and Spearman ρ = 0.9385, with a sister-drug audit confirming saturation at GDSC's assay noise floor. Meanwhile, our Joint GDSC+CCLE adapted network cuts unseen-cell CCLE MAE by 70.1% (0.8862 to 0.2647 across 96 unseen cell lines), drug-specific Q25–Q75 classification achieves 73.08% 3-class accuracy with 99.80% extreme-reversal safety, and empirical MC Dropout audits quantify epistemic spread transparently. Deployed live at " + LIVE_URL + " and open-sourced at " + GITHUB_URL + " with 122 passing tests, BIOVYRA delivers an accurate, interpretable, and accessible workflow for computational oncology research."
+        "This paper presented BIOVYRA, an explainable pathway-enriched ensemble and interactive web platform extending PathDSP [1] with complementary biological methods from Wang et al. [21], Precily [22], PASO [23], and DeepCCDS [24]. Under PathDSP's exact 5×10-fold cross-validation across all 37,732 GDSC pairs, BIOVYRA v8 reaches RMSE = 0.3412 (improving on PathDSP's 0.35), MSE = 0.11645, MAE = 0.2515, R² = 0.9196, PCC = 0.9590, and Spearman ρ = 0.9385, with a sister-drug audit confirming saturation at GDSC's assay noise floor. Meanwhile, our Joint GDSC+CCLE adapted network cuts unseen-cell CCLE MAE by 70.1% (0.8862 to 0.2647 across 96 unseen cell lines), drug-specific Q25–Q75 classification achieves 73.08% 3-class accuracy with 99.80% extreme-reversal safety, and empirical MC Dropout audits quantify epistemic spread transparently. By pairing rigorous validation with an openly deployed web and API platform [25], BIOVYRA bridges the gap between offline pharmacogenomic benchmarks and practical computational oncology analysis."
     )
 
     # =========================================================================
