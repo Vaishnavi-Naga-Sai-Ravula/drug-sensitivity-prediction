@@ -3,6 +3,12 @@ import json
 from pathlib import Path
 import pandas as pd
 import streamlit as st
+from .cell_context import (
+    available_cancer_lineages,
+    cell_annotation,
+    cell_search_blob,
+    filter_cells_by_cancer,
+)
 from .data import CrossSourceDatasetView, normalize_id
 
 def apply_theme():
@@ -91,7 +97,7 @@ def catalogue_option_label(option):
     return str(option[1] if isinstance(option, tuple) else option)
 
 
-def searchable_catalogue_options(catalogues, query, kind):
+def searchable_catalogue_options(catalogues, query, kind, *, lineage='All', cancer_type='All'):
     if kind not in ('drug', 'cell'):
         raise ValueError("Catalogue kind must be 'drug' or 'cell'.")
     field = 'drug_ids' if kind == 'drug' else 'cell_ids'
@@ -103,6 +109,13 @@ def searchable_catalogue_options(catalogues, query, kind):
         for value in getattr(catalogues[source], field):
             display_value = str(value)
             options_by_id.setdefault(display_value.strip().casefold(), display_value)
+    if kind == 'cell':
+        return filter_cells_by_cancer(
+            options_by_id.values(),
+            lineage=lineage,
+            cancer_type=cancer_type,
+            query=query,
+        )
     return sorted(
         (value for value in options_by_id.values() if needle in value.casefold()),
         key=str.casefold,
@@ -144,12 +157,26 @@ def _search_results(container, options, kind):
     with show_col.popover('Show', use_container_width=True):
         st.caption(f'{len(options):,} matching options')
         if options:
-            st.dataframe(
-                pd.DataFrame({'Matching option': [catalogue_option_label(option) for option in options]}),
-                hide_index=True,
-                height=320,
-                width='stretch',
-            )
+            if kind == 'cell':
+                rows = []
+                for opt in options:
+                    cid = catalogue_option_label(opt)
+                    meta = cell_annotation(cid)
+                    rows.append({
+                        'Cell Line ID': cid,
+                        'Cell Name': meta.get('cell_line_name', 'Unavailable'),
+                        'Tissue / Lineage': meta.get('cancer_lineage', 'Unavailable'),
+                        'Cancer Type': meta.get('cancer_type', 'Unavailable'),
+                        'Subtype': meta.get('cancer_subtype', 'Unavailable'),
+                    })
+                st.dataframe(pd.DataFrame(rows), hide_index=True, height=320, width='stretch')
+            else:
+                st.dataframe(
+                    pd.DataFrame({'Matching option': [catalogue_option_label(option) for option in options]}),
+                    hide_index=True,
+                    height=320,
+                    width='stretch',
+                )
         else:
             st.write('No matches. Try a shorter search or clear the field.')
 
@@ -157,13 +184,24 @@ def _search_results(container, options, kind):
 def searchable_catalogue_pair(catalogues, prefix):
     left, right = st.columns(2)
     drug_query = left.text_input('Search drug name', key=f'{prefix}_drug_search', placeholder='Type all or part of a drug name…')
-    cell_query = right.text_input('Search cancer cell line', key=f'{prefix}_cell_search', placeholder='Type all or part of a cell-line name…')
+    cell_query = right.text_input(
+        'Search cancer cell line or tissue keyword',
+        key=f'{prefix}_cell_search',
+        placeholder='ID, name, or cancer keyword (e.g. skin, lung, melanoma, MCF-7)…',
+    )
+    all_cells = searchable_catalogue_options(catalogues, '', 'cell')
+    lineages = ['All cancer tissues'] + available_cancer_lineages(all_cells)
+    selected_lineage = right.selectbox(
+        'Filter by cancer tissue / lineage',
+        lineages,
+        key=f'{prefix}_cell_lineage',
+    )
     drugs = searchable_catalogue_options(catalogues, drug_query, 'drug')
-    cells = searchable_catalogue_options(catalogues, cell_query, 'cell')
+    cells = searchable_catalogue_options(catalogues, cell_query, 'cell', lineage=selected_lineage)
     _search_results(left, drugs, 'drug')
     _search_results(right, cells, 'cell')
     if not drugs or not cells:
-        st.info('No matching options for one or both searches. Try a shorter name or clear the search fields.')
+        st.info('No matching options for one or both searches. Try a shorter name, different tissue filter, or clear the search fields.')
     return drugs, cells
 
 

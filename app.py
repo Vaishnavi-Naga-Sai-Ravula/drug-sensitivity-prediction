@@ -241,15 +241,17 @@ elif page == "Predict":
         st.error(f"Prediction model or features are unavailable: {exc}")
         st.stop()
 
+    from pathdsp.cell_context import cell_display_label, show_cell_context
     drug_options, cell_options = searchable_catalogue_pair(catalogues, "predict_all")
     with st.form("pair_prediction"):
         c1, c2 = st.columns(2)
         drug = c1.selectbox("Drug", drug_options, key="predict_catalogue_drug")
         cell = c2.selectbox("Cancer cell line", cell_options, key="predict_catalogue_cell")
+        if cell:
+            c2.caption(f"Selected: **{cell_display_label(cell)}**")
         source, resolved_bundle = resolve_catalogue_pair(catalogues, drug, cell)
         pair_available = resolved_bundle is not None
         submitted = st.form_submit_button("Predict response", type="primary", disabled=not pair_available)
-    from pathdsp.cell_context import show_cell_context
     show_cell_context(cell)
     if pair_available:
         bundle = resolved_bundle

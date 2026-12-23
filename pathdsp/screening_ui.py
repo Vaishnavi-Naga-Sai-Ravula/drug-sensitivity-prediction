@@ -141,18 +141,49 @@ def render_wetlab_screening(bundle, cell: str) -> None:
         if not saved or saved[0] != key:
             return
         _, source, frame, latency_ms = saved
+        wf1, wf2 = st.columns([1.6, 1.4])
+        drug_kw = wf1.text_input(
+            "Filter compounds by drug name or target gene",
+            placeholder="e.g. EGFR, BRAF, BCL2, tinib, platin, Afatinib…",
+            key=f"wetlab_drug_kw_{bundle.name}",
+        ).strip()
+        tier_filter = wf2.selectbox(
+            "Filter by wet-lab priority tier",
+            [
+                "All tiers",
+                "Priority 1 · High Relative Sensitivity Candidate",
+                "Priority 2 · Intermediate Response Candidate",
+                "Lower Priority · Upper-Quartile / Resistant Trend",
+            ],
+            key=f"wetlab_tier_filter_{bundle.name}",
+        )
+        filtered = frame
+        if tier_filter != "All tiers":
+            filtered = filtered[filtered["wetlab_priority_tier"] == tier_filter]
+        if drug_kw:
+            tokens = [tok for tok in drug_kw.casefold().split() if tok]
+            search_cols = [c for c in ("drug", "biological_crosscheck_genes", "predicted_reference_quartile") if c in filtered.columns]
+            blob = filtered[search_cols].fillna("").astype(str).agg(" ".join, axis=1).str.casefold()
+            mask = pd.Series(True, index=filtered.index)
+            for tok in tokens:
+                mask &= blob.str.contains(tok, regex=False)
+            filtered = filtered[mask]
+        if filtered.empty:
+            st.info(f"No compounds match your active filter (`{drug_kw or 'any'}` / `{tier_filter}`). Try clearing one filter.")
+            return
+
         if sort_opt.startswith("Relative Sensitivity"):
-            view_frame = frame.sort_values(["predicted_ic50_zscore", "predicted_neglog10_ic50"], ascending=[True, False], na_position="last").reset_index(drop=True)
+            view_frame = filtered.sort_values(["predicted_ic50_zscore", "predicted_neglog10_ic50"], ascending=[True, False], na_position="last").reset_index(drop=True)
         elif sort_opt.startswith("Most Resistant"):
-            view_frame = frame.iloc[::-1].reset_index(drop=True)
+            view_frame = filtered.iloc[::-1].reset_index(drop=True)
         else:
-            view_frame = frame
+            view_frame = filtered.reset_index(drop=True)
         if top_n_opt != "All":
             view_frame = view_frame.head(int(top_n_opt))
-        p1_count = int(frame["wetlab_priority_tier"].str.startswith("Priority 1").sum())
+        p1_count = int(filtered["wetlab_priority_tier"].str.startswith("Priority 1").sum())
         throughput = len(frame) / max(latency_ms / 1000.0, 1e-4)
         k1, k2, k3, k4 = st.columns(4)
-        k1.metric("Compounds Screened", f"{len(frame):,}")
+        k1.metric("Matching Compounds", f"{len(filtered):,} / {len(frame):,}" if len(filtered) != len(frame) else f"{len(frame):,}")
         k2.metric("Real-Time Latency", f"{latency_ms:.0f} ms")
         k3.metric("Inference Throughput", f"{throughput:,.0f} pairs/s")
         k4.metric("Priority-1 Candidates", f"{p1_count:,}")
@@ -161,9 +192,9 @@ def render_wetlab_screening(bundle, cell: str) -> None:
         cell_label = f"{meta.get('cell_line_name') or cell} ({cell})"
         dark = st.session_state.get("dark_mode", False)
         from .oncology_3d import top_drugs_diverging_chart
-        show_chart(screening_landscape_3d(frame, cell_label, dark=dark), key="wetlab_screening_3d")
+        show_chart(screening_landscape_3d(filtered, cell_label, dark=dark), key="wetlab_screening_3d")
         st.caption("Drag in any direction to rotate or click ▶ Orbit 3D for smooth continuous 360° rotation. Higher positive Sensitivity Z-score (teal/emerald) marks stronger relative sensitivity on −log₁₀(IC50).")
-        show_chart(top_drugs_diverging_chart(frame, cell_label, dark=dark), key="wetlab_diverging_profile")
+        show_chart(top_drugs_diverging_chart(filtered, cell_label, dark=dark), key="wetlab_diverging_profile")
 
         display_cols = [
             "screening_rank",
@@ -194,11 +225,11 @@ def render_wetlab_screening(bundle, cell: str) -> None:
             hide_index=True,
             width="stretch",
         )
-        brief_md = _build_wetlab_brief_md(cell, source, frame, latency_ms)
+        brief_md = _build_wetlab_brief_md(cell, source, filtered, latency_ms)
         d1, d2 = st.columns(2)
         d1.download_button(
-            "Download full screening table (CSV)",
-            frame.to_csv(index=False),
+            f"Download screening table ({len(filtered):,} compounds · CSV)",
+            filtered.to_csv(index=False),
             f"biovyra_wetlab_screen_{cell}.csv",
             "text/csv",
             key=f"dl_wetlab_csv_{cell}",

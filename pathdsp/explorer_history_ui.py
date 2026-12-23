@@ -37,23 +37,29 @@ def _build_explorer_table(gdsc_meta: pd.DataFrame, gdsc_y: np.ndarray, ccle_meta
         ann = pd.read_csv(ann_path).fillna("")
         id_col = next((c for c in ("cell_id", "cell", "model_id") if c in ann.columns), ann.columns[0])
         name_col = next((c for c in ("cell_line_name", "name") if c in ann.columns), None)
+        lin_col = next((c for c in ("cancer_lineage", "lineage", "tissue") if c in ann.columns), None)
         type_col = next((c for c in ("cancer_type", "primary_disease", "tissue") if c in ann.columns), None)
         sub_col = next((c for c in ("cancer_subtype", "subtype") if c in ann.columns), None)
-        keep = [id_col] + [c for c in (name_col, type_col, sub_col) if c]
+        code_col = next((c for c in ("oncotree_code",) if c in ann.columns), None)
+        keep = [id_col] + list(dict.fromkeys(c for c in (name_col, lin_col, type_col, sub_col, code_col) if c))
         ann_sub = ann[keep].drop_duplicates(subset=[id_col]).copy()
         rename_map = {id_col: "cell"}
         if name_col:
             rename_map[name_col] = "cell_line_name"
-        if type_col:
+        if lin_col:
+            rename_map[lin_col] = "cancer_lineage"
+        if type_col and type_col != lin_col:
             rename_map[type_col] = "cancer_type"
         if sub_col:
             rename_map[sub_col] = "cancer_subtype"
+        if code_col:
+            rename_map[code_col] = "oncotree_code"
         ann_sub = ann_sub.rename(columns=rename_map)
         df = df.merge(ann_sub, on="cell", how="left")
-    for col in ("cell_line_name", "cancer_type", "cancer_subtype"):
+    for col in ("cell_line_name", "cancer_lineage", "cancer_type", "cancer_subtype", "oncotree_code"):
         if col not in df.columns:
             df[col] = "—"
-        df[col] = df[col].fillna("—").replace("", "—")
+        df[col] = df[col].fillna("—").replace({"": "—", "Unavailable": "—"})
     return df
 
 
@@ -62,7 +68,7 @@ def render_prediction_explorer(get_dataset) -> None:
     st.title("🧭 Prediction & Benchmark Explorer")
     st.caption(
         "Browse and filter all measured drug–cell pairs across GDSC (37,732) and CCLE (10,602) by drug, cell line, "
-        "cancer tissue type, or keyword — then launch any pair directly into Predict for live inference, MC Dropout, and SHAP."
+        "cancer tissue / lineage (e.g. Skin, Lung, Breast), disease type, or keyword — then launch any pair directly into Predict."
     )
     gdsc = get_dataset("GDSC")
     try:
@@ -76,34 +82,52 @@ def render_prediction_explorer(get_dataset) -> None:
         ccle.y if ccle is not None else None,
     )
 
-    f1, f2, f3, f4, f5 = st.columns([1.0, 1.35, 1.35, 1.35, 1.5])
+    f1, f2, f3 = st.columns([1.0, 1.4, 1.4])
     src_filter = f1.selectbox("Dataset", ["All", "GDSC", "CCLE"], key="exp_src_filter")
     drugs = ["All drugs"] + sorted(full["drug"].unique().tolist(), key=str.casefold)
-    cells = ["All cell lines"] + sorted(full["cell"].unique().tolist(), key=str.casefold)
-    tissues = ["All cancer types"] + sorted(
-        [t for t in full["cancer_type"].unique().tolist() if t and t != "—"], key=str.casefold
+    lineages = ["All cancer tissues"] + sorted(
+        [t for t in full["cancer_lineage"].unique().tolist() if t and t != "—"], key=str.casefold
     )
     drug_filter = f2.selectbox("Filter by drug", drugs, key="exp_drug_filter")
-    cell_filter = f3.selectbox("Filter by cell line", cells, key="exp_cell_filter")
-    tissue_filter = f4.selectbox("Filter by cancer type", tissues, key="exp_tissue_filter")
-    keyword = f5.text_input("Keyword search", placeholder="Drug, cell, cancer type…", key="exp_keyword").strip()
+    lineage_filter = f3.selectbox("Filter by cancer tissue / lineage", lineages, key="exp_lineage_filter")
+
+    g1, g2, g3 = st.columns([1.3, 1.3, 1.6])
+    scoped_for_types = full if lineage_filter == "All cancer tissues" else full[full["cancer_lineage"] == lineage_filter]
+    tissues = ["All cancer types"] + sorted(
+        [t for t in scoped_for_types["cancer_type"].unique().tolist() if t and t != "—"], key=str.casefold
+    )
+    cells = ["All cell lines"] + sorted(scoped_for_types["cell"].unique().tolist(), key=str.casefold)
+    tissue_filter = g1.selectbox("Filter by cancer disease type", tissues, key="exp_tissue_filter")
+    cell_filter = g2.selectbox("Filter by cell line", cells, key="exp_cell_filter")
+    keyword = g3.text_input(
+        "Keyword search (tissue, disease, subtype, cell, drug)",
+        placeholder="e.g. skin, melanoma, lung, breast, AML, Afatinib…",
+        key="exp_keyword",
+    ).strip()
 
     filtered = full
     if src_filter != "All":
         filtered = filtered[filtered["dataset"] == src_filter]
     if drug_filter != "All drugs":
         filtered = filtered[filtered["drug"] == drug_filter]
+    if lineage_filter != "All cancer tissues":
+        filtered = filtered[filtered["cancer_lineage"] == lineage_filter]
     if cell_filter != "All cell lines":
         filtered = filtered[filtered["cell"] == cell_filter]
     if tissue_filter != "All cancer types":
         filtered = filtered[filtered["cancer_type"] == tissue_filter]
     if keyword:
-        mask = (
-            filtered["drug"].str.contains(keyword, case=False, regex=False)
-            | filtered["cell"].str.contains(keyword, case=False, regex=False)
-            | filtered["cell_line_name"].str.contains(keyword, case=False, regex=False)
-            | filtered["cancer_type"].str.contains(keyword, case=False, regex=False)
+        tokens = [tok for tok in keyword.casefold().split() if tok]
+        blob = (
+            filtered[["drug", "cell", "cell_line_name", "cancer_lineage", "cancer_type", "cancer_subtype", "oncotree_code"]]
+            .fillna("")
+            .astype(str)
+            .agg(" ".join, axis=1)
+            .str.casefold()
         )
+        mask = pd.Series(True, index=filtered.index)
+        for tok in tokens:
+            mask &= blob.str.contains(tok, regex=False)
         filtered = filtered[mask]
 
     p1, p2, p3 = st.columns([1.2, 1.2, 2.2], vertical_alignment="bottom")
@@ -133,13 +157,14 @@ def render_prediction_explorer(get_dataset) -> None:
         return
 
     st.dataframe(
-        page_df[["dataset", "drug", "cell", "cell_line_name", "cancer_type", "measured_neglog10_ic50", "measured_ic50_uM"]].rename(
+        page_df[["dataset", "drug", "cell", "cell_line_name", "cancer_lineage", "cancer_type", "measured_neglog10_ic50", "measured_ic50_uM"]].rename(
             columns={
                 "dataset": "Dataset",
                 "drug": "Drug",
                 "cell": "Cell Line ID",
                 "cell_line_name": "Cell Name",
-                "cancer_type": "Cancer / Tissue Type",
+                "cancer_lineage": "Tissue / Lineage",
+                "cancer_type": "Cancer / Disease Type",
                 "measured_neglog10_ic50": "Measured −log10(IC50)",
                 "measured_ic50_uM": "Measured IC50 (µM*)",
             }
@@ -151,7 +176,7 @@ def render_prediction_explorer(get_dataset) -> None:
     # One-click launch into Predict
     st.markdown("#### ⚡ Quick Analyze in Prediction Lab")
     pair_labels = [
-        f"{row.drug}  ×  {row.cell}  ({row.cancer_type} · {row.dataset})"
+        f"{row.drug}  ×  {row.cell}  ({row.cancer_lineage} · {row.cancer_type} · {row.dataset})"
         for row in page_df.itertuples(index=False)
     ]
     a1, a2 = st.columns([3.2, 1.2], vertical_alignment="bottom")
@@ -161,6 +186,7 @@ def render_prediction_explorer(get_dataset) -> None:
     def _jump_to_predict() -> None:
         st.session_state["predict_all_drug_search"] = ""
         st.session_state["predict_all_cell_search"] = ""
+        st.session_state["predict_all_cell_lineage"] = "All cancer tissues"
         st.session_state["predict_catalogue_drug"] = str(chosen_row["drug"])
         st.session_state["predict_catalogue_cell"] = str(chosen_row["cell"])
         st.session_state["navigation"] = "Predict"

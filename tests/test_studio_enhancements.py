@@ -319,6 +319,82 @@ class StudioEnhancementTests(unittest.TestCase):
         gtest_btn.click().run()
         self.assertFalse(app.exception)
 
+    def test_cancer_tissue_lineage_and_keyword_filtering_across_studio(self):
+        from pathdsp.cell_context import (
+            available_cancer_lineages,
+            cell_annotation,
+            cell_display_label,
+            filter_cells_by_cancer,
+        )
+        from pathdsp.inference import dataset_resource
+
+        all_cells = sorted(set(dataset_resource("GDSC").cell_ids) | set(dataset_resource("CCLE").cell_ids))
+        lineages = available_cancer_lineages(all_cells)
+        self.assertIn("Skin", lineages)
+        self.assertIn("Lung", lineages)
+        self.assertIn("Breast", lineages)
+
+        skin_cells = filter_cells_by_cancer(all_cells, lineage="Skin")
+        self.assertGreaterEqual(len(skin_cells), 20)
+        self.assertIn("SIDM00003", skin_cells)
+        self.assertIn("ACH-000014", skin_cells)
+        self.assertNotIn("ACH-000012", skin_cells)  # Lung
+        for cid in skin_cells:
+            self.assertEqual(cell_annotation(cid)["cancer_lineage"], "Skin")
+
+        kw_skin = filter_cells_by_cancer(all_cells, query="skin")
+        self.assertIn("SIDM00003", kw_skin)
+        self.assertIn("ACH-000014", kw_skin)
+        self.assertIn("ACH-000019", filter_cells_by_cancer(all_cells, query="MCF-7"))
+        self.assertIn("Skin", cell_display_label("SIDM00003"))
+
+        # End-to-end UI verification in Predict, Cell-Line Ranking, and Explorer
+        app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=120)
+        app.session_state["intro_finished"] = True
+        app.run()
+        app.radio[0].set_value("Predict").run()
+        self.assertFalse(app.exception)
+
+        # Typing "skin" filters cell lines to skin cancers
+        app.text_input(key="predict_all_cell_search").set_value("skin").run()
+        self.assertFalse(app.exception)
+        opts_skin = list(app.selectbox(key="predict_catalogue_cell").options)
+        self.assertIn("SIDM00003", opts_skin)
+        self.assertNotIn("ACH-000012", opts_skin)
+
+        # Reset text search and use the Cancer Tissue / Lineage dropdown
+        app.text_input(key="predict_all_cell_search").set_value("").run()
+        app.selectbox(key="predict_all_cell_lineage").set_value("Skin").run()
+        self.assertFalse(app.exception)
+        opts_lin = list(app.selectbox(key="predict_catalogue_cell").options)
+        self.assertIn("SIDM00003", opts_lin)
+        self.assertTrue(all(cell_annotation(c)["cancer_lineage"] == "Skin" for c in opts_lin))
+
+        # Select Afatinib + SIDM00003 (GDSC), rank all cell lines, and filter ranked cohort to Skin
+        app.selectbox(key="predict_catalogue_drug").set_value("Afatinib")
+        app.selectbox(key="predict_catalogue_cell").set_value("SIDM00003")
+        next(b for b in app.button if b.label == "Predict response").click().run()
+        self.assertFalse(app.exception)
+        rank_btn = next(b for b in app.button if b.label == "Rank cell lines for selected drug")
+        rank_btn.click().run()
+        self.assertFalse(app.exception)
+        app.selectbox(key="cell_rank_tissue_GDSC").set_value("Skin").run()
+        self.assertFalse(app.exception)
+        ranked_out = [
+            v for v in app.session_state["workspace_outputs"].values()
+            if v.get("section") == "cell_ranking"
+        ][-1]["tables"]["cell_line_ranking"]
+        self.assertGreater(len(ranked_out), 5)
+        self.assertTrue(all(str(x) == "Skin" for x in ranked_out["cancer_lineage"]))
+
+        # Verify Explorer Tissue / Lineage & keyword "skin" filter
+        app.radio[0].set_value("Explorer").run()
+        self.assertFalse(app.exception)
+        app.selectbox(key="exp_lineage_filter").set_value("Skin").run()
+        self.assertFalse(app.exception)
+        app.text_input(key="exp_keyword").set_value("melanoma").run()
+        self.assertFalse(app.exception)
+
 
 if __name__ == "__main__":
     unittest.main()

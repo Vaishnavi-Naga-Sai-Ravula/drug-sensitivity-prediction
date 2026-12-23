@@ -6,7 +6,13 @@ import streamlit as st
 
 from .auth_store import save_analysis_record
 from .auth_ui import current_user
-from .cell_context import relative_response_label, show_cell_context
+from .cell_context import (
+    available_cancer_lineages,
+    cell_display_label,
+    filter_cells_by_cancer,
+    relative_response_label,
+    show_cell_context,
+)
 from .inference import dataset_resource, inference_model_version, predict_pairs, prepare_pair_context
 from .interactive import show_gallery
 from .pair_report import mc_stability_label, short_sensitivity_badge
@@ -213,20 +219,50 @@ def render_multi_cell_comparison(bundle, drug, reference_cell):
     with st.expander("🧬 Compare multiple cancer cell lines · same selected drug"):
         st.markdown(f"#### ⚖️ Multi-cell-line comparison for **{drug}** (with 30-pass MC stability)")
         st.caption(
-            "Select up to 10 cancer cell lines to compare predicted sensitivity, 30-pass MC Dropout spread, and measured "
-            "laboratory response side-by-side for the same compound."
+            "Filter by cancer tissue/lineage or keyword (e.g., Skin, Lung, Melanoma, Breast, MCF-7), then select up to "
+            "10 cancer cell lines to compare predicted sensitivity, 30-pass MC Dropout spread, and measured response side-by-side."
         )
-        available = sorted(
+        all_cells = sorted(
             set(dataset_resource("GDSC").cell_ids) | set(dataset_resource("CCLE").cell_ids),
             key=str.casefold,
         )
+        fc1, fc2, fc3 = st.columns([1.4, 1.8, 1.2], vertical_alignment="bottom")
+        tissue_opts = ["All cancer tissues"] + available_cancer_lineages(all_cells)
+        mc_tissue = fc1.selectbox(
+            "Filter by cancer tissue / lineage",
+            tissue_opts,
+            key=f"multi_cell_tissue_{bundle.name}",
+        )
+        mc_keyword = fc2.text_input(
+            "Filter cell lines by keyword",
+            placeholder="e.g. skin, melanoma, lung, breast, AML, MCF-7…",
+            key=f"multi_cell_keyword_{bundle.name}",
+        )
+        filtered_cells = filter_cells_by_cancer(all_cells, lineage=mc_tissue, query=mc_keyword)
         key = "compare_cells_" + bundle.name
+        if fc3.button(
+            f"Auto-pick top {min(10, len(filtered_cells))} matching",
+            disabled=not filtered_cells,
+            key=f"multi_cell_autopick_{bundle.name}",
+            use_container_width=True,
+        ):
+            st.session_state[key] = filtered_cells[:10]
+        st.caption(f"**{len(filtered_cells):,}** matching cancer cell lines available for selection.")
+        selectable = list(filtered_cells)
         if key in st.session_state:
-            st.session_state[key] = [v for v in st.session_state[key] if v in available][:10]
+            # Preserve any currently chosen IDs that are still valid so changing a filter doesn't crash Streamlit.
+            existing = [v for v in st.session_state[key] if v in all_cells][:10]
+            st.session_state[key] = existing
+            for v in existing:
+                if v not in selectable:
+                    selectable.append(v)
+        elif reference_cell in all_cells and reference_cell not in selectable:
+            selectable.insert(0, reference_cell)
         cells = st.multiselect(
             "Cancer cell lines to compare (up to 10)",
-            available,
-            default=[reference_cell] if (key not in st.session_state and reference_cell in available) else None,
+            selectable,
+            default=[reference_cell] if (key not in st.session_state and reference_cell in selectable) else None,
+            format_func=cell_display_label,
             max_selections=10,
             key=key,
         )
@@ -380,6 +416,22 @@ def render_cell_line_ranking(bundle, drug):
             ["Most Sensitive (Highest −log10 IC50)", "Most Resistant (Lowest −log10 IC50)"],
             key=f"cell_rank_dir_{bundle.name}",
         )
+        rf1, rf2 = st.columns([1.4, 1.8])
+        all_source_cells = sorted(
+            set(dataset_resource("GDSC").cell_ids) | set(dataset_resource("CCLE").cell_ids),
+            key=str.casefold,
+        )
+        rank_tissues = ["All cancer tissues"] + available_cancer_lineages(all_source_cells)
+        rank_tissue = rf1.selectbox(
+            "Filter ranked cell lines by cancer tissue / lineage",
+            rank_tissues,
+            key=f"cell_rank_tissue_{bundle.name}",
+        )
+        rank_kw = rf2.text_input(
+            "Filter ranked cell lines by cancer keyword",
+            placeholder="e.g. skin, melanoma, lung, breast, leukemia, LUAD…",
+            key=f"cell_rank_kw_{bundle.name}",
+        ).strip()
         revisions = tuple(inference_model_version(source) for source in ("GDSC", "CCLE"))
         key = (bundle.name, drug, revisions, "cell-ranking-v2")
         if st.button("Rank cell lines for selected drug"):
@@ -411,15 +463,49 @@ def render_cell_line_ranking(bundle, drug):
         from .interactive import show_chart
         from .oncology_3d import cancer_cohort_3d
         dark = st.session_state.get("dark_mode", False)
-        show_chart(cancer_cohort_3d(frame, drug, dark=dark), key=f"cancer_cohort_3d_{drug}")
+
+        filtered_frame = frame.copy()
+        if rank_tissue != "All cancer tissues" and "cancer_lineage" in filtered_frame.columns:
+            filtered_frame = filtered_frame[
+                filtered_frame["cancer_lineage"].astype(str).str.strip().str.casefold() == rank_tissue.casefold()
+            ]
+        if rank_kw:
+            tokens = [tok for tok in rank_kw.casefold().split() if tok]
+            search_cols = [c for c in ("cell", "cell_line_name", "cancer_lineage", "cancer_type", "cancer_subtype", "oncotree_code") if c in filtered_frame.columns]
+            blob = filtered_frame[search_cols].fillna("").astype(str).agg(" ".join, axis=1).str.casefold()
+            mask = pd.Series(True, index=filtered_frame.index)
+            for tok in tokens:
+                mask &= blob.str.contains(tok, regex=False)
+            filtered_frame = filtered_frame[mask]
+
+        is_filtered = (rank_tissue != "All cancer tissues") or bool(rank_kw)
+        if filtered_frame.empty:
+            st.info(
+                f"No supported {source} cell lines match your active filter (`{rank_tissue}` / `{rank_kw or 'any'}`). "
+                "Try another tissue or clear the keyword box."
+            )
+            return
+
+        filtered_frame = filtered_frame.reset_index(drop=True)
+        if is_filtered:
+            filtered_frame.insert(0, "cohort_rank", np.arange(1, len(filtered_frame) + 1))
+            filter_label = " · ".join(bit for bit in (rank_tissue if rank_tissue != "All cancer tissues" else "", f"keyword '{rank_kw}'" if rank_kw else "") if bit)
+            st.success(
+                f"Active cancer filter (**{filter_label}**): **{len(filtered_frame):,}** matching cell lines for **{drug}** "
+                f"(out of {len(frame):,} total {source} cell lines)."
+            )
+
+        show_chart(cancer_cohort_3d(filtered_frame, drug, dark=dark), key=f"cancer_cohort_3d_{drug}")
         st.caption("Interactive 3D Cancer-Lineage Cohort — click ▶ Orbit 3D to smoothly rotate across cancer tissues, or drag freely to inspect individual cell lines.")
-        view_df = frame if direction.startswith("Most Sensitive") else frame.iloc[::-1].reset_index(drop=True)
+        view_df = filtered_frame if direction.startswith("Most Sensitive") else filtered_frame.iloc[::-1].reset_index(drop=True)
         if top_opt != "All":
             view_df = view_df.head(int(top_opt))
         columns = [
+            *(["cohort_rank"] if is_filtered else []),
             "research_rank",
             "cell",
             "cell_line_name",
+            "cancer_lineage",
             "cancer_type",
             "cancer_subtype",
             "predicted_ic50_uM_assuming_source_unit",
@@ -430,12 +516,15 @@ def render_cell_line_ranking(bundle, drug):
             "observed_reference_quartile",
             "model_split",
         ]
+        present_cols = [c for c in columns if c in view_df.columns]
         st.dataframe(
-            view_df[columns].rename(
+            view_df[present_cols].rename(
                 columns={
-                    "research_rank": "Research rank",
+                    "cohort_rank": "Filtered cohort rank",
+                    "research_rank": "Overall rank" if is_filtered else "Research rank",
                     "cell": "Cell-line ID",
                     "cell_line_name": "Cell-line name",
+                    "cancer_lineage": "Tissue / lineage",
                     "cancer_type": "Cancer / disease type",
                     "cancer_subtype": "Subtype",
                     "predicted_ic50_uM_assuming_source_unit": "Predicted IC50 (µM assumed)",
@@ -451,18 +540,23 @@ def render_cell_line_ranking(bundle, drug):
             width="stretch",
         )
         st.caption(
-            f"Showing {len(view_df)} of {len(frame)} cell identifiers from {source}; all use the same drug and model route. "
+            f"Showing {len(view_df)} of {len(filtered_frame)} matching cell identifiers ({len(frame)} total in {source}); all use the same drug and model route. "
             "The table mixes fitting/validation/test scopes, explicitly labeled per row; it is not a new held-out performance evaluation."
+        )
+        dl_name = (
+            f"cell_line_ranking_{drug}_{rank_tissue.replace('/', '_').replace(' ', '_')}.csv"
+            if rank_tissue != "All cancer tissues"
+            else "cell_line_ranking.csv"
         )
         st.download_button(
             "Download cell-line ranking",
-            frame.to_csv(index=False),
-            "cell_line_ranking.csv",
+            filtered_frame.to_csv(index=False),
+            dl_name,
             "text/csv",
         )
         record_output(
             st.session_state,
             "cell_ranking",
-            {"cell_line_ranking": frame},
-            {"drug": drug, "source": source, "model_version": inference_model_version(source)},
+            {"cell_line_ranking": filtered_frame},
+            {"drug": drug, "source": source, "tissue_filter": rank_tissue, "keyword_filter": rank_kw, "model_version": inference_model_version(source)},
         )
