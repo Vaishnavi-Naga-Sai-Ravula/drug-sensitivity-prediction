@@ -320,7 +320,7 @@ def render_comparison_analysis(tables):
     grouped = tables.get('research_grouped_generalization')
     if grouped is not None:
         st.markdown('**Grouped unseen-drug and unseen-cell tests**')
-        st.dataframe(grouped[['protocol','fit_rows','test_rows','mae','mse','rmse','r2']], hide_index=True)
+        st.dataframe(grouped[['protocol','fit_rows','test_rows','mae','mse','rmse','r2']], hide_index=True, width='stretch')
     metrics = tables.get('research_mc_metric_comparison')
     if metrics is None:
         st.info('Run the source and dropout comparison script to generate the experiment.')

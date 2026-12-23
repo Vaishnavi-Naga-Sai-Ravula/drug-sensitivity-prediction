@@ -149,36 +149,49 @@ def resolve_catalogue_pair(catalogues, drug, cell):
     return None, None
 
 
-def _search_results(container, options, kind):
-    noun = 'drug' if kind == 'drug' else 'cell line'
-    plural = '' if len(options) == 1 else 's'
-    count_col, show_col = container.columns([4, 1])
-    count_col.caption(f'{len(options):,} matching {noun}{plural}')
-    with show_col.popover('Show', use_container_width=True):
-        st.caption(f'{len(options):,} matching options')
-        if options:
-            if kind == 'cell':
-                rows = []
-                for opt in options:
-                    cid = catalogue_option_label(opt)
-                    meta = cell_annotation(cid)
-                    rows.append({
-                        'Cell Line ID': cid,
-                        'Cell Name': meta.get('cell_line_name', 'Unavailable'),
-                        'Tissue / Lineage': meta.get('cancer_lineage', 'Unavailable'),
-                        'Cancer Type': meta.get('cancer_type', 'Unavailable'),
-                        'Subtype': meta.get('cancer_subtype', 'Unavailable'),
-                    })
-                st.dataframe(pd.DataFrame(rows), hide_index=True, height=320, width='stretch')
-            else:
-                st.dataframe(
-                    pd.DataFrame({'Matching option': [catalogue_option_label(option) for option in options]}),
-                    hide_index=True,
-                    height=320,
-                    width='stretch',
-                )
+def _render_matching_tables(drugs, cells, selected_lineage, cell_query):
+    """Render full-width, unclipped expandable tables of matching drugs and cancer cell lines."""
+    drug_label = f"📋 View matching drugs ({len(drugs):,})"
+    filter_bits = []
+    if selected_lineage and selected_lineage != 'All cancer tissues':
+        filter_bits.append(selected_lineage)
+    if cell_query.strip():
+        filter_bits.append(f'"{cell_query.strip()}"')
+    suffix = f" · {' / '.join(filter_bits)}" if filter_bits else ''
+    cell_label = f"🧬 View matching cancer cell lines ({len(cells):,}{suffix})"
+
+    with st.expander(cell_label, expanded=False):
+        if cells:
+            rows = []
+            for opt in cells:
+                cid = catalogue_option_label(opt)
+                meta = cell_annotation(cid)
+                rows.append({
+                    'Cell Line ID': cid,
+                    'Cell Name': meta.get('cell_line_name', 'Unavailable'),
+                    'Tissue / Lineage': meta.get('cancer_lineage', 'Unavailable'),
+                    'Cancer Type': meta.get('cancer_type', 'Unavailable'),
+                    'Subtype': meta.get('cancer_subtype', 'Unavailable'),
+                    'OncoTree': meta.get('oncotree_code', 'Unavailable'),
+                })
+            cell_df = pd.DataFrame(rows)
+            st.dataframe(cell_df, hide_index=True, height=min(420, 42 + 35 * len(cell_df)), width='stretch')
+            st.download_button(
+                f"Download matching cell lines ({len(cell_df):,} · CSV)",
+                cell_df.to_csv(index=False),
+                "biovyra_matching_cell_lines.csv",
+                "text/csv",
+                key="dl_matching_cells_csv",
+            )
         else:
-            st.write('No matches. Try a shorter search or clear the field.')
+            st.info('No matching cancer cell lines. Try a shorter keyword or switch Tissue / Lineage to All cancer tissues.')
+
+    with st.expander(drug_label, expanded=False):
+        if drugs:
+            drug_df = pd.DataFrame({'Matching Drug': [catalogue_option_label(option) for option in drugs]})
+            st.dataframe(drug_df, hide_index=True, height=min(360, 42 + 35 * len(drug_df)), width='stretch')
+        else:
+            st.info('No matching drugs. Try a shorter name or clear the drug search field.')
 
 
 def searchable_catalogue_pair(catalogues, prefix):
@@ -198,8 +211,9 @@ def searchable_catalogue_pair(catalogues, prefix):
     )
     drugs = searchable_catalogue_options(catalogues, drug_query, 'drug')
     cells = searchable_catalogue_options(catalogues, cell_query, 'cell', lineage=selected_lineage)
-    _search_results(left, drugs, 'drug')
-    _search_results(right, cells, 'cell')
+    left.caption(f"{len(drugs):,} matching drug{'' if len(drugs) == 1 else 's'}")
+    right.caption(f"{len(cells):,} matching cell line{'' if len(cells) == 1 else 's'}")
+    _render_matching_tables(drugs, cells, selected_lineage, cell_query)
     if not drugs or not cells:
         st.info('No matching options for one or both searches. Try a shorter name, different tissue filter, or clear the search fields.')
     return drugs, cells
