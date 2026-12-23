@@ -1,0 +1,8 @@
+{
+  "fit_pairs": 27166,
+  "validation_pairs": 3019,
+  "test_pairs": 7547,
+  "xgboost_weight": 0.36113637685775757,
+  "selected_tree_rounds": 730,
+  "scope": "Retrospective historical GDSC pair split, previously used for model comparisons."
+}

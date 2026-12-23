@@ -27,7 +27,7 @@ class InteractiveReportTests(unittest.TestCase):
         matrix=np.asarray(charts['saved_correlation_heatmap'].data[0].z)
         self.assertEqual(matrix.shape,(21,21))
         np.testing.assert_allclose(np.diag(matrix),1,atol=1e-6)
-        self.assertEqual(charts['ic50_concentration_scale'].layout.xaxis.type,'log')
+        self.assertNotIn('ic50_concentration_scale',charts)
 
     def test_evaluation_has_exactly_three_requested_graphs_but_report_keeps_all(self):
         visible=evaluation_charts(self.payload)
@@ -36,7 +36,7 @@ class InteractiveReportTests(unittest.TestCase):
         all_charts=build_charts(self.payload)
         self.assertGreater(len(all_charts),len(visible))
         self.assertIn('local_group_shap',all_charts)
-        self.assertIn('ic50_concentration_scale',all_charts)
+        self.assertNotIn('ic50_concentration_scale',all_charts)
         for name,count in [('gdsc_agreement_density_bins',7547),('ccle_agreement_density_bins',10602)]:
             self.assertEqual(self.payload['tables'][name]['pair_count'].sum(),count)
         for name in ('gdsc_agreement_density','ccle_agreement_density'):
@@ -52,9 +52,11 @@ class InteractiveReportTests(unittest.TestCase):
             self.assertIn(row.Table,tables)
             self.assertEqual(row.Rows,len(tables[row.Table]))
             self.assertIn(('download="'+row.Table+'.csv"').encode(),report)
-        self.assertIn(b'Complete Overview section text',report)
+        self.assertNotIn(('Overview '+chr(183)+' research workflow').encode(),report)
         self.assertIn(b'complete interpretation guide',report)
-        self.assertIn(b'Complete Methods scientific content',report)
+        self.assertNotIn(('Methods '+chr(183)+' scientific design').encode(),report)
+        self.assertNotIn(b'Metrics, audit evidence and reproducibility',report)
+        self.assertIn(b'Research validation findings',report)
 
     def test_offline_gallery_has_cursor_coordinates_and_safe_script_data(self):
         malicious='</script><script>alert("hover-test")</script>'

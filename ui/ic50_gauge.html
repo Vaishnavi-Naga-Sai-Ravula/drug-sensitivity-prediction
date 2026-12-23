@@ -1,0 +1,126 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+:root{--ink:#172f3e;--muted:#496775;--panel:#f8fcff;--line:#bfd4dc;--accent:#086d65}*{box-sizing:border-box}body{margin:0;background:transparent;font:14px system-ui;color:var(--ink)}body.dark{--ink:#e7f5f8;--muted:#adc5d0;--panel:#0a1928;--line:#284856;--accent:#b0f5d3}section{max-width:930px;margin:auto;border:1px solid var(--line);border-radius:25px;background:radial-gradient(ellipse at 50% 60%,#239b9420,transparent 65%),var(--panel);padding:22px 26px 18px;box-shadow:inset 0 1px #ffffff0a,0 18px 45px #00000010}.eyebrow{font:10px ui-monospace,monospace;letter-spacing:2.5px;color:var(--accent);display:flex;justify-content:space-between;gap:10px}.eyebrow span:last-child{color:var(--muted)}svg{width:100%;height:auto;max-height:295px;overflow:visible;display:block;margin-top:10px}text{fill:var(--muted);font:12px ui-monospace,monospace}.value{text-align:center;margin-top:-23px;position:relative}.value strong{font-size:clamp(30px,5vw,43px);font-weight:500;letter-spacing:-1.8px}.value span{font-size:16px;color:var(--muted);margin-left:6px}.value small{display:block;font-size:11px;letter-spacing:.5px;color:var(--muted);margin-top:4px}.direction{display:flex;justify-content:space-between;gap:20px;font-size:11px;color:var(--muted);margin:12px 8px}.notes{border-top:1px solid var(--line);padding-top:11px;font-size:11px;line-height:1.6;color:var(--muted);text-align:center}.notes b{color:var(--ink);font-weight:500}button{border:0;background:transparent;color:var(--accent);font:11px system-ui;cursor:pointer;padding:5px 8px;white-space:nowrap}button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}#outside{color:var(--ink)}@media(max-width:500px){section{padding:18px 14px}.eyebrow{font-size:8px;letter-spacing:1px}.value{margin-top:-9px}.direction{font-size:10px}.notes{font-size:10px}svg{margin-top:18px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}main section{width:100%;max-width:none;margin:0}#segments path,[data-arc]{cursor:help;outline:none}#segments path:focus-visible,[data-arc]:focus-visible{stroke-width:81}g:not(#segments){pointer-events:none}.segment-info{display:block;min-height:4.2em;margin:8px 0 10px;padding:7px 10px;border:1px solid var(--line);border-radius:9px;color:var(--ink);font-size:11px;line-height:1.4}.quartile-note{text-align:center;color:var(--muted);font-size:11px;line-height:1.6}.quartile-note strong{color:var(--ink)}@media(max-width:680px){main{grid-template-columns:1fr}}
+</style><body><section aria-label="Predicted IC50 response instrument"><div class="eyebrow"><span>RESPONSE INSTRUMENT / IC50</span><span id="scale-type"></span></div><svg viewBox="0 -38 760 393" role="group" aria-labelledby="gauge-title gauge-desc"><title id="gauge-title">Predicted IC50 on a descriptive four-color scale</title><desc id="gauge-desc"></desc><defs><linearGradient id="rim" x2="0" y2="1"><stop stop-color="#81a7b8" stop-opacity=".45"/><stop offset="1" stop-color="#153b4d" stop-opacity=".12"/></linearGradient><radialGradient id="hub"><stop stop-color="#d9e3e6"/><stop offset=".5" stop-color="#b6c3c9"/><stop offset="1" stop-color="#536a77"/></radialGradient><filter id="shadow"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-opacity=".35"/></filter><filter id="needle-shadow"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity=".5"/></filter></defs><path d="M80 310 A300 300 0 0 1 680 310" fill="none" stroke="url(#rim)" stroke-width="84"/><g id="segments" filter="url(#shadow)"></g><g id="ticks"></g><g id="observed"></g><g id="needle" filter="url(#needle-shadow)"><path d="M373 310 L380 110 L387 310 Z" fill="#030609" stroke="#b2c4ca" stroke-width="1.2"/><path d="M380 310 L380 125" stroke="#c7d5d9" stroke-opacity=".35" stroke-width="1"/></g><circle cx="380" cy="310" r="19" fill="#04131d" stroke="#9eb7c4" stroke-width="1.2"/><circle cx="380" cy="310" r="13" fill="url(#hub)"/></svg><div class="value" role="status" aria-live="polite"><strong id="value"></strong><span>μM</span><small id="transformed"></small></div><div class="direction"><span id="left-label"></span><span id="right-label" style="text-align:right"></span></div><output class="segment-info" id="response-segment-info" aria-live="polite"></output><div class="notes"><b id="reference"></b><div id="observed-note"></div><div id="outside"></div><div>Research scale. Source μM assumed.</div><button id="animate">Replay needle movement ↗</button></div></section><script>
+const c=/*CONFIG*/{};if(c.dark)document.body.classList.add('dark');const ns='http://www.w3.org/2000/svg',reduced=matchMedia('(prefers-reduced-motion: reduce)');let frame=0;
+function point(p,r){const a=Math.PI+p*Math.PI;return[380+r*Math.cos(a),310+r*Math.sin(a)]}
+function segment(a,b,color){const p=point(a,300),q=point(b,300),path=document.createElementNS(ns,'path');path.setAttribute('d','M'+p.join(' ')+' A300 300 0 0 1 '+q.join(' '));path.setAttribute('stroke',color);path.setAttribute('stroke-width',70);path.setAttribute('fill','none');document.querySelector('#segments').append(path);return path}
+const hasZ=c.reference_available&&Number.isFinite(c.zscore);
+const negMode=c.z_convention==='neglog10';
+const observedZ=hasZ&&c.observed!==null?((negMode?-1:1)*(c.observed-c.reference_mean)/((c.reference_high-c.reference_low)/4)):null;
+const extent=Math.max(2,Math.ceil(Math.abs(c.zscore||0)),Math.ceil(Math.abs(observedZ||0)));
+function describeArc(path, output, message){
+ const title=document.createElementNS(ns,'title');title.textContent=message;path.append(title);
+ path.setAttribute('tabindex','0');path.setAttribute('role','button');path.setAttribute('aria-label',message);
+ const show=()=>{output.textContent=message};
+ path.onpointerenter=show;path.onfocus=show;path.onclick=show;
+ path.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show()}};
+}
+function panelShare(values, test){
+ if(!values.length)return ' Fitting-panel share unavailable.';
+ const count=values.filter(test).length;
+ return ' Fitting-panel share: '+(100*count/values.length).toFixed(1)+'% ('+count+'/'+values.length+').';
+}
+const responseInfo=document.querySelector('#response-segment-info');
+responseInfo.textContent=hasZ?'Hover, tap or focus a segment for its Z range and fitting-panel share. Z = 0 is the same-drug mean.':'The fitting reference is unavailable for this drug.';
+if(hasZ){
+ const scores=c.reference_scores||[];
+ const bounds=[0,(extent-1)/(2*extent),.5,(extent+1)/(2*extent),1];
+ const bands=negMode?[
+  ['More relatively resistant',z=>z<-1,'Z < −1'],
+  ['Near mean · resistant side',z=>z<0&&z>=-1,'−1 ≤ Z < 0'],
+  ['Near mean · sensitive side',z=>z>0&&z<=1,'0 < Z ≤ +1'],
+  ['More relatively sensitive',z=>z>1,'Z > +1']
+ ]:[
+  ['More relatively resistant',z=>z>1,'Z > +1'],
+  ['Less relatively resistant',z=>z>0&&z<=1,'0 < Z ≤ +1'],
+  ['Less relatively sensitive',z=>z<0&&z>=-1,'−1 ≤ Z < 0'],
+  ['More relatively sensitive',z=>z<-1,'Z < −1']
+ ];
+ ['#ed3939','#ffb51b','#f0df24','#86e529'].forEach((color,i)=>{
+  const [label,test,range]=bands[i], gap=Math.min(.006,(bounds[i+1]-bounds[i])/4);
+  describeArc(segment(bounds[i]+gap,bounds[i+1]-gap,color),responseInfo,label+' · '+range+'.'+panelShare(scores,test)+' Clinical risk rate: unavailable.');
+ });
+}else{segment(.006,.994,'#5597aa')}
+document.querySelector('#scale-type').textContent=hasZ?(negMode?'SENSITIVITY Z-SCORE (−LOG₁₀ IC50)':'RELATIVE Z-SCORE'):'LOG CONCENTRATION · μM ASSUMED';
+document.querySelector('#left-label').textContent=hasZ?(negMode?'Relatively resistant · negative Z (−)':'Relatively resistant · positive Z'):'Higher concentration';
+document.querySelector('#right-label').textContent=hasZ?(negMode?'Relatively sensitive · positive Z (+)':'Relatively sensitive · negative Z'):'Lower concentration';
+function position(value){return hasZ?(negMode?(extent+value)/(2*extent):(extent-value)/(2*extent)):(c.high-value)/(c.high-c.low)}
+const ticks=hasZ?(negMode?[-extent,-1,0,1,extent]:[extent,1,0,-1,-extent]).filter((value,i)=>i===0||i===4||extent<=4||value===0).map(value=>[position(value),value]):
+ Array.from({length:5},(_,i)=>[i/4,(10**(c.high-i/4*(c.high-c.low))).toPrecision(2)]);
+for(const [at,value] of ticks){const [x,y]=point(at,353),t=document.createElementNS(ns,'text');t.setAttribute('x',x);t.setAttribute('y',Math.max(-28,y));t.setAttribute('text-anchor','middle');t.textContent=value;document.querySelector('#ticks').append(t)}
+if(c.observed!==null){const[x,y]=point(position(hasZ?observedZ:c.observed),252),dot=document.createElementNS(ns,'circle');dot.setAttribute('cx',x);dot.setAttribute('cy',y);dot.setAttribute('r',5);dot.setAttribute('fill','#62c6ff');dot.setAttribute('stroke','#061a28');dot.setAttribute('stroke-width',2);document.querySelector('#observed').append(dot)}
+const p=position(hasZ?c.zscore:c.value);document.querySelector('section').dataset.position=String(p);document.querySelector('section').dataset.logValue=String(c.value);document.querySelector('section').dataset.referenceLow=String(c.reference_low);document.querySelector('section').dataset.referenceHigh=String(c.reference_high);
+document.querySelector('#value').textContent=c.concentration.toPrecision(4);document.querySelector('#transformed').textContent='Predicted −log₁₀(IC50) = '+(-c.value).toFixed(3)+(c.zscore===null?'':'   /   z = '+Number(c.zscore).toFixed(3));
+document.querySelector('#reference').textContent=c.reference_available?'Relative to same-drug '+(c.reference_source||'GDSC fitting measurements')+' · zero is the mean':'Adaptive log concentration scale · drug-specific fitting reference unavailable';
+document.querySelector('#observed-note').textContent=c.observed===null?'No experimental observation is available.':'Blue dot: observed IC50 = '+(10**c.observed).toPrecision(4)+' μM';
+document.querySelector('#outside').textContent=c.outside_reference?'Outside the initial reference range; the displayed scale has expanded.':'';
+document.querySelector('#gauge-desc').textContent='Predicted IC50 '+c.concentration.toPrecision(4)+' micromolar. '+(hasZ?'Positive Z is left, zero is centered, and negative Z is right.':'Log concentration decreases from left to right.');
+function buildQuartileGauge(){
+ const primary=document.querySelector('section'), main=document.createElement('main');
+ primary.before(main);main.append(primary);
+ const panel=document.createElement('section');
+ panel.setAttribute('aria-label','Q25 and Q75 response gauge');
+ panel.innerHTML='<div class="eyebrow"><span>REFERENCE BANDS / Q25–Q75</span><span>SAME-DRUG FITTING PANEL</span></div>';
+ main.append(panel);
+ const q=c.quartiles;
+ if(!Number.isFinite(q.q25)||!Number.isFinite(q.q75)||q.q75<=q.q25){
+  const note=document.createElement('p');note.textContent='Distinct Q25 and Q75 cutoffs are unavailable for this drug.';panel.append(note);return;
+ }
+ const chart=document.createElementNS(ns,'svg');chart.setAttribute('viewBox','0 -38 760 393');
+ panel.append(chart);
+ function shape(tag,attrs){
+  const node=document.createElementNS(ns,tag);
+  for(const [key,value] of Object.entries(attrs))node.setAttribute(key,value);
+  chart.append(node);return node;
+ }
+ const padding=(q.q75-q.q25)*.35;
+ const hi=Math.max(q.q75+padding,c.value+padding,c.observed===null?q.q75:c.observed+padding);
+ const lo=Math.min(q.q25-padding,c.value-padding,c.observed===null?q.q25:c.observed-padding);
+ const locate=value=>(hi-value)/(hi-lo), marks=[0,locate(q.q75),locate(q.q25),1];
+ const value=document.createElement('div');value.className='value';
+ const band=document.createElement('small');band.textContent=q.band;value.append(band);panel.append(value);
+ const info=document.createElement('output');info.className='segment-info';info.setAttribute('aria-live','polite');
+ info.textContent='Hover, tap or focus a band for its bounds and fitting-panel share.';panel.append(info);
+ const labels=['Upper quartile · relative resistance','Intermediate','Lower quartile · relative sensitivity'];
+ const cut1=(10**q.q25).toPrecision(4),cut3=(10**q.q75).toPrecision(4);
+ const ranges=['IC50 > '+cut3,cut1+' ≤ IC50 ≤ '+cut3,'IC50 < '+cut1];
+ const tests=[x=>x>q.q75,x=>x>=q.q25&&x<=q.q75,x=>x<q.q25];
+ ['#ed6856','#e5b945','#74c950'].forEach((color,i)=>{
+  const gap=Math.min(.006,(marks[i+1]-marks[i])/4);
+  const a=point(marks[i]+gap,300),b=point(marks[i+1]-gap,300);
+  const arc=shape('path',{d:'M'+a.join(' ')+' A300 300 0 0 1 '+b.join(' '),fill:'none',stroke:color,'stroke-width':70,'data-arc':''});
+  describeArc(arc,info,labels[i]+' · '+ranges[i]+' μM (assumed).'+panelShare(c.reference_values||[],tests[i]));
+ });
+ for(const [label,at] of [['Q75',marks[1]],['Q25',marks[2]]]){
+  const [x,y]=point(at,360);shape('text',{x,y,'text-anchor':'middle'}).textContent=label;
+ }
+ if(c.observed!==null){
+  const [cx,cy]=point(locate(c.observed),252);
+  shape('circle',{cx,cy,r:6,fill:'#62c6ff',stroke:'#061a28','stroke-width':2,'pointer-events':'none'});
+ }
+ const needle=shape('path',{d:'M373 310 L380 110 L387 310 Z',fill:'#030609',stroke:'#b2c4ca','stroke-width':1.2,'pointer-events':'none'});
+ shape('circle',{cx:380,cy:310,r:18,fill:'#04131d',stroke:'#9eb7c4','stroke-width':1.2,'pointer-events':'none'});
+ shape('circle',{cx:380,cy:310,r:12,fill:'#7b95a3',stroke:'#c7d8e0','stroke-width':1,'pointer-events':'none'});
+ const qTarget=Math.max(0.03,Math.min(0.97,locate(c.value)));
+ const drawQ=v=>needle.setAttribute('transform','rotate('+(-90+180*v)+' 380 310)');
+ if(c.reduced||reduced.matches){drawQ(qTarget);}
+ else{
+  const t0=performance.now();
+  function stepQ(t){
+   const u=Math.min(1,(t-t0)/950);
+   drawQ(0.5+(qTarget-0.5)*(1-(1-u)**3));
+   if(u<1)requestAnimationFrame(stepQ);
+  }
+  requestAnimationFrame(stepQ);
+ }
+ const note=document.createElement('div');note.className='quartile-note';
+ note.textContent='Concentration Q25 '+cut1+' μM · Q75 '+cut3+' μM · '+q.count+' fitting responses. '+(c.observed===null?'No measured response for this pair.':'Blue dot: '+q.observed_band+'.');panel.append(note);
+}
+if(c.quartiles)buildQuartileGauge();
+const pClamped=Math.max(0.02,Math.min(0.98,p));
+const start=.5;
+function draw(v){document.querySelector('#needle').setAttribute('transform','rotate('+(-90+180*v)+' 380 310)')}
+function animate(){cancelAnimationFrame(frame);if(c.reduced||reduced.matches){draw(pClamped);return}const t0=performance.now();function step(t){const u=Math.min(1,(t-t0)/1100);draw(start+(pClamped-start)*(1-(1-u)**3));if(u<1)frame=requestAnimationFrame(step)}frame=requestAnimationFrame(step)}
+document.querySelector('#animate').onclick=animate;reduced.addEventListener('change',animate);window.addEventListener('pagehide',()=>cancelAnimationFrame(frame));animate();
+</script></body></html>

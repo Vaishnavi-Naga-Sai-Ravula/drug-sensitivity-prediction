@@ -85,6 +85,8 @@ The current single random-pair split is not equivalent to the paper's repeated v
 
 ## Practical scope and claims
 
+November 2026 future-scope update: add controlled raw genomic research ingestion (patient-specific clinical predictions remain gated), exact-ID Sanger tissue/cancer metadata refresh with versioned fallback, and out-of-fold XGBoost/FNN ensemble experiments. These are proposed directions, not enabled clinical features or demonstrated accuracy gains. Current full cancer names/subtypes are now included in ranking exports using the supplied DepMap metadata. See `docs/PAPER_COUNTS_TOOLS_AND_FUTURE_SCOPE.md` and the Methods/report coverage tables for current evidence. A 50-fit repeated-CV plan and isolated runner exist; zero fits in that plan have been trained, and exact historical raw-feature reproduction remains incomplete.
+
 The recommended feasible extension is phases 3–6, prioritizing double cold-start evaluation, evidence-aware RWR ablations, conformal intervals, and explanation stability. Drug-induced expression, Transformers/cross-attention, combination response, and multi-task prediction can be considered later; they require additional data and validation and should not be promised as part of the current implementation. These proposed changes may make the project more rigorous, but do not by themselves establish novelty across the literature.
 
 ## References

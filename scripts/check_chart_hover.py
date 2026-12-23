@@ -119,7 +119,8 @@ with sync_playwright() as p:
     result=coordinates(offline,offline.main_frame,'saved_correlation_heatmap',first,first)
     assert result['x']==first,result
     assert not external,external
-    assert offline.get_by_role('heading',name='Methods · scientific design',exact=True).count()==1
+    assert offline.get_by_role('heading',name='Methods · scientific design',exact=True).count()==0
+    assert offline.get_by_role('heading',name='Research validation findings',exact=True).count()==1
     assert offline.get_by_text('pip install -r requirements.txt',exact=True).count()==0
     offline.screenshot(path=str(OUT/'offline-coordinate-heatmap.png'))
     # The HTML itself contains complete CSVs, independent of the ZIP and preview length.

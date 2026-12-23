@@ -1,0 +1,26 @@
+{
+  "test_interface": {
+    "exit_code": 0
+  },
+  "test_model_release": {
+    "exit_code": 0
+  },
+  "test_operations": {
+    "exit_code": 0
+  },
+  "test_readiness": {
+    "exit_code": 0
+  },
+  "test_recovery": {
+    "exit_code": 0
+  },
+  "test_research": {
+    "exit_code": 0
+  },
+  "test_transformation": {
+    "exit_code": 0
+  },
+  "test_validation": {
+    "exit_code": 0
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "source": "CCLE",
+  "rows": 10602,
+  "features": 1031,
+  "target": "-log10(IC50)",
+  "input_archive_sha256": "4446efe2966a92089684f9b423d1c2cde7c99f3a2fe04d860682af0ac40b2129",
+  "npz_sha256": "3cf2845d7a7e3daa81c39f73caf4ae2d4dfabb002a03facd662eeb0711398b7d"
+}

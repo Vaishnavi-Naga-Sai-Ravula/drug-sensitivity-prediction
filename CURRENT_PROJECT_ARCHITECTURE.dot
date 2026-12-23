@@ -1,0 +1,21 @@
+digraph G {
+ graph [rankdir=LR,bgcolor="#f7fafc",label="Current PathDSP Lab - implemented research system / separately marked experiments",labelloc=t,fontsize=22,pad=.35,nodesep=.4,ranksep=.6];
+ node [shape=box,style="rounded,filled",fillcolor="#e3f2f2",color="#357985",fontname="Arial",fontsize=12];edge [color="#547582",fontname="Arial",fontsize=10];
+ user [label="BIOVYRA intro / Streamlit research UI\nDrug + cell selection and session history\nPrepared feature upload / optional FastAPI"];
+ data [label="Versioned prepared GDSC / CCLE bundle\nGDSC: 144 feature-ready drugs / 319 cell IDs\nCCLE: 23 feature-ready drugs / 478 cell IDs\n196 unique pathway labels; EXP has 187\n256 + 196 + 187 + 196 + 196 = 1,031 inputs"];
+ route [label="Feature validation + source routing\nSaved fitting-only preprocessing\nMissing observation does not block inference"];
+ gdsc [label="GDSC FNN checkpoint\nFixed pair fit / validation / holdout\nHistorical holdout reused"];
+ ccle [label="Joint GDSC+CCLE FNN checkpoint\nSource-specific transforms / target inversion\nOriginal cell split has cross-source identity exposure"];
+ pred [label="Deterministic negative-log10 IC50\nIC50 = 10^(-target), source microM assumed\nExisting prediction remains unchanged",fillcolor="#c8e9e5"];
+ obs [label="Independent exact-pair assay lookup\nMeasured value or explicitly unavailable"];
+ refs [label="Same-drug fitting reference\nRelative Z + additive Q25/Q75 bands\nGDSC first; labeled CCLE training fallback"];
+ explain [label="Group / feature SHAP\nTop 10 or 20 and per-pathway direction\nWaterfall + filters\nIntegrated Gradients + completeness check"];
+ mc [label="Optional 30-pass MC dropout\nPrivate model copy; separate mean / SD\nUncalibrated draw percentiles\nNo clinical trust badge"];
+ bio [label="Supporting biology / metadata\nExact-ID cancer type / subtype\nDGIdb + CRISPR cross-check\nNot drug-response confirmation"];
+ report [label="Comparison analysis / rankings / theme-aware plots\nOptional saved-test 3D error landscape\nDownloadable PDF + CSV + offline HTML\nFull evidence ZIP + glossary"];
+ research [label="OFFLINE RESEARCH EXPERIMENTS\nAll saved test pairs: deterministic vs 30 MC draws\nFresh GDSC-only and CCLE-only FNNs: linked cell splits\nValidation-selected blend; empirical interval coverage\nRepeated 5x10 CV runner: full plan pending",fillcolor="#fff0d4",style="rounded,filled,dashed"];
+ tools [label="Executable research tools\nExpression CSV + GMT to ssGSEA + provenance\nDiffRank + pathway U-test / effect size / FDR\nMutation / CNV gene-set pathway overlap + FDR\nSaved FNN / XGBoost / blend predictions\nExact-ID Sanger lookup with local fallback"];
+ future [label="NOT IMPLEMENTED AS CLINICAL FEATURES\nFull multimodal patient-to-IC50 pipeline\nIndependent live Sanger endpoint verification\nIndependent clinical / hosted production validation",fillcolor="#ffe8e3",style="rounded,filled,dashed"];
+ user -> tools;tools -> report;
+ user -> route;data -> route;route -> gdsc;route -> ccle;gdsc -> pred;ccle -> pred;data -> obs;pred -> refs;obs -> refs;pred -> explain;route -> mc;pred -> report;obs -> report;refs -> report;explain -> report;mc -> report;bio -> report;data -> research [style=dashed];research -> report [style=dashed];research -> future [style=dashed];
+}

@@ -1,0 +1,7 @@
+{
+  "source_sha256": "ce11aacc950944930cfdaf411caeca05a462f0fa94bfb7e936e70f309dc61319",
+  "hashes_verified": true,
+  "recovered_features_screen_passed": false,
+  "serving_changed": false,
+  "reason_for_extension": "Original input best epochs49,50,50; user now permits a larger budget; convergence test only."
+}

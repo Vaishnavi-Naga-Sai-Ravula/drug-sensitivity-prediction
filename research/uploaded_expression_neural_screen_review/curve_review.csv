@@ -1,0 +1,10 @@
+fit,epochs,best_epoch,best_rmse,last_lr
+fold1_original,50,49,0.3956595063209533,5e-05
+fold1_append_nine,50,45,0.4005822539329529,5e-05
+fold1_replace_expression,50,44,0.3963956534862518,2.5e-05
+fold2_original,50,50,0.4098937511444092,5e-05
+fold2_append_nine,50,48,0.4116139411926269,2.5e-05
+fold2_replace_expression,50,49,0.4155654013156891,5e-05
+fold3_original,50,50,0.3853414952754974,1.25e-05
+fold3_append_nine,50,45,0.3848730325698852,2.5e-05
+fold3_replace_expression,50,46,0.3934349715709686,5e-05

@@ -1,0 +1,6 @@
+Issue,Paper,Current
+Evaluation,5 repetitions of tenfold CV,"1 repetition(s), ten folds"
+Expression pathways,196 described,187
+Source provenance,Original historical inputs,Prepared input plus modern recovery alternatives; exact equivalence not established
+Model selection,Author implementation has protocol-specific choices,Inner-validation selected checkpoints/blends; historically reused data
+Training budget,Author code ceiling800 with stopping,Ceiling50 with stopping

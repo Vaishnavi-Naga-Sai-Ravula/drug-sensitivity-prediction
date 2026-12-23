@@ -1,0 +1,11 @@
+{
+  "mean_initial_rmse": 0.3969649175802867,
+  "mean_extended_rmse": 0.3965425988038381,
+  "mean_rmse_reduction": 0.0004223187764485677,
+  "material_validation_gain": false,
+  "outer_test_evaluated": false,
+  "published_targets_established": false,
+  "serving_promotion_approved": false,
+  "scope": "Continuation of three original-feature inner-validation models only, not outer-test/CV evaluation. Source remains intact. WEIGHTS-ONLY warm start; fresh AdamW lr0.00005 and fresh scheduler, patience12. Not exact optimizer resume.",
+  "next_step": "Confirm on matched outer evaluation only if material improvement; otherwise stop epoch extension."
+}

@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+:root{--ink:#0f2a3b;--muted:#48697a;--card:#f5fafc;--card-hi:#dff5f1;--stroke:#699ead;--accent:#0b7b73;--accent2:#2563ba}
+body{margin:0;font:13px Inter,system-ui,sans-serif;color:var(--ink);background:transparent}
+body.dark{--ink:#e9f5fb;--muted:#9ab7c7;--card:#10293b;--card-hi:#143d48;--stroke:#3a6a80;--accent:#67f3ca;--accent2:#70b7ff}
+svg{width:100%;height:275px;display:block}
+text{fill:var(--ink);font-family:Inter,system-ui,sans-serif}
+.sub{fill:var(--muted)}
+.node{fill:var(--card);stroke:var(--stroke);stroke-width:1.5;transition:all .25s ease}
+.active{fill:var(--card-hi);stroke:var(--accent);stroke-width:2.8;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--accent) 45%,transparent))}
+.flow{stroke:url(#flowgrad);stroke-width:2.6;stroke-dasharray:7 7;animation:move 2.4s linear infinite}
+@keyframes move{to{stroke-dashoffset:-56}}
+@media(prefers-reduced-motion:reduce){.flow{animation:none}}
+p{margin:2px 0 0;text-align:center;color:var(--muted);font-size:12px}
+</style><body><svg role="img" aria-label="PathDSP feature integration and neural network architecture" viewBox="0 0 1010 275"><defs><linearGradient id="flowgrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="var(--accent)"/><stop offset="100%" stop-color="var(--accent2)"/></linearGradient></defs></svg><p>Interactive architecture flow · upstream enrichment is precomputed; live inference applies saved scaling transforms.</p><script>
+const c=/*CONFIG*/{};
+if(c.dark)document.body.classList.add('dark');
+const svg=document.querySelector('svg'),ns='http://www.w3.org/2000/svg';
+function add(tag,attrs){let e=document.createElementNS(ns,tag);for(const[k,v]of Object.entries(attrs))e.setAttribute(k,v);svg.append(e);return e}
+c.stages.forEach((s,i)=>{
+ let x=16+i*141,y=78+Math.sin(i*.9)*26;
+ if(i<c.stages.length-1){
+  let nx=16+(i+1)*141,ny=78+Math.sin((i+1)*.9)*26;
+  add('path',{d:`M${x+126},${y+46} C${x+134},${y+46} ${nx-8},${ny+46} ${nx},${ny+46}`,fill:'none',class:'flow',style:c.reduced?'animation:none':''});
+ }
+ add('rect',{x,y,width:126,height:92,rx:16,class:'node'+(i===c.selected?' active':'')});
+ add('rect',{x:x+14,y:y+1,width:98,height:2.5,rx:2,fill:i===c.selected?'var(--accent)':'var(--stroke)',opacity:i===c.selected?'1':'0.45'});
+ let idx=add('text',{x:x+63,y:y+22,'text-anchor':'middle','font-size':9,'font-family':'ui-monospace,monospace',fill:'var(--accent)'});
+ idx.textContent='STAGE 0'+(i+1);
+ let t=add('text',{x:x+63,y:y+46,'text-anchor':'middle','font-size':12,'font-weight':600});
+ t.textContent=s.name;
+ let d=add('text',{x:x+63,y:y+70,'text-anchor':'middle','font-size':10.5,class:'sub'});
+ d.textContent=s.size;
+});
+</script></body></html>

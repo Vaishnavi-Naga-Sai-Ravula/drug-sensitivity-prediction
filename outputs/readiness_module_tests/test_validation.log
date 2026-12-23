@@ -1,0 +1,15 @@
+test_untracked_processed_data_cannot_override_bundle (tests.test_validation.BundledDataTests.test_untracked_processed_data_cannot_override_bundle) ... ok
+test_ccle_external_limitation_is_returned (tests.test_validation.InferenceTests.test_ccle_external_limitation_is_returned) ... ok
+test_csv_feature_order_matches_catalogue_prediction (tests.test_validation.InferenceTests.test_csv_feature_order_matches_catalogue_prediction) ... ok
+test_invalid_pair_and_batch_limits (tests.test_validation.InferenceTests.test_invalid_pair_and_batch_limits) ... ok
+test_prediction_is_independent_of_observation_lookup (tests.test_validation.InferenceTests.test_prediction_is_independent_of_observation_lookup) ... ok
+test_saved_model_roundtrip_keeps_predictions_and_manifest (tests.test_validation.InferenceTests.test_saved_model_roundtrip_keeps_predictions_and_manifest) ... ok
+test_scaler_and_artifact_corruption_fail_closed (tests.test_validation.InferenceTests.test_scaler_and_artifact_corruption_fail_closed) ... ok
+test_windows_line_endings_do_not_break_artifact_integrity (tests.test_validation.InferenceTests.test_windows_line_endings_do_not_break_artifact_integrity) ... ok
+test_blank_imputation_is_distinct_from_bad_text (tests.test_validation.UploadTests.test_blank_imputation_is_distinct_from_bad_text) ... ok
+test_malformed_batches_are_rejected (tests.test_validation.UploadTests.test_malformed_batches_are_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 13.209s
+
+OK

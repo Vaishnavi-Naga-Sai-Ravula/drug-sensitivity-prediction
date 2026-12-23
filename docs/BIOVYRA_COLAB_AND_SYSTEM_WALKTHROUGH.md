@@ -1,0 +1,69 @@
+# BIOVYRA training review and system walkthrough
+19 November 2026
+
+## What the supplied notebook demonstrates
+
+The notebook clones the author PathDSP repository, downloads Zenodo input.zip, creates an empty missing myPlotter module, patches NumPy np.Inf, runs FNN.py and inspects prediction/loss files saved on Google Drive. Recorded tenfold metrics are MSE 0.1817553, RMSE 0.4263277, R2 0.8745744, PCC 0.9353058 and subsequently MAE 0.3156. It later copies source into PathDSP_v2 and replaces Dropout(p=0.1) with Dropout(p=0.2). The supplied cells show the replacement succeeded; they do not show a subsequent training invocation or measured 0.2 results. Thus the claimed improvement cannot be verified from this attachment.
+
+The updated slides repeat the 0.426 baseline. Slide 11 lists MAE 0.3156 but retains a contradictory note saying MAE was unavailable. The signed response glossary is too strong: higher negative-log response means relatively more sensitive; positivity itself is not a universal classification boundary. The slide stack (React/Express/MongoDB) is not BIOVYRA's actual Streamlit implementation. Neither the notebook nor slides establishes calibrated clinical confidence. The linked Drive folder could not be retrieved through the web tool.
+
+Dropout 0.1 suppresses about 10% of layer activations during training; 0.2 suppresses about 20%. This changes regularization. It can improve overfitting or increase underfitting. A deterministic eval call disables dropout: editing the probability of an already trained model does not by itself change its deterministic output. Retraining is required to test training dropout. MC inference deliberately activates dropout for repeated draws; changing its probability without retraining changes the uncertainty experiment and is not evidence of a better trained model.
+
+## New experiment deliverables
+
+- notebooks/BIOVYRA_Dropout_Comparison_Colab.ipynb: self-contained Colab notebook with upload, own-Drive results, controlled training, curves and result ZIP.
+- scripts/export_colab_data.py: exports the actual prepared GDSC or CCLE feature dataset with IDs, target, ordered feature names and source/data hashes. It exports no serving weights.
+- scripts/dropout_experiment.py: portable CPU/GPU runner, rates 0.1/0.2, seeds 42/43/44, approximate 70/10/20 fit/validation/test, fresh training, fit-only preprocessing, validation early stopping and selection, saved checkpoints, individual test predictions and MC diagnostics.
+- tests/test_dropout_experiment.py: group exclusion and identical initial weights/eval behavior checks.
+
+This compares BIOVYRA's controlled recipe. It does not reproduce all author data processing or exact historical CV. Pair splitting permits known drugs and cells in multiple partitions by design. Drug/cell modes exclude the selected IDs across both split stages, but hold out groups rather than one entity at a time. Cross-source biological identity resolution is a separate experiment. The historical data is already used in project development.
+
+## How to run
+
+Open the notebook in Colab, choose a GPU runtime, run cells in order, mount your Drive, and upload outputs/colab_data/GDSC.npz (or generate it with the export script). The experiment writes into a unique BIOVYRA_experiments folder in your Drive. Training can take substantial time; no duration or improvement is promised. Run separately with SPLIT='drug' and 'cell', then separately export and investigate CCLE. Those are distinct protocols, not interchangeable numbers.
+
+Check validation_metrics.csv first. The chosen rate is recorded in protocol.json before test evaluation. test_summary.csv gives mean/SD across runs; test_metrics.csv gives each run. p*_pairs.csv gives measured and deterministic/MC outputs, absolute errors, MC SD and approximate normal bands. dropout_paired_seed*.csv compares both dropout models on identical rows. Positive error_reduction_p02 means 0.2 had less deterministic error for that pair. All pairs, including worse ones, are retained. The mean MC band coverage and width must be interpreted together; narrower alone does not mean reliable.
+
+No remote Colab training is launched simply by creating a notebook. The new experiment results are pending until the notebook runs. Standalone checkpoints are candidates, not serving packages. Integration requires matching architecture/dropout, feature schema, preprocessing, target transforms, source routing, metadata, hashes and explanation behavior. Existing loading code assumes dropout 0.1, so a new 0.2 model must carry and load its probability explicitly before MC inference. Do not copy only the .pt file over the current model.
+
+## Backend, in execution order
+
+1. app.py starts the Streamlit application. It configures navigation, theme and introductory video. Cached resource functions load data and models without rebuilding them for every widget interaction. Session state retains selections and generated outputs for the browser session.
+2. pathdsp/data.py reads app_data/pathdsp_core.zip. It assembles response tables and five prepared feature groups: CHEM 256, DGNet 196, EXP 187, MUT-Net 196, CNV-Net 196 = 1,031 features. These are ordered numeric arrays. A drug name alone cannot generate missing features.
+3. Identifier validation resolves the selected drug/cell against available catalogues. Dataset/source routing decides which prepared vectors and model route are applicable. Missing response measurements are not synthesized. Feature availability and measured-response availability are different checks.
+4. pathdsp/inference.py loads saved PyTorch weights and metadata. The separate joint CCLE candidate checks package hashes and uses its own preprocessing/response inversion. Mixed-source predictions are exploratory. A trained-on-GDSC external-CCLE experiment differs from a joint model's CCLE test.
+5. pathdsp/model.py defines the FNN: 1,031 -> 1,000 -> 800 -> 500 -> 100 -> 1, ELU activations and dropout 0.1 after the four hidden layers. Linear weights learn combinations; ELU adds nonlinear responses; dropout regularizes training. Ordinary inference uses eval mode.
+6. Preprocessing imputes invalid/missing numeric inputs using saved fit medians, subtracts saved fit means and divides by saved fit SD. The same feature order and transforms used for training must be used for prediction. The joint candidate also reverses its source/drug target scaling.
+7. A forward pass returns y=-log10(IC50). Concentration is 10^(-y), in the source concentration unit. A label of micromolar requires verified source units. Higher y means a lower required concentration; its positive/negative sign alone is not a sensitivity class.
+8. Existing assays are looked up for the chosen pair. If present, error is computed against that measurement. Without an assay, the app can make an estimate from features but cannot report a measured accuracy for that pair.
+9. pathdsp/ic50.py builds same-drug fitting-reference statistics. Model-target Z=(y-mean_y)/SD_y; the concentration/log-concentration Z shown in the response instrument is its negative. The fitting panel supplies Q25/Q75 even when the selected pair has no assay. Without a valid drug reference panel, thresholds are unavailable. Source fallback is labeled.
+10. Quartile classification uses the selected scale. On negative log response: below Q25 relatively resistant, between Q25 and Q75 middle, above Q75 relatively sensitive. On concentration the directions reverse. These are relative research bands, not treatment thresholds. Back-transformed log cut points should not be confused with raw-concentration linear quantiles.
+11. SHAP attributes differences from its reference to feature groups or individual features. Group SHAP and approximate feature Gradient SHAP are different calculations. Top10/top20 are display selections; the model still reads all features. Positive target contribution shifts toward lower concentration, not proof of a biological cause.
+12. pathdsp/paper_extensions.py optionally calculates Integrated Gradients against the standardized zero reference. It integrates gradients and reports a completeness residual. A small residual verifies the numerical attribution sum for that reference; it does not validate the prediction's biology or accuracy.
+13. Optional MC dropout uses repeated stochastic passes on a separate model copy. It reports mean, SD and variability ranges; the standard display is not automatically replaced. mean +/-1.96*SD is an approximate draw-spread band, not guaranteed predictive coverage. Observed held-out response inclusion measures empirical coverage; whether SD itself falls inside a response interval is not a valid accuracy test.
+14. Training runs separately from ordinary predictions. Optimizer steps update weights on fit rows; validation controls early stopping; test rows estimate final generalization. Changing a UI selector does not retrain the model. Metrics compare predictions with measured responses, not with another model's prediction as ground truth.
+15. pathdsp/evaluation.py and evaluation_ui.py assemble saved cohorts, metric comparisons, per-pair errors and evidence. MAE averages absolute error; MSE averages squared error; RMSE restores target units while weighting large errors; R2 compares with the cohort mean; correlation measures association. They answer different questions.
+16. pathdsp/pdf_report.py and report/evidence modules turn selected results into PDF, HTML, CSV and ZIP downloads. Report contents reflect model and input provenance. Model SHA-256 is a file fingerprint; model SHAP is an explanation method. They are separate terms.
+17. api.py optionally exposes FastAPI validated prediction requests, health and model information endpoints. It is distinct from the Streamlit UI. Limits, deployment configuration and container setup help operate a research service; they do not establish clinical or hosted capacity.
+
+## Interface, section by section
+
+The BIOVYRA intro video is served before the workspace; replay and reduced-motion preferences control presentation. The header and navigation select Overview, Predict, Evaluation, Explainability or Methods & deploy. Theme CSS changes backgrounds/text, and custom visual components receive their own theme values. Recent broad light-mode scrolling changes still need completed browser verification.
+
+Overview introduces available inputs, response interpretation and evidence exports. 'Select a drug and cell line' leads into selection. The molecular scenes and animation introduce the topic visually; they are not new experimental observations or model computation.
+
+Predict selects the dataset/source, drug and cell line and prepares a feature vector. Submit runs inference. The response gauge shows concentration and a labeled relative Z convention. The adjacent quartile gauge shows the drug-specific reference bands. Hover/tap segments explain the relative region and fitting-panel share; those shares are not patient risk probabilities. The Q25/Q75 section below supplies explanations and downloadable thresholds without displaying the old full table. Available observed response and error remain separate from the estimate. Session history lists recent successful predictions and can be downloaded or cleared.
+
+Evaluation displays saved cohort performance, predictions versus measured values, error distributions, source comparisons and deterministic versus MC results. Inspect cohort labels and membership before comparing scores. A plot may be 3D for exploration, but quantitative claims come from its underlying rows and metrics. Explicit +/- controls adjust supported charts and scenes. PDF/CSV/evidence ZIP downloads retain comparison data and methods.
+
+Explainability shows feature-group and individual-feature contributions, top10/top20 controls, pathway context and optional Integrated Gradients. Drug-gene evidence is an association source, not a causal pathway experiment. Explainability is about the model's dependence on its inputs; it cannot certify drug efficacy.
+
+Methods & deploy documents feature sources, transforms, training, limitations and optional serving. Research tools can turn uploaded expression into ssGSEA, explore mutation/CNV gene sets, inspect the offline FNN/XGBoost candidate, retrieve tissue metadata, and compare DiffRank/Mann-Whitney pathway methods with effect sizes/FDR. Uploading a new pathway-score table does not automatically retrain or make it compatible with the existing 1,031-feature model.
+
+## What is still required
+
+Complete the actual new dropout training and inspect its saved evidence. Full repeated tenfold CV, exhaustive LODO/LOCO, exact historical input reproduction, all original ablations/baselines, robust independent assay/unit/identity checks and calibrated prospective uncertainty remain separate requirements. The current project has useful research functionality and recorded local performance; it is not proven clinical prediction software. Do not assert every pair improved or paper scores were exceeded. The manuscript remains deferred as requested.
+
+## Verification completed for this delivery
+
+Exported actual GDSC 37,732-row and CCLE 10,602-row datasets, each with 1,031 ordered features and SHA-256 manifests. Two focused unit checks passed. A 160-row actual-GDSC subset, one epoch, one seed and two MC draws completed the whole runner for both dropout rates and generated metrics, candidate weights, preprocessing, membership, paired comparisons and the completion manifest. These deliberately small settings verify plumbing only and must not be cited as performance results. All non-magic notebook Python cells parsed. Colab execution, GPU behavior and the full multi-seed results remain pending. No application weights, source routing or theme files were changed in this delivery.

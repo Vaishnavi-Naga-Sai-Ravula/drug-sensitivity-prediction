@@ -1,0 +1,12 @@
+{
+  "source": "Supplied Model.csv; DepMap model annotations, version not independently verified",
+  "source_sha256": "ea4e0b2a3bc806f81df62689a5ae75f1a100135727a3d7b8a4c7ccc8815183f8",
+  "packaged_sha256": "df9fe0ee37b1e9933fa7f4796839e9a244fc9eef3eba762b74f21f98bb7bc6a5",
+  "matching": "Exact ACH ModelID or SIDM SangerModelID only; conflicting annotations withheld",
+  "rows": 797,
+  "status_counts": {
+    "Exact supplied identifier match": 795,
+    "No exact supplied identifier match": 2
+  },
+  "interpretation": "Cell-line origin/disease annotations, not drug indications or patient diagnoses. No patient/donor fields packaged."
+}

@@ -1,0 +1,10 @@
+{
+  "archive_sha256": "5e160f4af1d0ca6cbfd8ebfa8be04f8d53f98a61db3b0817e3f76188d1a85435",
+  "completed_epochs": 50,
+  "best_epoch": 41,
+  "completion_hashes_verified": true,
+  "prediction_metrics_recomputed": true,
+  "test_rmse_increase_percent": 3.711633470788489,
+  "serving_model_replaced": false,
+  "conclusion": "Budget-limited author-inspired recipe did not improve prior controlled AdamW/0.1 holdout; do not promote. Multi-setting changes prevent attributing degradation to any one component."
+}

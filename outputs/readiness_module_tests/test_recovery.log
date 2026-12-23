@@ -1,0 +1,8 @@
+test_restore_preserves_original_bundle_before_replacing (tests.test_recovery.RecoveryTests.test_restore_preserves_original_bundle_before_replacing) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.208s
+
+OK
+Preserved local artifacts: C:\Users\vaish\AppData\Local\Temp\tmpeayqigi7\.local_backups\artifacts-20261109T134719820960Z.zip
+Restored the complete bundle from the current local Git commit. Restart Streamlit.

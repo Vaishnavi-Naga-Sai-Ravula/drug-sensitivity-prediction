@@ -1,0 +1,8 @@
+Fresh FNN epoch 5 tune RMSE 0.6106073247178905
+Fresh FNN epoch 10 tune RMSE 0.5995457868129883
+Fresh FNN epoch 15 tune RMSE 0.615947046115773
+Training XGBoost on fitting cells; early stopping uses tuning cells only.
+              model    n      mae     rmse       r2  nominal_coverage  test_coverage  interval_width_log_scale  fnn_weight
+          fresh_fnn 7670 0.478433 0.637843 0.711923               0.9       0.873533                  1.857662         NaN
+            xgboost 7670 0.456909 0.605297 0.740571               0.9       0.874446                  1.811240         NaN
+tune_selected_blend 7670 0.446123 0.595727 0.748710               0.9       0.873924                  1.753918         0.4

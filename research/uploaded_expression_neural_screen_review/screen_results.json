@@ -1,0 +1,29 @@
+{
+  "selected_for_further_evaluation": null,
+  "checks": [
+    {
+      "variant": "append_nine",
+      "mean_validation_rmse_reduction": -0.002058158318201664,
+      "mean_validation_mae_change": 0.002215862274169922,
+      "folds_rmse_improved": 1,
+      "all_five_validation_metrics_nonregressing": false,
+      "screen_passed": false
+    },
+    {
+      "variant": "replace_expression",
+      "mean_validation_rmse_reduction": -0.0048337578773498535,
+      "mean_validation_mae_change": 0.0033316115538278845,
+      "folds_rmse_improved": 0,
+      "all_five_validation_metrics_nonregressing": false,
+      "screen_passed": false
+    }
+  ],
+  "screen_passed": false,
+  "outer_test_evaluated": false,
+  "published_targets_assessed": false,
+  "accuracy_goal_reached": false,
+  "serving_promotion_approved": false,
+  "requires_independent_confirmation": true,
+  "decision": "No further broad search from this screen. If passed, confirm separately; if failed, retain current features.",
+  "scope": "Three-fold inner-validation diagnostic, NOT completed CV or paper-comparable test scores. Modern reconstruction, two missing cells imputed only from fitting rows with a missing indicator; all response rows retained. Historically reused data; no guarantee or serving changes."
+}

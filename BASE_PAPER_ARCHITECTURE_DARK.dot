@@ -1,0 +1,18 @@
+digraph G {
+ graph [rankdir=LR, bgcolor="#071925",fontcolor="#e6f5ff",fontname="Arial", label="Original PathDSP paper workflow (2021) - method described in paper", labelloc=t, fontsize=23, pad=.35, nodesep=.4, ranksep=.6];
+ node [shape=box,style="rounded,filled",fillcolor="#143447",fontcolor="#e6f5ff",color="#52bdb3",fontname="Arial",fontsize=13]; edge [fontcolor="#b7d8e8",color="#79a8bc",fontname="Arial",fontsize=11];
+ drug [label="Drug inputs\nSMILES; target / off-target genes"];
+ cell [label="Cancer cell inputs\nExpression; mutation; GISTIC CNV"];
+ chem [label="PubChem + RDKit\n256-bit Morgan fingerprints"];
+ dg [label="DGIdb + STRING network\nNetPEA / RWR\n196 drug pathway scores"];
+ exp [label="ssGSEA / pathway sets\n196 expression pathways (paper)"];
+ mut [label="Modified NetPEA / RWR\n196 mutation + 196 CNV pathways"];
+ join [label="Concatenate five feature groups\nPaper-described total: 1,040\nFeature z-score normalization",fillcolor="#18564f"];
+ fnn [label="PathDSP FNN\n1000 / 800 / 500 / 100\nELU + dropout 0.1"];
+ result [label="Predicted negative-log IC50\nRegression: MAE / RMSE"];
+ shap [label="SHAP\nGlobal and local feature/pathway attribution"];
+ val [label="Evaluation described in paper\n10-fold CV repeated 5 times\nLODO; LOCO\nGDSC-only external CCLE test",fillcolor="#514329"];
+ note [label="GDSC headline: 153 drugs / 319 cells\n144 drugs with DG-Net after exclusions\nCCLE headline: 24 drugs / 478 cells\nNo patient-treatment validation",fillcolor="#514329"];
+ drug -> chem; drug -> dg; cell -> exp;cell -> mut;
+ chem -> join;dg -> join;exp -> join;mut -> join;join -> fnn;fnn -> result;fnn -> shap;fnn -> val;val -> note;
+}

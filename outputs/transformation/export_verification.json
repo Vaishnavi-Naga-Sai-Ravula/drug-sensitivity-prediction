@@ -1,0 +1,35 @@
+[
+  {
+    "drug": "5-Fluorouracil",
+    "cell": "SIDM00003",
+    "source": "GDSC",
+    "predicted": -2.278007984161377,
+    "html_bytes": 23327161,
+    "zip_bytes": 15999475,
+    "zip_entries": 149,
+    "table_count": 40,
+    "shap_additivity_residual": 2.384185791015625e-07
+  },
+  {
+    "drug": "Erlotinib",
+    "cell": "ACH-000021",
+    "source": "CCLE",
+    "predicted": -0.9374336004257202,
+    "html_bytes": 21901950,
+    "zip_bytes": 15436768,
+    "zip_entries": 149,
+    "table_count": 40,
+    "shap_additivity_residual": 1.0295145597138955e-08
+  },
+  {
+    "drug": "Afatinib",
+    "cell": "ACH-000681",
+    "source": "CCLE",
+    "predicted": -1.139021873474121,
+    "html_bytes": 22076939,
+    "zip_bytes": 15404210,
+    "zip_entries": 147,
+    "table_count": 39,
+    "shap_additivity_residual": -5.554676496544175e-08
+  }
+]

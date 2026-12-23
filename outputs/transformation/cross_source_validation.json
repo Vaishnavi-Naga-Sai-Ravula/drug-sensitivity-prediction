@@ -1,0 +1,67 @@
+{
+  "scope": "Post-development diagnostic on candidate-held-out CCLE cell lines, using GDSC drug features. Not an untouched final certification.",
+  "model_version": "e6db541207a38660",
+  "shared_name_drugs": [
+    "erlotinib",
+    "irinotecan",
+    "lapatinib",
+    "nilotinib",
+    "paclitaxel",
+    "sorafenib"
+  ],
+  "metrics": {
+    "n": 525,
+    "mae": 0.28107661564837705,
+    "rmse": 0.5015616940199469,
+    "r2": 0.7937495767045142
+  },
+  "per_drug": {
+    "Erlotinib": {
+      "n": 96,
+      "mae": 0.1678194986292515,
+      "rmse": 0.3049982793939648,
+      "r2": 0.15595248725762212
+    },
+    "Irinotecan": {
+      "n": 63,
+      "mae": 0.38751877557967734,
+      "rmse": 0.48420529424096814,
+      "r2": 0.1974449205468194
+    },
+    "Lapatinib": {
+      "n": 96,
+      "mae": 0.21017367482018753,
+      "rmse": 0.36038760933573033,
+      "r2": 0.13146636199367812
+    },
+    "Nilotinib": {
+      "n": 78,
+      "mae": 0.15002111880092422,
+      "rmse": 0.2886011759013225,
+      "r2": 0.1893018706004097
+    },
+    "Paclitaxel": {
+      "n": 96,
+      "mae": 0.650405950159125,
+      "rmse": 0.9157256682729199,
+      "r2": -0.22884145445486426
+    },
+    "Sorafenib": {
+      "n": 96,
+      "mae": 0.13253726271858413,
+      "rmse": 0.30454899132561986,
+      "r2": -0.12134209626543813
+    }
+  },
+  "limitations": [
+    "Name matching is not independent structure identity verification.",
+    "Only overlapping drugs are evaluated. Afatinib and other GDSC-only drugs remain unvalidated for CCLE.",
+    "This evaluation does not establish clinical validity or source assay equivalence."
+  ],
+  "training_only_per_drug_mean_baseline": {
+    "n": 525,
+    "mae": 0.28483525971933066,
+    "rmse": 0.4909832713260389,
+    "r2": 0.8023578735542024
+  }
+}

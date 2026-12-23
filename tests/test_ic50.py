@@ -1,6 +1,6 @@
 import math
 import unittest
-from pathdsp.ic50 import concentration_from_target, concentration_comparison, clinical_availability, scale_table, interpretation_data
+from pathdsp.ic50 import concentration_from_target, concentration_comparison, clinical_availability, scale_table, interpretation_data, ic50_zscore, ic50_zscore_direction
 from pathdsp.inference import dataset_resource
 
 class IC50Tests(unittest.TestCase):
@@ -24,6 +24,16 @@ class IC50Tests(unittest.TestCase):
         bundle=dataset_resource('GDSC')
         tables,figures=interpretation_data(bundle,bundle.drug_ids[0],-1.2,None)
         self.assertNotIn('ic50_prediction_observation_comparison',tables)
-        self.assertIn('ic50_concentration_scale',figures)
+        self.assertNotIn('ic50_concentration_scale',figures)
         self.assertIn('clinical_dose_duration_cost_availability',tables)
-        self.assertGreater(len(figures['ic50_concentration_scale']['png']),1000)
+        context=tables['ic50_same_drug_context']
+        self.assertIn('Predicted IC50 z-score (same-drug reference)',context['Measure'].tolist())
+        self.assertTrue(any('training mean' in value for value in context.loc[context['Measure']=='Predicted IC50 interpretation','Value']))
+        self.assertGreater(len(figures['ic50_same_drug_distribution']['png']),1000)
+
+    def test_ic50_zscore_has_relative_sensitive_and_resistant_directions(self):
+        reference={'mean_log10_ic50':1.0,'sd_log10_ic50':0.5,'fit_pairs':10}
+        self.assertAlmostEqual(ic50_zscore(-0.5,reference),-1.0)
+        self.assertAlmostEqual(ic50_zscore(-1.5,reference),1.0)
+        self.assertIn('sensitivity direction',ic50_zscore_direction(-1.0))
+        self.assertIn('resistance direction',ic50_zscore_direction(1.0))

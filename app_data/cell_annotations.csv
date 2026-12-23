@@ -1,0 +1,798 @@
+cell_id,cell_line_name,cancer_lineage,cancer_type,cancer_subtype,oncotree_code,annotation_status,annotation_source
+ACH-000001,NIH:OVCAR-3,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,High-Grade Serous Ovarian Cancer,HGSOC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000005,HEL 92.1.7,Myeloid,Acute Myeloid Leukemia,Acute Myeloid Leukemia,AML,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000007,LS513,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000009,C2BBe1,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000012,HCC-827,Lung,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,LUAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000013,ONCO-DG-1,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,High-Grade Serous Ovarian Cancer,HGSOC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000014,Hs 294T,Skin,Melanoma,Melanoma,MEL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000015,NCI-H1581,Lung,Non-Small Cell Lung Cancer,Large Cell Lung Carcinoma,LCLC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000017,SK-BR-3,Breast,Invasive Breast Carcinoma,Invasive Breast Carcinoma,BRCA,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000018,T24,Bladder/Urinary Tract,Bladder Urothelial Carcinoma,Bladder Urothelial Carcinoma,BLCA,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000019,MCF-7,Breast,Invasive Breast Carcinoma,Invasive Breast Carcinoma,BRCA,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000021,NCI-H1693,Lung,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,LUAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000024,OPM-2,Lymphoid,Mature B-Cell Neoplasms,Plasma Cell Myeloma,PCM,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000030,PC-14,Lung,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,LUAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000035,NCI-H1650,Lung,Non-Small Cell Lung Cancer,Non-Small Cell Lung Cancer,NSCLC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000040,U-118 MG,CNS/Brain,Adult-Type Diffuse Glioma,"Astrocytoma, IDH-Mutant",ASTR,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000042,Panc 02.03,Pancreas,Pancreatic Adenocarcinoma,Pancreatic Adenocarcinoma,PAAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000043,Hs 895.T,Fibroblast,Non-Cancerous,"Fibroblast, Skin",Unavailable,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000046,ACHN,Kidney,Renal Cell Carcinoma,Papillary Renal Cell Carcinoma,PRCC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000047,GCIY,Esophagus/Stomach,Esophagogastric Adenocarcinoma,Stomach Adenocarcinoma,STAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000048,TOV-112D,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,Endometrioid Ovarian Cancer,EOV,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000051,TE 617.T,Soft Tissue,Rhabdomyosarcoma,Rhabdomyosarcoma,RMS,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000052,A-673,Bone,Ewing Sarcoma,Ewing Sarcoma,ES,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000053,KARPAS-299,Lymphoid,Mature T and NK Neoplasms,Anaplastic Large-Cell Lymphoma ALK Positive,ALCLALKP,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000054,HT-1080,Soft Tissue,Fibrosarcoma,Fibrosarcoma,FIBS,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000056,DOHH-2,Lymphoid,Mature B-Cell Neoplasms,"Diffuse Large B-Cell Lymphoma, NOS",DLBCLNOS,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000060,Panc 10.05,Pancreas,Pancreatic Adenocarcinoma,Pancreatic Adenocarcinoma,PAAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000061,HH,Lymphoid,Non-Hodgkin Lymphoma,Mature T and NK Neoplasms,MTNN,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000062,RERF-LC-MS,Lung,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,LUAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000065,OCI-AML5,Myeloid,Acute Myeloid Leukemia,Acute Myeloid Leukemia,AML,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000066,HCC4006,Lung,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,LUAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000067,Hs 683,CNS/Brain,Adult-Type Diffuse Glioma,Adult-Type Diffuse Glioma,ADIFG,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000070,697,Lymphoid,B-Cell Acute Lymphoblastic Leukemia,B-Cell Acute Lymphoblastic Leukemia,Unavailable,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000072,MEG-01,Myeloid,Myeloproliferative Neoplasms,"Chronic Myeloid Leukemia, BCR-ABL1+",CMLBCRABL1,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000073,GRANTA-519,Lymphoid,Mature B-Cell Neoplasms,Mantle Cell Lymphoma,MCL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000074,KU812,Myeloid,Myeloproliferative Neoplasms,"Chronic Myeloid Leukemia, BCR-ABL1+",CMLBCRABL1,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000075,U-87 MG,CNS/Brain,Adult-Type Diffuse Glioma,"Glioblastoma, IDH-Wildtype",GB,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000076,NCO2,Myeloid,Myeloproliferative Neoplasms,"Chronic Myeloid Leukemia, BCR-ABL1+",CMLBCRABL1,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000077,MJ,Lymphoid,Non-Hodgkin Lymphoma,Mature T and NK Neoplasms,MTNN,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000080,BDCM,Myeloid,Acute Myeloid Leukemia,Acute Monoblastic/Monocytic Leukemia,AMOL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000087,SK-ES-1,Bone,Ewing Sarcoma,Ewing Sarcoma,ES,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000090,PC-3,Prostate,Prostate Adenocarcinoma,Prostate Adenocarcinoma,PRAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000092,NCI-H2452,Pleura,Pleural Mesothelioma,"Pleural Mesothelioma, Biphasic Type",PLBMESO,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000094,HPAF-II,Pancreas,Pancreatic Adenocarcinoma,Pancreatic Adenocarcinoma,PAAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000096,G-401,Kidney,Rhabdoid Cancer,Rhabdoid Cancer,MRT,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000097,ZR-75-1,Breast,Invasive Breast Carcinoma,Breast Invasive Ductal Carcinoma,IDC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000098,GAMG,CNS/Brain,Adult-Type Diffuse Glioma,"Glioblastoma, IDH-Wildtype",GB,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000099,SIMA,Peripheral Nervous System,Neuroblastoma,Neuroblastoma,NBL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000102,GMS-10,CNS/Brain,Adult-Type Diffuse Glioma,"Glioblastoma, IDH-Wildtype",GB,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000105,ALL-SIL,Lymphoid,T-Lymphoblastic Leukemia/Lymphoma,T-Cell Acute Lymphoblastic Leukemia,Unavailable,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000107,Capan-2,Pancreas,Pancreatic Adenocarcinoma,Pancreatic Adenocarcinoma,PAAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000108,KP-3,Pancreas,Adenosquamous Carcinoma of the Pancreas,Adenosquamous Carcinoma of the Pancreas,PAASC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000109,NCI-H3255,Lung,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,LUAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000111,HCC1187,Breast,Invasive Breast Carcinoma,Breast Invasive Ductal Carcinoma,IDC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000112,SIG-M5,Myeloid,Acute Myeloid Leukemia,Acute Monoblastic/Monocytic Leukemia,AMOL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000113,OCI-AML2,Myeloid,Acute Myeloid Leukemia,Acute Myeloid Leukemia,AML,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000114,SU.86.86,Pancreas,Pancreatic Adenocarcinoma,Pancreatic Adenocarcinoma,PAAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000118,HUP-T3,Pancreas,Pancreatic Adenocarcinoma,Pancreatic Adenocarcinoma,PAAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000120,CHP-212,Peripheral Nervous System,Neuroblastoma,Neuroblastoma,NBL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000129,NCI-H1341,Cervix,Small Cell Neuroendocrine Carcinoma of the Cervix,Small Cell Neuroendocrine Carcinoma of the Cervix,Unavailable,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000131,Hs 229.T,Fibroblast,Non-Cancerous,"Fibroblast, Lung",Unavailable,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000132,JHOS-2,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,High-Grade Serous Ovarian Cancer,HGSOC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000133,Hs 729,Fibroblast,Non-Cancerous,Fibroblast,Unavailable,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000137,8-MG-BA,CNS/Brain,Adult-Type Diffuse Glioma,"Glioblastoma, IDH-Wildtype",GB,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000139,Panc 03.27,Pancreas,Pancreatic Adenocarcinoma,Pancreatic Adenocarcinoma,PAAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000140,Pfeiffer,Lymphoid,Mature B-Cell Neoplasms,"Diffuse Large B-Cell Lymphoma, NOS",DLBCLNOS,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000144,RERF-GC-1B,Esophagus/Stomach,Esophagogastric Adenocarcinoma,Stomach Adenocarcinoma,STAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000145,SK-LMS-1,Soft Tissue,Leiomyosarcoma,Leiomyosarcoma,LMS,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000147,T-47D,Breast,Invasive Breast Carcinoma,Breast Invasive Ductal Carcinoma,IDC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000148,Hs 578T,Breast,Invasive Breast Carcinoma,"Breast Invasive Carcinoma, NOS",BRCNOS,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000149,SK-N-SH,Peripheral Nervous System,Neuroblastoma,Neuroblastoma,NBL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000150,HCC2935,Lung,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,LUAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000151,JM1,Lymphoid,B-Cell Acute Lymphoblastic Leukemia,B-Cell Acute Lymphoblastic Leukemia,Unavailable,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000153,NCI-H2052,Pleura,Pleural Mesothelioma,"Pleural Mesothelioma, Sarcomatoid Type",PLSMESO,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000155,SW 1990,Pancreas,Pancreatic Adenocarcinoma,Pancreatic Adenocarcinoma,PAAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000161,COR-L105,Lung,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,LUAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000163,SW579,Head and Neck,Head and Neck Squamous Cell Carcinoma,Head and Neck Squamous Cell Carcinoma,HNSC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000167,KE-97,Lymphoid,Mature B-Cell Neoplasms,Plasma Cell Myeloma,PCM,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000169,RD,Soft Tissue,Rhabdomyosarcoma,Embryonal Rhabdomyosarcoma,ERMS,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000171,VMRC-RCZ,Kidney,Renal Cell Carcinoma,Renal Cell Carcinoma,RCC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000176,LOU-NH91,Lung,Non-Small Cell Lung Cancer,Lung Squamous Cell Carcinoma,LUSC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000178,Hs 766T,Pancreas,Pancreatic Adenocarcinoma,Pancreatic Adenocarcinoma,PAAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000181,SCC-9,Head and Neck,Head and Neck Squamous Cell Carcinoma,Oral Cavity Squamous Cell Carcinoma,OCSC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000183,L-363,Lymphoid,Mature B-Cell Neoplasms,Plasma Cell Myeloma,PCM,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000186,NCI-H2444,Lung,Non-Small Cell Lung Cancer,Non-Small Cell Lung Cancer,NSCLC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000188,SCC-25,Head and Neck,Head and Neck Squamous Cell Carcinoma,Oral Cavity Squamous Cell Carcinoma,OCSC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000190,HD-MY-Z,Myeloid,Acute Myeloid Leukemia,Acute Myeloid Leukemia,AML,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000192,MFE-280,Uterus,Endometrial Carcinoma,Endometrial Carcinoma,UCEC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000193,KARPAS-620,Lymphoid,Mature B-Cell Neoplasms,Plasma Cell Myeloma,PCM,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000201,A-204,Kidney,Rhabdoid Cancer,Rhabdoid Cancer,MRT,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000202,COLO-320,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000204,LP-1,Lymphoid,Mature B-Cell Neoplasms,Plasma Cell Myeloma,PCM,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000205,PK-59,Pancreas,Pancreatic Adenocarcinoma,Pancreatic Adenocarcinoma,PAAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000207,Detroit 562,Head and Neck,Head and Neck Squamous Cell Carcinoma,Oropharynx Squamous Cell Carcinoma,OPHSC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000211,Daoy,CNS/Brain,Embryonal Tumor,"Medulloblastoma, NOS",MBLNOS,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000213,HUP-T4,Pancreas,Pancreatic Adenocarcinoma,Pancreatic Adenocarcinoma,PAAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000217,JHH-6,Liver,Hepatocellular Carcinoma,Hepatocellular Carcinoma,HCC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000219,A-375,Skin,Melanoma,Melanoma,MEL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000220,Mino,Lymphoid,Mature B-Cell Neoplasms,Mantle Cell Lymphoma,MCL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000221,SNU-398,Liver,Hepatocellular Carcinoma,Hepatocellular Carcinoma,HCC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000222,AsPC-1,Pancreas,Pancreatic Adenocarcinoma,Pancreatic Adenocarcinoma,PAAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000226,SUP-M2,Lymphoid,Mature T and NK Neoplasms,Anaplastic Large-Cell Lymphoma ALK Positive,ALCLALKP,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000231,KALS-1,CNS/Brain,Adult-Type Diffuse Glioma,"Glioblastoma, IDH-Wildtype",GB,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000233,DEL,Lymphoid,Mature T and NK Neoplasms,Anaplastic Large-Cell Lymphoma ALK Positive,ALCLALKP,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000234,Caki-2,Kidney,Renal Cell Carcinoma,Papillary Renal Cell Carcinoma,PRCC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000235,Panc 04.03,Pancreas,Pancreatic Adenocarcinoma,Pancreatic Adenocarcinoma,PAAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000236,SW1417,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000242,RT4,Bladder/Urinary Tract,Bladder Urothelial Carcinoma,Bladder Urothelial Carcinoma,BLCA,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000244,DK-MG,CNS/Brain,Adult-Type Diffuse Glioma,"Glioblastoma, IDH-Wildtype",GB,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000245,BL-41,Lymphoid,Mature B-Cell Neoplasms,Burkitt Lymphoma,BL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000247,OCUM-1,Esophagus/Stomach,Esophagogastric Adenocarcinoma,Diffuse Type Stomach Adenocarcinoma,DSTAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000248,AU565,Breast,Invasive Breast Carcinoma,Invasive Breast Carcinoma,BRCA,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000253,COLO 201,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000256,COV318,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,High-Grade Serous Ovarian Cancer,HGSOC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000259,KELLY,Peripheral Nervous System,Neuroblastoma,Neuroblastoma,NBL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000260,SK-N-AS,Peripheral Nervous System,Neuroblastoma,Neuroblastoma,NBL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000261,RERF-LC-AI,Lung,Non-Small Cell Lung Cancer,Lung Squamous Cell Carcinoma,LUSC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000264,Calu-6,Lung,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,LUAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000265,KP-4,Pancreas,Pancreatic Adenocarcinoma,Pancreatic Adenocarcinoma,PAAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000270,HPAC,Pancreas,Pancreatic Adenocarcinoma,Pancreatic Adenocarcinoma,PAAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000271,SU-DHL-10,Lymphoid,Mature B-Cell Neoplasms,"Diffuse Large B-Cell Lymphoma, NOS",DLBCLNOS,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000274,Hs 852.T,Skin,Melanoma,Melanoma,MEL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000281,KP-2,Pancreas,Pancreatic Adenocarcinoma,Pancreatic Adenocarcinoma,PAAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000284,Hs 840.T,Fibroblast,Non-Cancerous,"Fibroblast, Upper Aerodigestive",Unavailable,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000285,Toledo,Lymphoid,Mature B-Cell Neoplasms,"Diffuse Large B-Cell Lymphoma, NOS",DLBCLNOS,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000288,BT-549,Breast,Invasive Breast Carcinoma,"Breast Invasive Carcinoma, NOS",BRCNOS,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000291,OV-90,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,Serous Ovarian Cancer,SOC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000293,KLE,Uterus,Endometrial Carcinoma,Endometrial Carcinoma,UCEC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000295,EM-2,Myeloid,Myeloproliferative Neoplasms,"Chronic Myeloid Leukemia, BCR-ABL1+",CMLBCRABL1,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000304,WM-115,Skin,Melanoma,Melanoma,MEL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000307,PK-1,Pancreas,Pancreatic Adenocarcinoma,Pancreatic Adenocarcinoma,PAAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000308,EFO-21,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,Serous Ovarian Cancer,SOC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000309,SK-LU-1,Lung,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,LUAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000310,IMR-32,Peripheral Nervous System,Neuroblastoma,Neuroblastoma,NBL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000311,NCI-H2122,Lung,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,LUAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000312,SK-N-BE(2),Peripheral Nervous System,Neuroblastoma,Neuroblastoma,NBL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000315,KARPAS-422,Lymphoid,Mature B-Cell Neoplasms,"Diffuse Large B-Cell Lymphoma, NOS",DLBCLNOS,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000319,MPP 89,Pleura,Pleural Mesothelioma,"Pleural Mesothelioma, Epithelioid Type",PLEMESO,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000320,PSN1,Pancreas,Pancreatic Adenocarcinoma,Pancreatic Adenocarcinoma,PAAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000322,HT-144,Skin,Melanoma,Melanoma,MEL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000323,42-MG-BA,CNS/Brain,Adult-Type Diffuse Glioma,"Glioblastoma, IDH-Wildtype",GB,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000330,EFM-19,Breast,Invasive Breast Carcinoma,Breast Invasive Ductal Carcinoma,IDC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000331,IST-MES2,Pleura,Pleural Mesothelioma,"Pleural Mesothelioma, Epithelioid Type",PLEMESO,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000335,MSTO-211H,Pleura,Pleural Mesothelioma,"Pleural Mesothelioma, Biphasic Type",PLBMESO,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000341,SK-N-FI,Peripheral Nervous System,Neuroblastoma,Neuroblastoma,NBL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000343,NCI-H522,Lung,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,LUAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000346,JVM-3,Lymphoid,Mature B-Cell Neoplasms,B-Cell Prolymphocytic Leukemia,BPLL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000347,QGP-1,Pancreas,Pancreatic Neuroendocrine Tumor,Pancreatic Neuroendocrine Tumor,PANET,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000348,RPMI-7951,Skin,Melanoma,Melanoma,MEL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000350,COLO-678,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000353,TE-15,Esophagus/Stomach,Esophageal Squamous Cell Carcinoma,Esophageal Squamous Cell Carcinoma,ESCC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000356,MKN-45,Esophagus/Stomach,Esophagogastric Adenocarcinoma,Diffuse Type Stomach Adenocarcinoma,DSTAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000359,MG-63,Bone,Osteosarcoma,Osteosarcoma,OS,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000361,SK-HEP-1,Liver,Hepatocellular Carcinoma,Hepatocellular Carcinoma,HCC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000363,SK-MM-2,Lymphoid,Mature B-Cell Neoplasms,Plasma Cell Myeloma,PCM,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000364,U-2 OS,Bone,Osteosarcoma,Osteosarcoma,OS,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000365,SU-DHL-4,Lymphoid,Mature B-Cell Neoplasms,"Diffuse Large B-Cell Lymphoma, NOS",DLBCLNOS,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000366,SK-N-DZ,Peripheral Nervous System,Neuroblastoma,Neuroblastoma,NBL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000367,NCI-H226,Pleura,Pleural Mesothelioma,"Pleural Mesothelioma, Epithelioid Type",PLEMESO,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000372,P12-ICHIKAWA,Lymphoid,T-Lymphoblastic Leukemia/Lymphoma,T-Cell Acute Lymphoblastic Leukemia,Unavailable,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000375,G-402,Kidney,Rhabdoid Cancer,Rhabdoid Cancer,MRT,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000376,SF-295,CNS/Brain,Adult-Type Diffuse Glioma,"Glioblastoma, IDH-Wildtype",GB,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000378,NCI-H647,Lung,Non-Small Cell Lung Cancer,Lung Adenosquamous Carcinoma,LUAS,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000380,KMS-12-BM,Lymphoid,Mature B-Cell Neoplasms,Plasma Cell Myeloma,PCM,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000381,T84,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000383,OE33,Esophagus/Stomach,Esophagogastric Adenocarcinoma,Esophageal Adenocarcinoma,ESCA,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000384,SW 780,Bladder/Urinary Tract,Bladder Urothelial Carcinoma,Bladder Urothelial Carcinoma,BLCA,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000386,KG-1,Myeloid,Acute Myeloid Leukemia,Acute Myeloid Leukemia,AML,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000389,H4,CNS/Brain,Adult-Type Diffuse Glioma,"Astrocytoma, IDH-Mutant",ASTR,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000390,LUDLU-1,Lung,Non-Small Cell Lung Cancer,Lung Squamous Cell Carcinoma,LUSC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000391,MHH-ES-1,Bone,Ewing Sarcoma,Ewing Sarcoma,ES,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000392,Calu-3,Lung,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,LUAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000393,HLF,Liver,Hepatocellular Carcinoma,Hepatocellular Carcinoma,HCC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000395,NCI-H520,Lung,Non-Small Cell Lung Cancer,Lung Squamous Cell Carcinoma,LUSC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000396,J82,Bladder/Urinary Tract,Bladder Urothelial Carcinoma,Bladder Urothelial Carcinoma,BLCA,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000397,TEN,Uterus,Endometrial Carcinoma,Uterine Clear Cell Carcinoma,UCCC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000400,SK-CO-1,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000402,BL-70,Lymphoid,Mature B-Cell Neoplasms,Burkitt Lymphoma,BL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000403,NCI-H747,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000404,K029AX,Skin,Melanoma,Cutaneous Melanoma,SKCM,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000405,MEC-1,Lymphoid,Mature B-Cell Neoplasms,Chronic Lymphocytic Leukemia/Small Lymphocytic Lymphoma,CLLSLL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000406,U-937,Myeloid,Acute Myeloid Leukemia,Acute Myeloid Leukemia,AML,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000408,TE-5,Esophagus/Stomach,Esophageal Squamous Cell Carcinoma,Esophageal Squamous Cell Carcinoma,ESCC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000409,OVSAHO,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,High-Grade Serous Ovarian Cancer,HGSOC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000410,Saos-2,Bone,Osteosarcoma,Osteosarcoma,OS,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000411,769-P,Kidney,Renal Cell Carcinoma,Renal Clear Cell Carcinoma,CCRCC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000413,Hs 739.T,Fibroblast,Non-Cancerous,"Fibroblast, Breast",Unavailable,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000414,NCI-H1944,Lung,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,LUAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000418,SW 1353,Bone,Chondrosarcoma,Chondrosarcoma,CHS,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000420,SNU-449,Liver,Hepatocellular Carcinoma,Hepatocellular Carcinoma,HCC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000422,SNU-475,Liver,Hepatocellular Carcinoma,Hepatocellular Carcinoma,HCC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000424,TC-71,Bone,Ewing Sarcoma,Ewing Sarcoma,ES,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000425,UACC-62,Skin,Melanoma,Melanoma,MEL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000427,NCI-N87,Esophagus/Stomach,Esophagogastric Adenocarcinoma,Tubular Stomach Adenocarcinoma,TSTAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000430,TYK-nu,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,High-Grade Serous Ovarian Cancer,HGSOC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000431,NCI-H1694,Lung,Lung Neuroendocrine Tumor,Small Cell Lung Cancer,SCLC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000434,NCI-H1915,Lung,Non-Small Cell Lung Cancer,Large Cell Lung Carcinoma,LCLC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000435,EFE-184,Uterus,Endometrial Carcinoma,Endometrial Carcinoma,UCEC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000437,SW 1088,CNS/Brain,Adult-Type Diffuse Glioma,"Astrocytoma, IDH-Mutant",ASTR,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000444,LU99,Lung,Non-Small Cell Lung Cancer,Giant Cell Carcinoma of the Lung,GCLC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000445,KNS-60,CNS/Brain,Adult-Type Diffuse Glioma,"Glioblastoma, IDH-Wildtype",GB,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000446,KP-N-SI9s,Peripheral Nervous System,Neuroblastoma,Neuroblastoma,NBL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000447,NCI-H2228,Lung,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,LUAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000448,NCI-H1666,Lung,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,LUAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000449,MES-SA,Uterus,Uterine Sarcoma/Mesenchymal,Uterine Sarcoma/Mesenchymal,USARC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000450,MEL-HO,Skin,Melanoma,Melanoma,MEL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000451,NCI-H2085,Lung,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,LUAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000456,B-CPAP,Thyroid,Poorly Differentiated Thyroid Cancer,Poorly Differentiated Thyroid Cancer,THPD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000463,NCI-H460,Lung,Non-Small Cell Lung Cancer,Large Cell Lung Carcinoma,LCLC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000464,CAS-1,CNS/Brain,Adult-Type Diffuse Glioma,"Glioblastoma, IDH-Wildtype",GB,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000467,HCC-56,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000468,PK-45H,Pancreas,Pancreatic Adenocarcinoma,Pancreatic Adenocarcinoma,PAAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000472,HSC-2,Head and Neck,Head and Neck Squamous Cell Carcinoma,Oral Cavity Squamous Cell Carcinoma,OCSC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000473,RT-112,Bladder/Urinary Tract,Bladder Urothelial Carcinoma,Bladder Urothelial Carcinoma,BLCA,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000475,huH-1,Liver,Hepatocellular Carcinoma,Hepatocellular Carcinoma,HCC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000476,JHH-4,Liver,Hepatocellular Carcinoma,Hepatocellular Carcinoma,HCC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000477,Malme-3M,Skin,Melanoma,Melanoma,MEL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000478,SNU-387,Liver,Hepatocellular Carcinoma,Hepatocellular Carcinoma,HCC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000479,KNS-81,CNS/Brain,Adult-Type Diffuse Glioma,"Glioblastoma, IDH-Wildtype",GB,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000481,NCI-H2170,Lung,Non-Small Cell Lung Cancer,Lung Squamous Cell Carcinoma,LUSC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000483,SNU-182,Liver,Hepatocellular Carcinoma,Hepatocellular Carcinoma,HCC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000484,VMRC-RCW,Kidney,Renal Cell Carcinoma,Renal Cell Carcinoma,RCC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000487,F-36P,Myeloid,Acute Myeloid Leukemia,"AML, NOS",AMLNOS,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000488,TE-11,Esophagus/Stomach,Esophageal Squamous Cell Carcinoma,Esophageal Squamous Cell Carcinoma,ESCC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000493,SNU-423,Liver,Hepatocellular Carcinoma,Hepatocellular Carcinoma,HCC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000496,NCI-H1792,Lung,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,LUAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000498,KO52,Myeloid,Acute Myeloid Leukemia,Acute Myeloid Leukemia,AML,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000501,LS123,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000505,RKN,Soft Tissue,Leiomyosarcoma,Leiomyosarcoma,LMS,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000507,KE-39,Esophagus/Stomach,Esophagogastric Adenocarcinoma,Stomach Adenocarcinoma,STAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000509,HuT 78,Lymphoid,Mature T and NK Neoplasms,Sezary Syndrome,SS,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000510,NCI-H1299,Lung,Non-Small Cell Lung Cancer,Large Cell Lung Carcinoma,LCLC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000511,Calu-1,Lung,Non-Small Cell Lung Cancer,Lung Squamous Cell Carcinoma,LUSC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000514,NCI-H1092,Lung,Lung Neuroendocrine Tumor,Small Cell Lung Cancer,SCLC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000516,CAL-78,Bone,Chondrosarcoma,Dedifferentiated Chondrosarcoma,DDCHS,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000521,NCI-H2030,Lung,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,LUAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000522,UM-UC-3,Bladder/Urinary Tract,Bladder Urothelial Carcinoma,Bladder Urothelial Carcinoma,BLCA,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000523,NCI-H1184,Lung,Lung Neuroendocrine Tumor,Small Cell Lung Cancer,SCLC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000524,KURAMOCHI,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,High-Grade Serous Ovarian Cancer,HGSOC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000530,DMS 114,Lung,SMARCA4-deficient undifferentiated tumor,SMARCA4-deficient undifferentiated tumor,Unavailable,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000535,BxPC-3,Pancreas,Pancreatic Adenocarcinoma,Pancreatic Adenocarcinoma,PAAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000536,BT-20,Breast,Invasive Breast Carcinoma,Breast Invasive Ductal Carcinoma,IDC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000541,KMS-34,Lymphoid,Mature B-Cell Neoplasms,Plasma Cell Myeloma,PCM,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000542,Hey-A8,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,High-Grade Serous Ovarian Cancer,HGSOC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000544,OE21,Esophagus/Stomach,Esophageal Squamous Cell Carcinoma,Esophageal Squamous Cell Carcinoma,ESCC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000547,HT-1197,Bladder/Urinary Tract,Bladder Urothelial Carcinoma,Bladder Urothelial Carcinoma,BLCA,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000550,IGR-39,Skin,Melanoma,Melanoma,MEL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000552,HT-29,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000553,Sq-1,Lung,Non-Small Cell Lung Cancer,Lung Squamous Cell Carcinoma,LUSC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000558,A-172,CNS/Brain,Adult-Type Diffuse Glioma,"Glioblastoma, IDH-Wildtype",GB,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000562,HCC-78,Lung,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,LUAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000563,EBC-1,Lung,Non-Small Cell Lung Cancer,Lung Squamous Cell Carcinoma,LUSC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000564,KHM-1B,Lymphoid,Mature B-Cell Neoplasms,Plasma Cell Myeloma,PCM,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000568,UACC-812,Breast,Invasive Breast Carcinoma,Breast Invasive Lobular Carcinoma,ILC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000569,IST-MES1,Pleura,Pleural Mesothelioma,"Pleural Mesothelioma, Epithelioid Type",PLEMESO,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000570,YKG1,CNS/Brain,Adult-Type Diffuse Glioma,"Glioblastoma, IDH-Wildtype",GB,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000571,T98G,CNS/Brain,Adult-Type Diffuse Glioma,"Glioblastoma, IDH-Wildtype",GB,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000572,G-361,Skin,Melanoma,Melanoma,MEL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000573,MDA-MB-436,Breast,Invasive Breast Carcinoma,"Breast Invasive Carcinoma, NOS",BRCNOS,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000574,FU-OV-1,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,High-Grade Serous Ovarian Cancer,HGSOC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000577,JHH-2,Liver,Hepatocellular Carcinoma,Hepatocellular Carcinoma,HCC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000579,UACC-257,Skin,Melanoma,Melanoma,MEL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000580,C32,Skin,Melanoma,Melanoma,MEL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000581,SNU-16,Esophagus/Stomach,Esophagogastric Adenocarcinoma,Stomach Adenocarcinoma,STAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000582,COLO 741,Skin,Melanoma,Melanoma,MEL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000583,MC116,Lymphoid,Non-Hodgkin Lymphoma,Mature B-Cell Neoplasms,MBN,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000584,JHOS-4,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,High-Grade Serous Ovarian Cancer,HGSOC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000587,NCI-H1975,Lung,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,LUAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000588,KMS-26,Lymphoid,Mature B-Cell Neoplasms,Plasma Cell Myeloma,PCM,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000595,LN-229,CNS/Brain,Adult-Type Diffuse Glioma,"Glioblastoma, IDH-Wildtype",GB,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000599,PA-TU-8902,Pancreas,Pancreatic Adenocarcinoma,Pancreatic Adenocarcinoma,PAAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000601,MIA PaCa-2,Pancreas,Pancreatic Adenocarcinoma,Pancreatic Adenocarcinoma,PAAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000607,KYM-1,Kidney,Rhabdoid Cancer,Rhabdoid Cancer,MRT,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000609,SF126,CNS/Brain,Adult-Type Diffuse Glioma,"Glioblastoma, IDH-Wildtype",GB,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000611,SU-DHL-6,Lymphoid,Mature B-Cell Neoplasms,"Diffuse Large B-Cell Lymphoma, NOS",DLBCLNOS,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000613,HOS,Bone,Osteosarcoma,Osteosarcoma,OS,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000614,RVH-421,Skin,Melanoma,Melanoma,MEL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000616,Hs 746T,Esophagus/Stomach,Esophagogastric Adenocarcinoma,Stomach Adenocarcinoma,STAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000617,OVCAR-4,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,High-Grade Serous Ovarian Cancer,HGSOC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000621,MDA-MB-157,Breast,Invasive Breast Carcinoma,Breast Invasive Ductal Carcinoma,IDC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000622,KNS-42,CNS/Brain,Adult-Type Diffuse Glioma,"Glioblastoma, IDH-Wildtype",GB,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000624,HCC1806,Breast,Breast Ductal Carcinoma In Situ,Breast Ductal Carcinoma In Situ,DCIS,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000625,Hep 3B2.1-7,Liver,Hepatocellular Carcinoma,Hepatocellular Carcinoma,HCC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000627,LCLC-103H,Lung,Non-Small Cell Lung Cancer,Large Cell Lung Carcinoma,LCLC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000632,Hs 944.T,Skin,Melanoma,Cutaneous Melanoma,SKCM,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000633,FU97,Esophagus/Stomach,Esophagogastric Adenocarcinoma,Diffuse Type Stomach Adenocarcinoma,DSTAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000636,RPMI-8402,Lymphoid,T-Lymphoblastic Leukemia/Lymphoma,T-Cell Acute Lymphoblastic Leukemia,Unavailable,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000637,KYSE-520,Esophagus/Stomach,Esophageal Squamous Cell Carcinoma,Esophageal Squamous Cell Carcinoma,ESCC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000638,NCI-H441,Lung,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,LUAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000639,NCI-H211,Lung,Lung Neuroendocrine Tumor,Small Cell Lung Cancer,SCLC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000640,SK-MEL-31,Skin,Melanoma,Cutaneous Melanoma,SKCM,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000643,HDQ-P1,Breast,Invasive Breast Carcinoma,Breast Invasive Ductal Carcinoma,IDC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000646,OVMANA,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,Clear Cell Ovarian Cancer,CCOV,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000647,TE-1,Esophagus/Stomach,Esophageal Squamous Cell Carcinoma,Esophageal Squamous Cell Carcinoma,ESCC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000648,NCI-H28,Pleura,Pleural Mesothelioma,"Pleural Mesothelioma, Epithelioid Type",PLEMESO,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000649,786-O,Kidney,Renal Cell Carcinoma,Renal Clear Cell Carcinoma,CCRCC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000650,IGR-37,Skin,Melanoma,Melanoma,MEL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000651,SW 620,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000652,SUIT-2,Pancreas,Pancreatic Adenocarcinoma,Pancreatic Adenocarcinoma,PAAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000654,Raji,Lymphoid,Non-Hodgkin Lymphoma,Non-Hodgkin Lymphoma,NHL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000656,SU-DHL-8,Lymphoid,Mature B-Cell Neoplasms,"Diffuse Large B-Cell Lymphoma, NOS",DLBCLNOS,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000657,A2780,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,Endometrioid Ovarian Cancer,EOV,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000661,WM1799,Skin,Melanoma,Melanoma,MEL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000662,COR-L23,Lung,Non-Small Cell Lung Cancer,Large Cell Lung Carcinoma,LCLC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000663,OVTOKO,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,Clear Cell Ovarian Cancer,CCOV,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000665,SK-MES-1,Lung,Non-Small Cell Lung Cancer,Lung Squamous Cell Carcinoma,LUSC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000666,NCI-H1355,Lung,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,LUAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000667,HCC-44,Lung,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,LUAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000668,HCC70,Breast,Invasive Breast Carcinoma,Breast Invasive Ductal Carcinoma,IDC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000669,SW 900,Lung,Non-Small Cell Lung Cancer,Lung Squamous Cell Carcinoma,LUSC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000670,SBC-5,Lung,Lung Neuroendocrine Tumor,Small Cell Lung Cancer,SCLC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000672,IA-LM,Lung,Non-Small Cell Lung Cancer,Large Cell Lung Carcinoma,LCLC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000674,NUGC-4,Esophagus/Stomach,Esophagogastric Adenocarcinoma,Diffuse Type Stomach Adenocarcinoma,DSTAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000677,SW 1573,Lung,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,LUAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000678,MKN7,Esophagus/Stomach,Esophagogastric Adenocarcinoma,Tubular Stomach Adenocarcinoma,TSTAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000681,A549,Lung,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,LUAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000684,KMRC-1,Kidney,Renal Cell Carcinoma,Renal Clear Cell Carcinoma,CCRCC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000685,L3.3,Pancreas,Adenosquamous Carcinoma of the Pancreas,Adenosquamous Carcinoma of the Pancreas,PAASC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000687,CI-1,Lymphoid,Non-Hodgkin Lymphoma,Mature B-Cell Neoplasms,MBN,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000693,KYSE-180,Esophagus/Stomach,Esophageal Squamous Cell Carcinoma,Esophageal Squamous Cell Carcinoma,ESCC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000694,TE-9,Esophagus/Stomach,Esophageal Squamous Cell Carcinoma,Esophageal Squamous Cell Carcinoma,ESCC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000696,OVCAR-8,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,High-Grade Serous Ovarian Cancer,HGSOC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000699,HCC1395,Breast,Invasive Breast Carcinoma,Breast Invasive Ductal Carcinoma,IDC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000707,P3HR-1,Lymphoid,Mature B-Cell Neoplasms,Burkitt Lymphoma,BL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000709,KMRC-2,Kidney,Renal Cell Carcinoma,Renal Clear Cell Carcinoma,CCRCC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000714,KMS-11,Lymphoid,Mature B-Cell Neoplasms,Plasma Cell Myeloma,PCM,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000716,TT2609-C02,Thyroid,Well-Differentiated Thyroid Cancer,Follicular Thyroid Cancer,THFO,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000720,TCCSUP,Bladder/Urinary Tract,Bladder Urothelial Carcinoma,Bladder Urothelial Carcinoma,BLCA,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000721,HMC-1-8,Breast,Invasive Breast Carcinoma,Breast Invasive Ductal Carcinoma,IDC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000724,HT-1376,Bladder/Urinary Tract,Bladder Urothelial Carcinoma,Bladder Urothelial Carcinoma,BLCA,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000728,KASUMI-2,Lymphoid,B-Cell Acute Lymphoblastic Leukemia,B-Cell Acute Lymphoblastic Leukemia,Unavailable,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000730,SK-MEL-5,Skin,Melanoma,Cutaneous Melanoma,SKCM,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000734,JHH-5,Liver,Hepatocellular Carcinoma,Hepatocellular Carcinoma,HCC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000738,GB-1,CNS/Brain,Adult-Type Diffuse Glioma,"Glioblastoma, IDH-Wildtype",GB,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000739,Hep G2,Liver,Hepatoblastoma,Hepatoblastoma,LIHB,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000740,A-253,Head and Neck,Head and Neck Squamous Cell Carcinoma,Oral Cavity Squamous Cell Carcinoma,OCSC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000745,MOLP-8,Lymphoid,Mature B-Cell Neoplasms,Plasma Cell Myeloma,PCM,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000747,NCI-H1703,Lung,Non-Small Cell Lung Cancer,Lung Squamous Cell Carcinoma,LUSC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000748,SJSA-1,Bone,Osteosarcoma,Osteosarcoma,OS,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000750,LOX IMVI,Skin,Melanoma,Melanoma,MEL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000753,JMSU-1,Bladder/Urinary Tract,Bladder Urothelial Carcinoma,Bladder Urothelial Carcinoma,BLCA,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000754,L-428,Lymphoid,Hodgkin Lymphoma,Hodgkin Lymphoma,HL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000756,GI-1,CNS/Brain,Diffuse Glioma,Gliosarcoma,GSARC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000758,MKN74,Esophagus/Stomach,Esophagogastric Adenocarcinoma,Tubular Stomach Adenocarcinoma,TSTAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000759,MDA-MB-175-VII,Breast,Invasive Breast Carcinoma,Breast Invasive Ductal Carcinoma,IDC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000764,SH-10-TC,Esophagus/Stomach,Esophagogastric Adenocarcinoma,Mucinous Stomach Adenocarcinoma,MSTAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000765,WM983B,Skin,Melanoma,Melanoma,MEL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000766,NCI-H1648,Lung,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,LUAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000770,P31/FUJ,Myeloid,Acute Myeloid Leukemia,Acute Myeloid Leukemia,AML,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000775,NCI-H727,Lung,Lung Neuroendocrine Tumor,Lung Carcinoid,LUCA,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000776,ONS-76,CNS/Brain,Embryonal Tumor,"Medulloblastoma, NOS",MBLNOS,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000777,KYSE-30,Esophagus/Stomach,Esophageal Squamous Cell Carcinoma,Esophageal Squamous Cell Carcinoma,ESCC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000781,NCI-H2023,Lung,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,LUAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000783,CAMA-1,Breast,Invasive Breast Carcinoma,Breast Invasive Lobular Carcinoma,ILC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000784,KYSE-70,Esophagus/Stomach,Esophageal Squamous Cell Carcinoma,Esophageal Squamous Cell Carcinoma,ESCC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000788,A2058,Skin,Melanoma,Melanoma,MEL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000789,NCI-H810,Lung,Non-Small Cell Lung Cancer,Large Cell Lung Carcinoma,LCLC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000790,SHP-77,Lung,Lung Neuroendocrine Tumor,Small Cell Lung Cancer,SCLC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000792,BFTC-909,Kidney,Renal Cell Carcinoma,Renal Cell Carcinoma,RCC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000796,MCAS,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,Mucinous Ovarian Cancer,MOV,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000799,Hs 695T,Skin,Melanoma,Melanoma,MEL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000801,Hs 936.T,Skin,Melanoma,Melanoma,MEL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000805,COLO-679,Skin,Melanoma,Cutaneous Melanoma,SKCM,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000809,KYSE-410,Esophagus/Stomach,Esophageal Squamous Cell Carcinoma,Esophageal Squamous Cell Carcinoma,ESCC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000810,SK-MEL-30,Skin,Melanoma,Cutaneous Melanoma,SKCM,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000811,SK-OV-3,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,Serous Ovarian Cancer,SOC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000813,T3M-10,Lung,Non-Small Cell Lung Cancer,Large Cell Lung Carcinoma,LCLC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000814,Hs 939.T,Skin,Melanoma,Melanoma,MEL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000819,LN-18,CNS/Brain,Adult-Type Diffuse Glioma,"Glioblastoma, IDH-Wildtype",GB,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000820,SW403,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000822,SK-MEL-24,Skin,Melanoma,Melanoma,MEL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000823,KYSE-140,Esophagus/Stomach,Esophageal Squamous Cell Carcinoma,Esophageal Squamous Cell Carcinoma,ESCC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000824,KYSE-510,Esophagus/Stomach,Esophageal Squamous Cell Carcinoma,Esophageal Squamous Cell Carcinoma,ESCC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000826,CAL-12T,Lung,Non-Small Cell Lung Cancer,Non-Small Cell Lung Cancer,NSCLC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000827,WM793,Skin,Melanoma,Melanoma,MEL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000828,ZR-75-30,Breast,Invasive Breast Carcinoma,Breast Invasive Lobular Carcinoma,ILC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000832,CAL 27,Head and Neck,Head and Neck Squamous Cell Carcinoma,Oral Cavity Squamous Cell Carcinoma,OCSC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000835,GCT,Soft Tissue,Undifferentiated Pleomorphic Sarcoma/Malignant Fibrous Histiocytoma/High-Grade Spindle Cell Sarcoma,Undifferentiated Pleomorphic Sarcoma/Malignant Fibrous Histiocytoma/High-Grade Spindle Cell Sarcoma,MFH,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000837,NCI-H322,Lung,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,LUAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000838,AMO-1,Lymphoid,Mature B-Cell Neoplasms,Plasma Cell Myeloma,PCM,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000839,SCaBER,Bladder/Urinary Tract,Bladder Squamous Cell Carcinoma,Bladder Squamous Cell Carcinoma,BLSC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000841,NCI-H2087,Lung,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,LUAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000842,SW 480,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000843,HARA,Lung,Non-Small Cell Lung Cancer,Lung Squamous Cell Carcinoma,LUSC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000845,NCI-H1373,Lung,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,LUAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000846,FaDu,Head and Neck,Head and Neck Squamous Cell Carcinoma,Hypopharynx Squamous Cell Carcinoma,HPHSC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000847,HGC-27,Esophagus/Stomach,Esophagogastric Adenocarcinoma,Stomach Adenocarcinoma,STAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000848,JHH-7,Liver,Hepatocellular Carcinoma,Hepatocellular Carcinoma,HCC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000849,MDA-MB-468,Breast,Invasive Breast Carcinoma,Invasive Breast Carcinoma,BRCA,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000851,MOR/CPR,Lung,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,LUAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000853,NCI-H661,Lung,Non-Small Cell Lung Cancer,Large Cell Lung Carcinoma,LCLC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000855,KYSE-150,Esophagus/Stomach,Esophageal Squamous Cell Carcinoma,Esophageal Squamous Cell Carcinoma,ESCC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000857,CAL-85-1,Breast,Invasive Breast Carcinoma,Breast Invasive Ductal Carcinoma,IDC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000858,KNS-62,Lung,Non-Small Cell Lung Cancer,Lung Squamous Cell Carcinoma,LUSC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000859,HCC1954,Breast,Invasive Breast Carcinoma,Breast Invasive Ductal Carcinoma,IDC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000860,NCI-H358,Lung,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,LUAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000862,KMBC-2,Bladder/Urinary Tract,Bladder Urothelial Carcinoma,Bladder Urothelial Carcinoma,BLCA,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000863,DBTRG-05MG,CNS/Brain,Adult-Type Diffuse Glioma,"Glioblastoma, IDH-Wildtype",GB,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000865,KYSE-450,Esophagus/Stomach,Esophageal Squamous Cell Carcinoma,Esophageal Squamous Cell Carcinoma,ESCC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000866,NCI-H1048,Lung,Lung Neuroendocrine Tumor,Small Cell Lung Cancer,SCLC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000869,NCI-H1568,Lung,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,LUAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000876,MDA-MB-415,Breast,Invasive Breast Carcinoma,Invasive Breast Carcinoma,BRCA,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000877,EB1,Lymphoid,Mature B-Cell Neoplasms,Burkitt Lymphoma,BL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000878,HCC-15,Lung,Non-Small Cell Lung Cancer,Lung Squamous Cell Carcinoma,LUSC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000879,MFE-296,Uterus,Endometrial Carcinoma,Endometrial Carcinoma,UCEC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000884,MDA-MB-435S,Skin,Melanoma,Melanoma,MEL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000885,TOV-21G,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,Clear Cell Ovarian Cancer,CCOV,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000886,NCI-H2009,Lung,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,LUAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000888,NCI-H1793,Lung,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,LUAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000889,KMM-1,Lymphoid,Mature B-Cell Neoplasms,Plasma Cell Myeloma,PCM,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000890,SW 1271,Lung,SMARCA4-deficient undifferentiated tumor,SMARCA4-deficient undifferentiated tumor,Unavailable,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000892,NCI-H1563,Lung,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,LUAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000893,NCI-H1651,Lung,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,LUAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000894,NCI-H1869,Lung,Non-Small Cell Lung Cancer,Lung Squamous Cell Carcinoma,LUSC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000899,WM88,Skin,Melanoma,Melanoma,MEL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000900,NCI-H23,Lung,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,LUAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000905,5637,Bladder/Urinary Tract,Bladder Urothelial Carcinoma,Bladder Urothelial Carcinoma,BLCA,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000906,ES-2,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,Clear Cell Ovarian Cancer,CCOV,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000909,JHUEM-2,Uterus,Endometrial Carcinoma,Endometrial Carcinoma,UCEC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000910,MDA-MB-453,Breast,Invasive Breast Carcinoma,Invasive Breast Carcinoma,BRCA,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000911,NUGC-3,Esophagus/Stomach,Esophagogastric Adenocarcinoma,Stomach Adenocarcinoma,STAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000912,NCI-H2286,Lung,Lung Neuroendocrine Tumor,Small Cell Lung Cancer,SCLC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000913,ESS-1,Uterus,Uterine Sarcoma/Mesenchymal,Endometrial Stromal Sarcoma,ESS,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000914,HT,Lymphoid,Mature B-Cell Neoplasms,"Diffuse Large B-Cell Lymphoma, NOS",DLBCLNOS,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000915,IPC-298,Skin,Melanoma,Cutaneous Melanoma,SKCM,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000916,NCI-H1573,Lung,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,LUAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000918,MOLT-16,Lymphoid,T-Lymphoblastic Leukemia/Lymphoma,T-Cell Acute Lymphoblastic Leukemia,Unavailable,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000919,IM95,Esophagus/Stomach,Esophagogastric Adenocarcinoma,Stomach Adenocarcinoma,STAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000921,NCI-H157-DM,Lung,Non-Small Cell Lung Cancer,Lung Squamous Cell Carcinoma,LUSC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000924,NCI-H2172,Lung,Non-Small Cell Lung Cancer,Non-Small Cell Lung Cancer,NSCLC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000925,DV-90,Lung,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,LUAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000927,BT-474,Breast,Invasive Breast Carcinoma,Breast Invasive Ductal Carcinoma,IDC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000930,HCC1569,Breast,Invasive Breast Carcinoma,Breast Invasive Ductal Carcinoma,IDC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000931,HMCB,Skin,Melanoma,Melanoma,MEL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000932,SNU-1,Esophagus/Stomach,Esophagogastric Adenocarcinoma,Stomach Adenocarcinoma,STAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000936,EFO-27,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,Mucinous Ovarian Cancer,MOV,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000940,AN3 CA,Uterus,Endometrial Carcinoma,Endometrial Carcinoma,UCEC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000941,HEC-1-B,Uterus,Endometrial Carcinoma,Endometrial Carcinoma,UCEC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000943,RKO,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000945,NCI-H650,Lung,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,LUAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000946,HEC-265,Uterus,Endometrial Carcinoma,Endometrial Carcinoma,UCEC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000953,SUP-T1,Lymphoid,T-Lymphoblastic Leukemia/Lymphoma,T-Cell Acute Lymphoblastic Leukemia,Unavailable,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000954,HEC-1-A,Uterus,Endometrial Carcinoma,Endometrial Carcinoma,UCEC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000956,22Rv1,Prostate,Prostate Adenocarcinoma,Prostate Adenocarcinoma,PRAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000958,SW48,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000960,Reh,Lymphoid,B-Cell Acute Lymphoblastic Leukemia,B-Cell Acute Lymphoblastic Leukemia,Unavailable,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000961,Ishikawa (Heraklio) 02 ER-,Uterus,Endometrial Carcinoma,Endometrial Carcinoma,UCEC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000962,OC 314,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,Serous Ovarian Cancer,SOC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000963,CCK-81,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000965,RL95-2,Uterus,Endometrial Carcinoma,Uterine Adenosquamous Carcinoma,UASC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000966,IGROV1,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,Endometrioid Ovarian Cancer,EOV,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000967,SNU-C2A,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000971,HCT 116,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000972,HEC-151,Uterus,Endometrial Carcinoma,Endometrial Carcinoma,UCEC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000973,639-V,Bladder/Urinary Tract,Urethral Cancer,Urethral Urothelial Carcinoma,UCU,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000974,SNG-M,Uterus,Endometrial Carcinoma,Endometrial Carcinoma,UCEC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000976,HuCCT1,Biliary Tract,Intraductal Papillary Neoplasm of the Bile Duct,Intrahepatic Cholangiocarcinoma,IHCH,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000978,EN,Uterus,Endometrial Carcinoma,Endometrial Carcinoma,UCEC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000979,DU 145,Prostate,Prostate Adenocarcinoma,Prostate Adenocarcinoma,PRAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000980,NCI-H1155,Lung,Non-Small Cell Lung Cancer,Large Cell Lung Carcinoma,LCLC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000983,KCL-22,Myeloid,Myeloproliferative Neoplasms,"Chronic Myeloid Leukemia, BCR-ABL1+",CMLBCRABL1,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000984,HEC-6,Uterus,Endometrial Carcinoma,Uterine Adenosquamous Carcinoma,UASC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000985,LS411N,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000987,MeWo,Skin,Melanoma,Cutaneous Melanoma,SKCM,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000988,MFE-319,Uterus,Endometrial Carcinoma,Uterine Adenosquamous Carcinoma,UASC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000994,HEC-59,Uterus,Endometrial Carcinoma,Endometrial Carcinoma,UCEC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000995,JURKAT,Lymphoid,T-Lymphoblastic Leukemia/Lymphoma,T-Cell Acute Lymphoblastic Leukemia,Unavailable,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000996,HEC-251,Uterus,Endometrial Carcinoma,Endometrial Carcinoma,UCEC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-000997,HCT-15,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-001041,CHL-1-DM,Skin,Melanoma,Melanoma,MEL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-001048,COV504,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,Serous Ovarian Cancer,SOC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-001129,MONO-MAC-1,Myeloid,Acute Myeloid Leukemia,Acute Monoblastic/Monocytic Leukemia,AMOL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-001145,OC 316,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,Serous Ovarian Cancer,SOC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-001190,SK-MEL-2,Skin,Melanoma,Melanoma,MEL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-001239,WM-266-4,Skin,Melanoma,Melanoma,MEL,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-001306,8305C,Thyroid,Anaplastic Thyroid Cancer,Anaplastic Thyroid Cancer,THAP,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-001307,8505C,Thyroid,Anaplastic Thyroid Cancer,Anaplastic Thyroid Cancer,THAP,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+ACH-001318,PLC/PRF/5,Liver,Hepatocellular Carcinoma,Hepatocellular Carcinoma,HCC,Exact supplied identifier match,Supplied DepMap Model.csv; ModelID
+SIDM00003,M14,Skin,Melanoma,Melanoma,MEL,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00023,TE-12,Esophagus/Stomach,Esophageal Squamous Cell Carcinoma,Esophageal Squamous Cell Carcinoma,ESCC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00042,PL4,Pancreas,Pancreatic Adenocarcinoma,Pancreatic Adenocarcinoma,PAAD,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00043,PCI-4B,Head and Neck,Head and Neck Squamous Cell Carcinoma,Larynx Squamous Cell Carcinoma,LXSC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00044,PCI-30,Head and Neck,Head and Neck Squamous Cell Carcinoma,Oral Cavity Squamous Cell Carcinoma,OCSC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00045,HSC-39,Esophagus/Stomach,Esophagogastric Adenocarcinoma,Signet Ring Cell Carcinoma of the Stomach,SSRCC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00047,EMC-BAC-2,Lung,Non-Small Cell Lung Cancer,Non-Small Cell Lung Cancer,NSCLC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00049,DIFI,Bowel,Colorectal Adenocarcinoma,Colorectal Adenocarcinoma,COADREAD,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00054,Unavailable,Unavailable,Unavailable,Unavailable,Unavailable,No exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00056,K5,Thyroid,Well-Differentiated Thyroid Cancer,Papillary Thyroid Cancer,THPA,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00064,HLE,Liver,Hepatocellular Carcinoma,Hepatocellular Carcinoma,HCC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00077,BICR 10,Head and Neck,Head and Neck Squamous Cell Carcinoma,Oral Cavity Squamous Cell Carcinoma,OCSC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00082,SK-MEL-2,Skin,Melanoma,Melanoma,MEL,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00086,RXF393,Kidney,Renal Cell Carcinoma,Renal Cell Carcinoma,RCC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00091,OVCAR-5,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,High-Grade Serous Ovarian Cancer,HGSOC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00094,SN12C,Kidney,Renal Cell Carcinoma,Renal Cell Carcinoma,RCC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00096,SR-786,Lymphoid,Mature T and NK Neoplasms,Anaplastic Large-Cell Lymphoma ALK Positive,ALCLALKP,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00098,H2731,Pleura,Pleural Mesothelioma,"Pleural Mesothelioma, Sarcomatoid Type",PLSMESO,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00099,H2722,Pleura,Pleural Mesothelioma,Pleural Mesothelioma,PLMESO,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00100,H2595,Pleura,Pleural Mesothelioma,"Pleural Mesothelioma, Epithelioid Type",PLEMESO,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00101,H2591,Pleura,Pleural Mesothelioma,"Pleural Mesothelioma, Epithelioid Type",PLEMESO,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00102,H2461,Pleura,Pleural Mesothelioma,"Pleural Mesothelioma, Epithelioid Type",PLEMESO,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00103,H2373,Pleura,Pleural Mesothelioma,"Pleural Mesothelioma, Sarcomatoid Type",PLSMESO,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00104,H2369,Pleura,Pleural Mesothelioma,Pleural Mesothelioma,PLMESO,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00111,U-251 MG,CNS/Brain,Adult-Type Diffuse Glioma,"Astrocytoma, IDH-Mutant",ASTR,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00113,TK-10,Kidney,Renal Cell Carcinoma,Renal Clear Cell Carcinoma,CCRCC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00114,H513,Lung,Non-Small Cell Lung Cancer,Lung Adenosquamous Carcinoma,LUAS,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00118,HCC2998,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00120,DU 145,Prostate,Prostate Adenocarcinoma,Prostate Adenocarcinoma,PRAD,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00121,CCRF-CEM,Lymphoid,T-Lymphoblastic Leukemia/Lymphoma,T-Cell Acute Lymphoblastic Leukemia,Unavailable,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00127,JHU-022,Head and Neck,Head and Neck Squamous Cell Carcinoma,Larynx Squamous Cell Carcinoma,LXSC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00129,G-MEL,Skin,Melanoma,Cutaneous Melanoma,SKCM,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00136,HT-29,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00137,NCI-H3122,Lung,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,LUAD,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00145,MOLT-4,Lymphoid,T-Lymphoblastic Leukemia/Lymphoma,T-Cell Acute Lymphoblastic Leukemia,Unavailable,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00154,H2795,Pleura,Pleural Mesothelioma,"Pleural Mesothelioma, Epithelioid Type",PLEMESO,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00156,NB7,Peripheral Nervous System,Neuroblastoma,Neuroblastoma,NBL,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00174,BB49-HNC,Head and Neck,Head and Neck Squamous Cell Carcinoma,Oral Cavity Squamous Cell Carcinoma,OCSC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00176,CHSA8926,Bone,Chondrosarcoma,Chondrosarcoma,CHS,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00180,LB996-RCC,Kidney,Renal Cell Carcinoma,Renal Cell Carcinoma,RCC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00181,LB831-BLC,Bladder/Urinary Tract,Bladder Urothelial Carcinoma,Bladder Urothelial Carcinoma,BLCA,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00182,LB771-HNC,Head and Neck,Head and Neck Squamous Cell Carcinoma,Head and Neck Squamous Cell Carcinoma,HNSC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00188,HA7-RCC,Kidney,Renal Cell Carcinoma,Renal Cell Carcinoma,RCC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00190,CP66-MEL,Skin,Melanoma,Melanoma,MEL,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00193,SNU-81,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00195,EW-24,Bone,Ewing Sarcoma,Ewing Sarcoma,ES,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00196,EW-22,Bone,Ewing Sarcoma,Ewing Sarcoma,ES,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00197,EW-18,Bone,Ewing Sarcoma,Ewing Sarcoma,ES,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00198,EW-16,Bone,Ewing Sarcoma,Ewing Sarcoma,ES,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00199,CS1,Bone,Chondrosarcoma,Chondrosarcoma,CHS,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00201,EW-7,Bone,Ewing Sarcoma,Ewing Sarcoma,ES,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00202,EW-3,Bone,Ewing Sarcoma,Ewing Sarcoma,ES,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00203,EW-11,Bone,Ewing Sarcoma,Ewing Sarcoma,ES,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00205,EW-1,Bone,Ewing Sarcoma,Ewing Sarcoma,ES,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00211,ALL-PO,Lymphoid,B-Cell Acute Lymphoblastic Leukemia,B-Cell Acute Lymphoblastic Leukemia,Unavailable,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00214,SNU-407,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00216,SNU-175,Bowel,Colorectal Adenocarcinoma,Mucinous Adenocarcinoma of the Colon and Rectum,MACR,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00218,RO82-W-1,Thyroid,Well-Differentiated Thyroid Cancer,Follicular Thyroid Cancer,THFO,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00224,IST-MES1,Pleura,Pleural Mesothelioma,"Pleural Mesothelioma, Epithelioid Type",PLEMESO,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00225,IST-MEL1,Skin,Melanoma,Melanoma,MEL,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00227,GI-ME-N,Peripheral Nervous System,Neuroblastoma,Neuroblastoma,NBL,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00230,IST-SL2,Lung,Lung Neuroendocrine Tumor,Small Cell Lung Cancer,SCLC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00231,NCC010,Kidney,Renal Cell Carcinoma,Renal Cell Carcinoma,RCC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00233,ATN-1,Lymphoid,T-Lymphoblastic Leukemia/Lymphoma,T-Cell Acute Lymphoblastic Leukemia,Unavailable,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00234,TC-YIK,Cervix,Small Cell Carcinoma of the Cervix,Small Cell Carcinoma of the Cervix,SCCE,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00241,OCUB-M,Breast,Invasive Breast Carcinoma,Invasive Breast Carcinoma,BRCA,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00242,NOS-1,Bone,Osteosarcoma,Osteosarcoma,OS,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00243,NEC8,Testis,Non-Seminomatous Germ Cell Tumor,Embryonal Carcinoma,EMBCA,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00244,NB69,Peripheral Nervous System,Neuroblastoma,Neuroblastoma,NBL,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00250,TE-4,Esophagus/Stomach,Esophageal Squamous Cell Carcinoma,Esophageal Squamous Cell Carcinoma,ESCC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00251,TGBC11TKB,Esophagus/Stomach,Esophagogastric Adenocarcinoma,Stomach Adenocarcinoma,STAD,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00252,TGBC1TKB,Biliary Tract,Intracholecystic Papillary Neoplasm,Gallbladder Cancer,GBC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00256,NB14,Peripheral Nervous System,Neuroblastoma,Neuroblastoma,NBL,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00257,NB13,Peripheral Nervous System,Neuroblastoma,Neuroblastoma,NBL,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00258,NB12,Peripheral Nervous System,Neuroblastoma,Neuroblastoma,NBL,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00259,NB10,Peripheral Nervous System,Neuroblastoma,Neuroblastoma,NBL,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00260,MKN28,Esophagus/Stomach,Esophagogastric Adenocarcinoma,Tubular Stomach Adenocarcinoma,TSTAD,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00261,ES8,Bone,Ewing Sarcoma,Ewing Sarcoma,ES,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00262,ES6,Bone,Ewing Sarcoma,Ewing Sarcoma,ES,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00263,ES5,Bone,Ewing Sarcoma,Ewing Sarcoma,ES,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00264,ES4,Bone,Ewing Sarcoma,Ewing Sarcoma,ES,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00266,ES1,Bone,Ewing Sarcoma,Ewing Sarcoma,ES,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00267,TGBC24TKB,Biliary Tract,Intracholecystic Papillary Neoplasm,"Gallbladder Adenocarcinoma, NOS",GBAD,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00269,ES7,Bone,Ewing Sarcoma,Ewing Sarcoma,ES,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00274,GCIY,Esophagus/Stomach,Esophagogastric Adenocarcinoma,Stomach Adenocarcinoma,STAD,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00276,ETK-1,Biliary Tract,Intraductal Papillary Neoplasm of the Bile Duct,Intrahepatic Cholangiocarcinoma,IHCH,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00277,EOL-1,Myeloid,Acute Myeloid Leukemia,Acute Myeloid Leukemia,AML,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00285,CHP-134,Peripheral Nervous System,Neuroblastoma,Neuroblastoma,NBL,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00287,BALL-1,Lymphoid,B-Cell Acute Lymphoblastic Leukemia,B-Cell Acute Lymphoblastic Leukemia,Unavailable,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00289,HAL-01,Lymphoid,B-Cell Acute Lymphoblastic Leukemia,B-Cell Acute Lymphoblastic Leukemia,Unavailable,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00291,HMV-II,Vulva/Vagina,Mucosal Melanoma of the Vulva/Vagina,Mucosal Melanoma of the Vulva/Vagina,VMM,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00292,Lu-165,Lung,Lung Neuroendocrine Tumor,Small Cell Lung Cancer,SCLC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00293,Lu-139,Lung,Lung Neuroendocrine Tumor,Small Cell Lung Cancer,SCLC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00294,Lu-135,Lung,Lung Neuroendocrine Tumor,Small Cell Lung Cancer,SCLC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00299,MFH-ino,Soft Tissue,Undifferentiated Pleomorphic Sarcoma/Malignant Fibrous Histiocytoma/High-Grade Spindle Cell Sarcoma,Undifferentiated Pleomorphic Sarcoma/Malignant Fibrous Histiocytoma/High-Grade Spindle Cell Sarcoma,MFH,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00302,KGN,Ovary/Fallopian Tube,Sex Cord Stromal Tumor,Granulosa Cell Tumor,GRCT,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00308,KU812,Myeloid,Myeloproliferative Neoplasms,"Chronic Myeloid Leukemia, BCR-ABL1+",CMLBCRABL1,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00309,H2803,Pleura,Pleural Mesothelioma,Pleural Mesothelioma,PLMESO,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00310,H2804,Pleura,Pleural Mesothelioma,Pleural Mesothelioma,PLMESO,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00311,H2810,Pleura,Pleural Mesothelioma,"Pleural Mesothelioma, Epithelioid Type",PLEMESO,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00316,YH-13,CNS/Brain,Adult-Type Diffuse Glioma,"Glioblastoma, IDH-Wildtype",GB,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00317,VMRC-RCZ,Kidney,Renal Cell Carcinoma,Renal Cell Carcinoma,RCC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00320,VMRC-LCD,Lung,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,LUAD,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00323,TK,Lymphoid,Non-Hodgkin Lymphoma,Mature B-Cell Neoplasms,MBN,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00324,TGW,Peripheral Nervous System,Neuroblastoma,Neuroblastoma,NBL,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00326,TE-8,Esophagus/Stomach,Esophageal Squamous Cell Carcinoma,Esophageal Squamous Cell Carcinoma,ESCC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00328,TE-6,Esophagus/Stomach,Esophageal Squamous Cell Carcinoma,Esophageal Squamous Cell Carcinoma,ESCC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00332,MFM-223,Breast,Invasive Breast Carcinoma,Breast Invasive Ductal Carcinoma,IDC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00343,LN-405,CNS/Brain,Adult-Type Diffuse Glioma,"Glioblastoma, IDH-Wildtype",GB,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00346,LAMA-84,Myeloid,Myeloproliferative Neoplasms,"Chronic Myeloid Leukemia, BCR-ABL1+",CMLBCRABL1,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00350,SAT,Head and Neck,Head and Neck Squamous Cell Carcinoma,Head and Neck Squamous Cell Carcinoma,HNSC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00351,SAS,Head and Neck,Head and Neck Squamous Cell Carcinoma,Oral Cavity Squamous Cell Carcinoma,OCSC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00362,P32-ISH,Lymphoid,Mature B-Cell Neoplasms,Burkitt Lymphoma,BL,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00364,P30/OHK,Lymphoid,B-Cell Acute Lymphoblastic Leukemia,B-Cell Acute Lymphoblastic Leukemia,Unavailable,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00367,SBC-3,Lung,Lung Neuroendocrine Tumor,Small Cell Lung Cancer,SCLC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00371,SUIT-2,Pancreas,Pancreatic Adenocarcinoma,Pancreatic Adenocarcinoma,PAAD,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00374,SLVL,Lymphoid,Mature B-Cell Neoplasms,Splenic Marginal Zone Lymphoma,SMZL,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00375,SKN-3,Head and Neck,Head and Neck Squamous Cell Carcinoma,Oral Cavity Squamous Cell Carcinoma,OCSC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00377,SKN,Uterus,Uterine Sarcoma/Mesenchymal,Uterine Leiomyosarcoma,ULMS,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00379,SK-MG-1,CNS/Brain,Adult-Type Diffuse Glioma,"Astrocytoma, IDH-Mutant",ASTR,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00381,SKG-IIIa,Cervix,Cervical Squamous Cell Carcinoma,Cervical Squamous Cell Carcinoma,CESC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00384,SCC-3,Lymphoid,Non-Hodgkin Lymphoma,Mature B-Cell Neoplasms,MBN,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00388,MHH-PREB-1,Lymphoid,Non-Hodgkin Lymphoma,Non-Hodgkin Lymphoma,NHL,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00389,SU-DHL-10,Lymphoid,Mature B-Cell Neoplasms,"Diffuse Large B-Cell Lymphoma, NOS",DLBCLNOS,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00393,SK-GT-2,Esophagus/Stomach,Esophagogastric Adenocarcinoma,Stomach Adenocarcinoma,STAD,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00394,SISO,Cervix,Cervical Adenocarcinoma,Cervical Adenocarcinoma,CEAD,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00406,SU-DHL-5,Lymphoid,Mature B-Cell Neoplasms,"Diffuse Large B-Cell Lymphoma, NOS",DLBCLNOS,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00407,SU-DHL-6,Lymphoid,Mature B-Cell Neoplasms,"Diffuse Large B-Cell Lymphoma, NOS",DLBCLNOS,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00410,YT,Lymphoid,Non-Hodgkin Lymphoma,Non-Hodgkin Lymphoma,NHL,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00411,YAPC,Pancreas,Pancreatic Adenocarcinoma,Pancreatic Adenocarcinoma,PAAD,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00412,WSU-NHL,Lymphoid,Mature B-Cell Neoplasms,"Diffuse Large B-Cell Lymphoma, NOS",DLBCLNOS,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00414,VM-CUB1,Bladder/Urinary Tract,Bladder Urothelial Carcinoma,Bladder Urothelial Carcinoma,BLCA,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00416,VAL,Lymphoid,Mature B-Cell Neoplasms,"Diffuse Large B-Cell Lymphoma, NOS",DLBCLNOS,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00417,U266B1,Lymphoid,Mature B-Cell Neoplasms,Plasma Cell Myeloma,PCM,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00418,TT2609-C02,Thyroid,Well-Differentiated Thyroid Cancer,Follicular Thyroid Cancer,THFO,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00420,SW-1710,Bladder/Urinary Tract,Bladder Urothelial Carcinoma,Bladder Urothelial Carcinoma,BLCA,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00422,SUP-HD1,Lymphoid,Hodgkin Lymphoma,Hodgkin Lymphoma,HL,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00424,U-698-M,Lymphoid,Non-Hodgkin Lymphoma,Non-Hodgkin Lymphoma,NHL,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00427,Unavailable,Unavailable,Unavailable,Unavailable,Unavailable,No exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00438,MN-60,Lymphoid,Mature B-Cell Neoplasms,Burkitt Lymphoma,BL,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00441,ML-2,Myeloid,Acute Myeloid Leukemia,Acute Myeloid Leukemia,AML,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00444,OAC-M5.1,Esophagus/Stomach,Esophagogastric Adenocarcinoma,Esophageal Adenocarcinoma,ESCA,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00445,OACp4C,Esophagus/Stomach,Esophagogastric Adenocarcinoma,Esophageal Adenocarcinoma,ESCA,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00448,RC-K8,Lymphoid,Mature B-Cell Neoplasms,Germinal Center B-Cell Type,GCB,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00465,OVMIU,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,High-Grade Serous Ovarian Cancer,HGSOC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00466,OVKATE,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,High-Grade Serous Ovarian Cancer,HGSOC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00472,PEO1,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,Serous Ovarian Cancer,SOC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00482,RPMI-8866,Myeloid,Myeloproliferative Neoplasms,"Chronic Myeloid Leukemia, BCR-ABL1+",CMLBCRABL1,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00483,SK-GT-4,Esophagus/Stomach,Esophagogastric Adenocarcinoma,Esophageal Adenocarcinoma,ESCA,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00487,CCK-81,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00488,CaR-1,Bowel,Colorectal Adenocarcinoma,Rectal Adenocarcinoma,READ,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00489,Ca9-22,Head and Neck,Head and Neck Squamous Cell Carcinoma,Oral Cavity Squamous Cell Carcinoma,OCSC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00490,Becker,CNS/Brain,Adult-Type Diffuse Glioma,"Astrocytoma, IDH-Mutant",ASTR,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00491,ASH-3,Thyroid,Anaplastic Thyroid Cancer,Anaplastic Thyroid Cancer,THAP,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00496,HTC-C3,Thyroid,Anaplastic Thyroid Cancer,Anaplastic Thyroid Cancer,THAP,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00498,SNU-C5,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00501,BICR 78,Head and Neck,Head and Neck Squamous Cell Carcinoma,Oral Cavity Squamous Cell Carcinoma,OCSC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00504,MOG-G-UVW,CNS/Brain,Adult-Type Diffuse Glioma,"Astrocytoma, IDH-Mutant",ASTR,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00508,COR-L32,Lung,Non-Small Cell Lung Cancer,Lung Squamous Cell Carcinoma,LUSC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00517,H3118,Head and Neck,Salivary Carcinoma,Mucoepidermoid Carcinoma,MUCC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00519,H2869,Pleura,Pleural Mesothelioma,"Pleural Mesothelioma, Biphasic Type",PLBMESO,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00520,H2818,Pleura,Pleural Mesothelioma,"Pleural Mesothelioma, Epithelioid Type",PLEMESO,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00527,MDST8,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00528,MDA-MB-361,Breast,Invasive Breast Carcinoma,Invasive Breast Carcinoma,BRCA,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00530,KYAE-1,Esophagus/Stomach,Esophagogastric Adenocarcinoma,Esophageal Adenocarcinoma,ESCA,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00532,MOG-G-CCM,CNS/Brain,Adult-Type Diffuse Glioma,"Astrocytoma, IDH-Mutant",ASTR,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00534,HT115,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00535,H-EMC-SS,Bone,Chondrosarcoma,Extraskeletal Myxoid Chondrosarcoma,EMCHS,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00537,GP5d,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00538,ESO51,Esophagus/Stomach,Esophagogastric Adenocarcinoma,Esophageal Adenocarcinoma,ESCA,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00539,ESO26,Esophagus/Stomach,Esophagogastric Adenocarcinoma,Adenocarcinoma of the Gastroesophageal Junction,GEJ,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00540,DOK,Head and Neck,"Head and Neck Carcinoma, Other","Head and Neck Carcinoma, Other",OHNCA,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00541,HT-55,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00542,D-392MG,CNS/Brain,Adult-Type Diffuse Glioma,"Glioblastoma, IDH-Wildtype",GB,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00543,GAK,Vulva/Vagina,Mucosal Melanoma of the Vulva/Vagina,Mucosal Melanoma of the Vulva/Vagina,VMM,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00544,GOTO,Peripheral Nervous System,Neuroblastoma,Neuroblastoma,NBL,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00549,LC4-1,Lymphoid,B-Cell Acute Lymphoblastic Leukemia,B-Cell Acute Lymphoblastic Leukemia,Unavailable,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00550,KYSE-50,Esophagus/Stomach,Esophageal Squamous Cell Carcinoma,Esophageal Squamous Cell Carcinoma,ESCC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00551,KYSE-220,Esophagus/Stomach,Esophageal Squamous Cell Carcinoma,Esophageal Squamous Cell Carcinoma,ESCC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00553,KY821,Myeloid,Acute Myeloid Leukemia,Acute Myelomonocytic Leukemia,AMML,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00561,MLMA,Lymphoid,Mature B-Cell Neoplasms,Hairy Cell Leukemia,HCL,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00562,MRK-nu-1,Breast,Invasive Breast Carcinoma,Breast Invasive Lobular Carcinoma,ILC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00565,OSC-20,Head and Neck,Head and Neck Squamous Cell Carcinoma,Oral Cavity Squamous Cell Carcinoma,OCSC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00569,NY,Bone,Osteosarcoma,Osteosarcoma,OS,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00576,NKM-1,Myeloid,Acute Myeloid Leukemia,Acute Myeloid Leukemia,AML,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00577,NH-12,Peripheral Nervous System,Neuroblastoma,Neuroblastoma,NBL,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00579,NB(TU)1-10,Peripheral Nervous System,Neuroblastoma,Neuroblastoma,NBL,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00583,KP-1N,Pancreas,Pancreatic Adenocarcinoma,Pancreatic Adenocarcinoma,PAAD,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00584,HuO-3N1,Bone,Osteosarcoma,Osteosarcoma,OS,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00591,HO-1-u-1,Head and Neck,Head and Neck Squamous Cell Carcinoma,Oral Cavity Squamous Cell Carcinoma,OCSC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00592,HO-1-N-1,Head and Neck,Head and Neck Squamous Cell Carcinoma,Oral Cavity Squamous Cell Carcinoma,OCSC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00596,HEC-1,Uterus,Endometrial Carcinoma,Endometrial Carcinoma,UCEC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00599,HuO9,Bone,Osteosarcoma,Osteosarcoma,OS,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00600,IHH-4,Thyroid,Well-Differentiated Thyroid Cancer,Papillary Thyroid Cancer,THPA,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00606,KNS-62,Lung,Non-Small Cell Lung Cancer,Lung Squamous Cell Carcinoma,LUSC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00612,KINGS-1,CNS/Brain,Adult-Type Diffuse Glioma,"Astrocytoma, IDH-Mutant, Grade 2",ASTR2,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00621,EW-13,Bone,Ewing Sarcoma,Ewing Sarcoma,ES,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00623,MOT,Lymphoid,Mature B-Cell Neoplasms,Hairy Cell Leukemia,HCL,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00627,ME-180,Cervix,Cervical Squamous Cell Carcinoma,Cervical Squamous Cell Carcinoma,CESC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00631,MDA-MB-330,Breast,Invasive Breast Carcinoma,Breast Invasive Lobular Carcinoma,ILC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00632,IM-9,Myeloid,Non-Cancerous,Immortalized Blood,Unavailable,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00636,MC-CAR,Lymphoid,Non-Cancerous,B lymphoblast,Unavailable,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00638,MS751,Cervix,Cervical Squamous Cell Carcinoma,Cervical Squamous Cell Carcinoma,CESC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00642,NCI-H1417,Lung,Lung Neuroendocrine Tumor,Small Cell Lung Cancer,SCLC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00655,NCCIT,Testis,Non-Seminomatous Germ Cell Tumor,Embryonal Carcinoma,EMBCA,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00659,M059J,CNS/Brain,Adult-Type Diffuse Glioma,"Glioblastoma, IDH-Wildtype",GB,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00668,Hs-445,Lymphoid,Hodgkin Lymphoma,Hodgkin Lymphoma,HL,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00677,LS513,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00679,HT-3,Cervix,Cervical Adenocarcinoma,Cervical Adenocarcinoma,CEAD,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00680,LS 180,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00688,JSC-1,Lymphoid,Mature B-Cell Neoplasms,Primary Effusion Lymphoma,PEL,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00699,NCI-H2141,Lung,Lung Neuroendocrine Tumor,Small Cell Lung Cancer,SCLC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00700,NCI-H2135,Lung,Non-Small Cell Lung Cancer,Non-Small Cell Lung Cancer,NSCLC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00719,NCI-H345,Lung,Lung Neuroendocrine Tumor,Small Cell Lung Cancer,SCLC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00721,NCI-H250,Lung,Lung Neuroendocrine Tumor,Small Cell Lung Cancer,SCLC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00732,D-263MG,CNS/Brain,Adult-Type Diffuse Glioma,"Glioblastoma, IDH-Wildtype",GB,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00758,NCI-H1993,Lung,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,LUAD,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00781,SNUC2B,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00783,HCT 116,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00789,HCT-15,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00792,NCI-H1688,Lung,Lung Neuroendocrine Tumor,Small Cell Lung Cancer,SCLC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00793,EB-3,Lymphoid,Mature B-Cell Neoplasms,Burkitt Lymphoma,BL,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00808,JiyoyeP-2003,Lymphoid,Mature B-Cell Neoplasms,Burkitt Lymphoma,BL,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00810,A427,Lung,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,LUAD,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00813,RPMI 6666,Lymphoid,B-Cell Acute Lymphoblastic Leukemia,B-Cell Acute Lymphoblastic Leukemia,Unavailable,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00814,SW-13,Adrenal Gland,Adrenocortical Carcinoma,Adrenocortical Carcinoma,ACC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00817,RCC-JW,Kidney,Renal Cell Carcinoma,Renal Clear Cell Carcinoma,CCRCC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00826,COLO 205,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00832,SW948,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00833,SW837,Bowel,Colorectal Adenocarcinoma,Rectal Adenocarcinoma,READ,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00834,SW1463,Bowel,Colorectal Adenocarcinoma,Rectal Adenocarcinoma,READ,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00835,SW1116,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00837,SW48,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00841,SW 620,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00842,COLO-320-HSR,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00846,HeLa,Cervix,Cervical Adenocarcinoma,Endocervical Adenocarcinoma,ECAD,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00859,Farage,Lymphoid,Mature B-Cell Neoplasms,Germinal Center B-Cell Type,GCB,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00863,EB-2,Lymphoid,Mature B-Cell Neoplasms,Burkitt Lymphoma,BL,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00864,DoTc2 4510,Cervix,Mixed Cervical Carcinoma,Mixed Cervical Carcinoma,MCCE,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00875,HCC1806,Breast,Breast Ductal Carcinoma In Situ,Breast Ductal Carcinoma In Situ,DCIS,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00885,HCC1187,Breast,Invasive Breast Carcinoma,Breast Invasive Ductal Carcinoma,IDC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00889,C-33 A,Cervix,Cervical Squamous Cell Carcinoma,Cervical Squamous Cell Carcinoma,CESC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00896,BC-1,Lymphoid,Mature B-Cell Neoplasms,Primary Effusion Lymphoma,PEL,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00900,ARH-77,Myeloid,Non-Cancerous,Immortalized Blood,Unavailable,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00905,C-4 I,Cervix,Cervical Squamous Cell Carcinoma,Cervical Squamous Cell Carcinoma,CESC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00917,CESS,Myeloid,Acute Myeloid Leukemia,Acute Myeloid Leukemia,AML,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00923,Ca Ski,Cervix,Cervical Squamous Cell Carcinoma,Cervical Squamous Cell Carcinoma,CESC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00929,CAL-78,Bone,Chondrosarcoma,Dedifferentiated Chondrosarcoma,DDCHS,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00930,CAL-72,Bone,Osteosarcoma,Osteosarcoma,OS,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00935,CAL-39,Vulva/Vagina,Squamous Cell Carcinoma of the Vulva/Vagina,Squamous Cell Carcinoma of the Vulva/Vagina,VSC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00948,DG-75,Lymphoid,Mature B-Cell Neoplasms,Burkitt Lymphoma,BL,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00951,CTV-1,Lymphoid,T-Lymphoblastic Leukemia/Lymphoma,T-Cell Acute Lymphoblastic Leukemia,Unavailable,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00953,CPC-N,Lung,Lung Neuroendocrine Tumor,Small Cell Lung Cancer,SCLC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00954,COLO 824,Breast,"Breast Neoplasm, NOS","Breast Neoplasm, NOS",BNNOS,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00958,CML-T1,Myeloid,Myeloproliferative Neoplasms,"Chronic Myeloid Leukemia, BCR-ABL1+",CMLBCRABL1,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00960,CL-40,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00962,BV-173,Lymphoid,B-Cell Acute Lymphoblastic Leukemia,B-Cell Acute Lymphoblastic Leukemia,Unavailable,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00964,BPH-1,Prostate,Non-Cancerous,"Hyperplasia, Prostate",Unavailable,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00967,OVCA420,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,Serous Ovarian Cancer,SOC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00968,Hey,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,High-Grade Serous Ovarian Cancer,HGSOC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00969,DOV13,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,Serous Ovarian Cancer,SOC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00970,DSH1,Bladder/Urinary Tract,Bladder Urothelial Carcinoma,Bladder Urothelial Carcinoma,BLCA,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00971,ZR-75-30,Breast,Invasive Breast Carcinoma,Breast Invasive Lobular Carcinoma,ILC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00973,WM793,Skin,Melanoma,Melanoma,MEL,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00974,WM35,Skin,Melanoma,Melanoma,MEL,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00975,WM278,Skin,Melanoma,Melanoma,MEL,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM00976,WM1552C,Skin,Melanoma,Cutaneous Melanoma,SKCM,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01006,KARPAS-620,Lymphoid,Mature B-Cell Neoplasms,Plasma Cell Myeloma,PCM,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01007,KARPAS-45,Lymphoid,T-Lymphoblastic Leukemia/Lymphoma,T-Cell Acute Lymphoblastic Leukemia,Unavailable,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01011,KARPAS-1106P,Lymphoid,Mature B-Cell Neoplasms,Primary Mediastinal (Thymic) Large B-Cell Lymphoma (PMBL),PMBL,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01019,KMOE-2,Myeloid,Acute Myeloid Leukemia,Acute Myeloid Leukemia,AML,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01041,FLO-1,Esophagus/Stomach,Esophagogastric Adenocarcinoma,Esophageal Adenocarcinoma,ESCA,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01042,Evsa-T,Breast,Invasive Breast Carcinoma,Breast Invasive Lobular Carcinoma,ILC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01047,EM-2,Myeloid,Myeloproliferative Neoplasms,"Chronic Myeloid Leukemia, BCR-ABL1+",CMLBCRABL1,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01050,EGI-1,Biliary Tract,Intraductal Papillary Neoplasm of the Bile Duct,Extrahepatic Cholangiocarcinoma,EHCH,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01064,HDLM-2,Lymphoid,Hodgkin Lymphoma,Hodgkin Lymphoma,HL,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01073,HC-1,Lymphoid,Mature B-Cell Neoplasms,Hairy Cell Leukemia,HCL,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01090,RKO,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01092,RF-48,Lymphoid,Non-Hodgkin Lymphoma,Non-Hodgkin Lymphoma,NHL,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01093,SIHA,Cervix,Cervical Squamous Cell Carcinoma,Cervical Squamous Cell Carcinoma,CESC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01095,SJRH-30,Soft Tissue,Rhabdomyosarcoma,Alveolar Rhabdomyosarcoma,ARMS,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01097,SK-PN-DW,Bone,Ewing Sarcoma,Ewing Sarcoma,ES,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01098,SK-N-SH,Peripheral Nervous System,Neuroblastoma,Neuroblastoma,NBL,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01102,WIL2-NS,Myeloid,Hereditary Spherocytosis,Spherocytosis,Unavailable,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01114,PWR-1E,Prostate,Non-Cancerous,Immortalized Prostate Cells,Unavailable,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01120,NCI-H720,Lung,Lung Neuroendocrine Tumor,Lung Carcinoid,LUCA,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01122,NCI-H661,Lung,Non-Small Cell Lung Cancer,Large Cell Lung Carcinoma,LCLC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01126,NCI-H64,Lung,Lung Neuroendocrine Tumor,Small Cell Lung Cancer,SCLC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01132,PFSK-1,CNS/Brain,Embryonal Tumor,Primitive Neuroectodermal Tumor,PNET,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01133,NCI-H835,Lung,Lung Neuroendocrine Tumor,Lung Carcinoid,LUCA,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01140,PA-1 [PA1],Ovary/Fallopian Tube,Ovarian Germ Cell Tumor,Mixed Germ Cell Tumor,OMGCT,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01145,SNU-16,Esophagus/Stomach,Esophagogastric Adenocarcinoma,Stomach Adenocarcinoma,STAD,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01146,SNU-1,Esophagus/Stomach,Esophagogastric Adenocarcinoma,Stomach Adenocarcinoma,STAD,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01149,NCI-H847,Lung,Lung Neuroendocrine Tumor,Small Cell Lung Cancer,SCLC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01155,SW 1088,CNS/Brain,Adult-Type Diffuse Glioma,"Astrocytoma, IDH-Mutant",ASTR,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01159,SW872,Soft Tissue,Liposarcoma,Liposarcoma,LIPO,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01160,SW 780,Bladder/Urinary Tract,Bladder Urothelial Carcinoma,Bladder Urothelial Carcinoma,BLCA,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01161,SW982,Soft Tissue,Synovial Sarcoma,Synovial Sarcoma,SYNS,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01163,SW 1573,Lung,Non-Small Cell Lung Cancer,Lung Adenocarcinoma,LUAD,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01168,SW 626,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01174,SW756,Cervix,Cervical Squamous Cell Carcinoma,Cervical Squamous Cell Carcinoma,CESC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01175,SW684,Soft Tissue,Fibrosarcoma,Fibrosarcoma,FIBS,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01179,VA-ES-BJ,Soft Tissue,Epithelioid Sarcoma,Epithelioid Sarcoma,EPIS,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01183,UMC-11,Lung,Lung Neuroendocrine Tumor,Lung Carcinoid,LUCA,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01187,UACC-812,Breast,Invasive Breast Carcinoma,Breast Invasive Lobular Carcinoma,ILC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01197,SNU-C1,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01198,ST486,Lymphoid,Mature B-Cell Neoplasms,Burkitt Lymphoma,BL,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01205,TUR,Myeloid,Acute Myeloid Leukemia,Acute Monoblastic/Monocytic Leukemia,AMOL,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01206,IMR-5,Peripheral Nervous System,Neuroblastoma,Neuroblastoma,NBL,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01220,LNZTA3WT4,CNS/Brain,Adult-Type Diffuse Glioma,"Astrocytoma, IDH-Mutant",ASTR,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01228,CHL-1,Skin,Melanoma,Melanoma,MEL,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01229,BE2-M17,Peripheral Nervous System,Neuroblastoma,Neuroblastoma,NBL,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01233,C2BBe1,Bowel,Colorectal Adenocarcinoma,Colon Adenocarcinoma,COAD,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01237,C3A,Liver,Hepatoblastoma,Hepatoblastoma,LIHB,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01245,BE-13,Lymphoid,T-Lymphoblastic Leukemia/Lymphoma,T-Cell Acute Lymphoblastic Leukemia,Unavailable,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01247,Ramos-2G6-4C10,Lymphoid,Mature B-Cell Neoplasms,Burkitt Lymphoma,BL,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01248,CGTH-W-1,Head and Neck,Head and Neck Squamous Cell Carcinoma,Head and Neck Squamous Cell Carcinoma,HNSC,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01251,H9,Lymphoid,Mature T and NK Neoplasms,Sezary Syndrome,SS,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID
+SIDM01259,GR-ST,Lymphoid,B-Cell Acute Lymphoblastic Leukemia,B-Cell Acute Lymphoblastic Leukemia,Unavailable,Exact supplied identifier match,Supplied DepMap Model.csv; SangerModelID

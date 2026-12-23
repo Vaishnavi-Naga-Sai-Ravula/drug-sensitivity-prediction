@@ -1,0 +1,10 @@
+{
+  "author_record": "https://zenodo.org/records/7532963",
+  "author_archive_size": 202075387,
+  "author_archive_md5": "6181e23e3caea99ae20f3a24dc68c017",
+  "local_archive_size": 202075387,
+  "local_archive_md5": "6181e23e3caea99ae20f3a24dc68c017",
+  "identical_author_archive": true,
+  "correction": "Published paper explicitly says z-score normalization. Author code consuming prepared input directly does not establish absence of normalization upstream. Prior description of direct input as closer to paper was too strong.",
+  "supplement_status": "Supplement is DOCX per article index, not assumed PDF; exact hyperparameter table not yet retrieved."
+}

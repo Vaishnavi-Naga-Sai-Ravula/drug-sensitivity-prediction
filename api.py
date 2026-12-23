@@ -3,11 +3,14 @@ from contextlib import asynccontextmanager
 from typing import Literal
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
-from pathdsp.inference import model_resource, dataset_resource, predict_pairs
+from pathdsp.inference import candidate_model_resource, inference_model_version, model_resource, dataset_resource, predict_pairs
 
 @asynccontextmanager
 async def lifespan(app):
+    from pathdsp.operations import validate_deployment_config
+    validate_deployment_config()
     model_resource()
+    candidate_model_resource()
     for name in ('GDSC', 'CCLE'):
         dataset_resource(name)
     yield
@@ -21,6 +24,11 @@ app.middleware('http')(controls.middleware)
 @app.get('/health/live')
 def live():
     return {'status':'alive'}
+
+@app.get('/v1/intended-use')
+def intended_use():
+    from pathdsp.readiness import intended_use_status
+    return intended_use_status()
 
 @app.get('/v1/model-card')
 def model_card():
@@ -41,13 +49,14 @@ class PredictionRequest(BaseModel):
 @app.get('/health/ready')
 def ready():
     try:
-        _, _, version = model_resource()
+        versions = {name: inference_model_version(name) for name in ('GDSC', 'CCLE')}
         for name in ('GDSC', 'CCLE'):
             bundle = dataset_resource(name)
             predict_pairs(name, [(bundle.drug_ids[0], bundle.cell_ids[0])])
     except (ValueError, RuntimeError, OSError) as exc:
         raise HTTPException(503, 'Model or bundled data failed readiness validation.') from exc
-    return {'status': 'ready', 'model_version': version, 'purpose': 'research only'}
+    return {'status': 'ready', 'model_versions': versions, 'purpose': 'research only',
+            'clinical_use_validated':False,'meaning':'Inference health only; not clinical or production certification.'}
 
 @app.post('/v1/predict')
 def predict(request: PredictionRequest):

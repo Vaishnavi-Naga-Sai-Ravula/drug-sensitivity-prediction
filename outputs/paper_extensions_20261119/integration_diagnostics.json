@@ -1,0 +1,7 @@
+{
+  "integration_points": 256,
+  "baseline": "Standardized zero feature vector",
+  "prediction_minus_baseline": -2.4079551696777344,
+  "attribution_sum": -2.407955667186425,
+  "completeness_residual": 4.975086906888748e-07
+}

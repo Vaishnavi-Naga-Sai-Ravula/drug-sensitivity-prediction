@@ -1,0 +1,9 @@
+{
+  "original_input_sha256": "4f8db09c20ef6f01ed500786cc4458ee860cfaf80d8cdb7d2ede3898d99b2eee",
+  "compressed_npz_sha256": "189c7827f6cf81ece31023ede736cf2586e962cfced78906f9f313a044b75adb",
+  "pairs": 37732,
+  "features": 1031,
+  "target": "Supplied resp = negative log10 IC50; unchanged",
+  "transformation": "Reorder to existing feature/pair order; float32 conversion; lossless repeated-entity compression; no additional scaling",
+  "limitations": "Author-ready input table is already prepared; raw upstream transformation and leakage provenance are not independently established. Not new independent data."
+}

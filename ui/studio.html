@@ -1,0 +1,323 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+:root{--ink:#edf7fa;--muted:#9ebacb;--accent:#67f3ca;--accent2:#70b7ff;--warm:#ffb686;--line:#264a5d;--panel:#071726;--panel2:#0d2438;--glow:rgba(82,235,196,.20);--glow2:rgba(92,166,255,.16);--ring:rgba(128,225,220,.18);--btn-bg:rgba(14,38,56,.62);--btn-active:rgba(103,243,202,.15)}
+*{box-sizing:border-box}
+body{margin:0;font:14px Inter,system-ui,sans-serif;color:var(--ink);background:transparent}
+body.light{--ink:#0f2b3c;--muted:#426476;--accent:#0b7b73;--accent2:#2563ba;--warm:#c45c3c;--line:#b7d2df;--panel:#f2f8fc;--panel2:#e3f0f6;--glow:rgba(14,158,148,.16);--glow2:rgba(37,99,186,.12);--ring:rgba(15,120,118,.18);--btn-bg:rgba(255,255,255,.78);--btn-active:rgba(11,123,115,.13)}
+.studio{height:700px;position:relative;isolation:isolate;overflow:hidden;border-radius:24px;border:1px solid var(--line);background:radial-gradient(ellipse 62% 68% at 76% 46%,var(--glow),transparent 62%),radial-gradient(ellipse 46% 52% at 18% 82%,var(--glow2),transparent 60%),linear-gradient(142deg,var(--panel),var(--panel2));box-shadow:0 22px 55px rgba(0,12,24,.18)}
+.studio:before{content:'';position:absolute;top:0;left:0;right:0;height:1.5px;background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),transparent);opacity:.85}
+.studio:after{content:'';position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--ring) 1px,transparent 1px),linear-gradient(90deg,var(--ring) 1px,transparent 1px);background-size:56px 56px;opacity:.22;mask-image:radial-gradient(circle at 75% 48%,#000 18%,transparent 75%)}
+.copy{position:relative;padding:48px 4.5%;width:50%;z-index:2;pointer-events:none}
+.kicker{font:10.5px ui-monospace,monospace;letter-spacing:2.6px;color:var(--accent);display:flex;align-items:center;gap:10px;font-weight:650}
+.kicker:before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 18px var(--accent);animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.4);opacity:.6}}
+h1{font-size:clamp(38px,4.2vw,64px);font-weight:520;letter-spacing:-2.4px;line-height:1.05;margin:28px 0 18px;color:var(--ink)}
+h1 em{display:block;font-family:Georgia,serif;font-weight:400;font-size:1.05em;background:linear-gradient(95deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.12}
+p{font-size:14.5px;line-height:1.78;max-width:410px;color:var(--muted);margin:0}
+.hero-facts{display:flex;gap:28px;margin-top:34px;flex-wrap:wrap}
+.hero-facts div{padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--btn-bg);backdrop-filter:blur(10px);min-width:112px}
+.hero-facts b{display:block;font:24px ui-monospace,monospace;font-weight:650;letter-spacing:-.8px;color:var(--ink)}
+.hero-facts small{display:block;color:var(--muted);font-size:8.5px;letter-spacing:1.6px;margin-top:4px;font-weight:600}
+.scene-field{position:absolute;top:0;right:0;width:54%;height:100%}
+.scene-field:before{content:'';position:absolute;left:9%;right:9%;top:11%;bottom:17%;border:1px solid var(--ring);border-radius:50%;transform:rotate(-24deg);pointer-events:none}
+.scene-field:after{content:'';position:absolute;left:16%;right:16%;top:18%;bottom:24%;border:1px dashed var(--ring);border-radius:50%;transform:rotate(22deg);pointer-events:none;opacity:.65}
+canvas{position:absolute;width:100%;height:100%;inset:0;outline:none;cursor:grab;z-index:1}
+canvas:active{cursor:grabbing}
+canvas:focus-visible{outline:2px solid var(--accent);outline-offset:-8px;border-radius:20px}
+.field-id{position:absolute;top:24px;right:26px;color:var(--accent);font:9.5px ui-monospace,monospace;letter-spacing:2.2px;pointer-events:none;z-index:2;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--btn-bg);backdrop-filter:blur(10px)}
+.drag-hint{position:absolute;top:24px;left:10%;color:var(--muted);font:9.5px ui-monospace,monospace;letter-spacing:1.2px;pointer-events:none;z-index:2;opacity:.85}
+.field-label{position:absolute;left:10%;right:6%;bottom:84px;pointer-events:none;z-index:2}
+.field-label strong{display:block;font-size:12.5px;font-weight:600;letter-spacing:.3px;color:var(--ink)}
+.field-label span{display:block;font-size:10px;line-height:1.55;color:var(--muted);margin-top:4px}
+.hover-note{position:absolute;top:62px;left:10%;right:6%;font:11.5px ui-monospace,monospace;color:var(--accent);font-weight:600;pointer-events:none;min-height:17px;z-index:2;text-shadow:0 1px 10px var(--panel)}
+.bottom{position:absolute;bottom:18px;left:4.5%;right:3%;border-top:1px solid var(--line);padding-top:14px;display:flex;justify-content:space-between;gap:12px;align-items:center;z-index:3}
+.scene-tabs{display:flex;gap:6px;flex-wrap:wrap}
+button{font:10.5px Inter,system-ui;font-weight:550;color:var(--muted);background:var(--btn-bg);border:1px solid var(--line);border-radius:9px;padding:8px 11px;cursor:pointer;backdrop-filter:blur(8px);transition:background .2s,color .2s,border-color .2s,transform .18s}
+button:hover{background:var(--btn-active);color:var(--ink);border-color:var(--accent);transform:translateY(-1px)}
+button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);background:var(--btn-active);box-shadow:0 0 14px var(--glow)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.motion-tools{display:flex;gap:5px;white-space:nowrap}
+.motion-tools button:disabled{cursor:default;opacity:.65;transform:none}
+.atlas-controls{position:absolute;right:3%;bottom:70px;z-index:4;color:var(--ink);background:var(--panel);padding:7px 10px;border-radius:10px;border:1px solid var(--line);font-size:11px;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.atlas-controls select{color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:2px 6px;font:inherit;margin-left:6px}
+.atlas-controls[hidden]{display:none}
+.compact .studio{height:282px}
+.compact .copy{padding:32px 4%;width:60%}
+.compact h1{font-size:clamp(26px,3vw,40px);letter-spacing:-1.6px;margin:18px 0 10px}
+.compact p{font-size:13px;max-width:460px}
+.compact .hero-facts,.compact .bottom,.compact .drag-hint,.compact .field-label{display:none}
+.compact .scene-field{width:46%}
+.compact .field-id{font-size:8.5px;top:18px;right:18px}
+.compact .hover-note{top:54px;font-size:10px}
+.compact>.motion-tools{position:absolute;bottom:18px;right:18px;z-index:4}
+@keyframes reveal{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.copy .kicker{animation:reveal .45s ease both}.copy h1{animation:reveal .65s .08s ease both}.copy p{animation:reveal .65s .15s ease both}.hero-facts{animation:reveal .65s .22s ease both}.scene-field{animation:reveal .85s .1s ease both}
+@media(max-width:820px){.studio{height:760px}.copy{padding:28px 6%;width:100%}h1{font-size:42px;max-width:420px;letter-spacing:-2px;margin:20px 0 14px}p{font-size:13px;max-width:360px}.hero-facts{gap:12px;margin-top:18px}.hero-facts div{padding:9px 12px;min-width:92px}.hero-facts b{font-size:20px}.scene-field{width:100%;height:46%;top:42%;bottom:auto}.field-id,.drag-hint{display:none}.field-label{bottom:10px;left:6%;right:6%}.bottom{left:5%;right:5%;bottom:14px;flex-wrap:wrap;gap:6px;padding-top:10px}.scene-tabs button{font-size:9.5px;padding:6px 8px}.motion-tools{margin-left:auto}.hover-note{top:8px;left:6%}.compact .studio{height:282px}.compact .copy{width:100%;padding:24px 6%}.compact h1{font-size:30px}.compact .scene-field{width:48%;height:100%;top:0;opacity:.22;pointer-events:none}.compact .hover-note{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body.reduced *{animation:none!important;transition:none!important}
+</style><body><section class="studio" aria-label="Interactive 3D computational oncology studio"><div class="copy"><div class="kicker">BIOVYRA / PATHDSP 3D STUDIO</div><h1>Decode the signal.<em>Explore the response.</em></h1><p>Connect molecular structure and cancer pathway enrichment in interactive 3D. Predict cell-line drug sensitivity, inspect uncertainty and SHAP evidence, and prioritize wet-lab hypotheses.</p><div class="hero-facts"><div><b>1,031</b><small>MULTI-OMIC INPUTS</small></div><div><b>167</b><small>BUNDLED DRUGS</small></div><div><b>797</b><small>CELL LINE IDS</small></div></div></div><div class="scene-field"><canvas tabindex="0" role="img" aria-label="Interactive 3D scientific scene. Drag in any direction to orbit in 3D, arrow keys to rotate or zoom."></canvas><div class="drag-hint">DRAG TO ORBIT 3D · HOVER NODES</div><div class="field-id">3D FIELD / 01</div><div class="hover-note"></div><div class="field-label"><strong></strong><span></span></div></div><label class="atlas-controls" hidden>Focus group <select id="atlas-group"></select></label><div class="bottom"><div class="scene-tabs" role="group" aria-label="3D scientific scene"><button data-scene="dna" aria-pressed="true">01 DNA Helix</button><button data-scene="molecule" aria-pressed="false">02 3D Molecule</button><button data-scene="cell" aria-pressed="false">03 Cell Landscape</button><button data-scene="atlas" aria-pressed="false">04 Feature Atlas</button><button data-scene="pathway" aria-pressed="false">05 Drug–Gene 3D</button><button data-scene="surface" aria-pressed="false">06 Response Terrain</button></div><div class="motion-tools"><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="reset-view" aria-label="Reset view">Reset</button><button id="pause" aria-pressed="false">Pause motion</button></div></div></section><script>
+const c=/*CONFIG*/{},source=c.data||{};
+if(!c.dark)document.body.classList.add('light');
+if(c.compact)document.body.classList.add('compact');
+if(c.reduced)document.body.classList.add('reduced');
+if(c.title)document.querySelector('h1').textContent=c.title;
+if(c.description)document.querySelector('.copy p').textContent=c.description;
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),pause=document.querySelector('#pause'),media=matchMedia('(prefers-reduced-motion: reduce)');
+let w=0,h=0,phase=0,rotY=0,rotX=0.18,velY=0,velX=0,zoom=1,scene=c.scene||'dna',stopped=!!c.reduced||media.matches,frame=0,previous=0,visible=true,drag=false,lastX=0,lastY=0,mouse=null,projected=[];
+const featureGroups=[['CHEM',256,'Morgan fingerprint bits · drug chemistry branch'],['DG-Net',196,'Drug-target pathway enrichment · NetPEA'],['EXP',187,'Gene-expression pathway enrichment · ssGSEA'],['MUT-Net',196,'Somatic mutation pathway enrichment · NetPEA'],['CNV-Net',196,'Copy-number pathway enrichment · NetPEA']];
+const atlasSelect=document.querySelector('#atlas-group');
+featureGroups.forEach(([name])=>atlasSelect.add(new Option(name,name)));
+atlasSelect.onchange=()=>{labels();render()};
+const sceneIndex={dna:'01',molecule:'02',cell:'03',atlas:'04',pathway:'05',surface:'06',response:'06',evaluation:'07',architecture:'08'};
+const notes={
+ dna:['3D DNA Double Helix','Interactive 3D helical pathway metaphor · drag to orbit in full 3D'],
+ molecule:['Afatinib · PubChem CID 10184653','Real public 3D conformer geometry & covalent bonds · drag to rotate'],
+ cell:['3D Cancer Cell Landscape','Interactive conceptual tumor micro-environment & nuclear signaling'],
+ atlas:['1,031-Feature Multi-Omic Atlas','Verified 5-group PathDSP schema · CHEM, DG-Net, EXP, MUT-Net & CNV-Net'],
+ pathway:['Afatinib Drug–Gene 3D Network','Reported DGIdb 5.0.13 interactions with animated signal propagation'],
+ surface:['3D Sensitivity Response Terrain','Illustrative 3D dose-pathway sensitivity landscape · drag to tilt & inspect'],
+ response:['3D Concentration–Response Field','Illustrative sigmoidal response geometry · drag to inspect'],
+ evaluation:['3D Held-Out Prediction Field','240 recorded GDSC held-out drug–cell pairs in 3D space'],
+ architecture:['3D Neural Integration Pipeline','1,031 features → 1000 → 800 → 500 → 100 → −log₁₀(IC50)']
+};
+const pal=c.dark?{
+ a:'#67f3ca',b:'#70b7ff',c:'#b69cff',warm:'#ffb580',edge:'rgba(126,214,226,0.42)',
+ glow:'rgba(103,243,202,0.55)',dust:'rgba(150,224,242,0.22)',shade:'#0b3145',spec:'#ebffff',ring:'rgba(103,243,202,0.16)'
+}:{
+ a:'#0a8a7e',b:'#2563ba',c:'#6d4fc2',warm:'#c95b38',edge:'rgba(28,96,122,0.34)',
+ glow:'rgba(11,138,126,0.35)',dust:'rgba(22,102,130,0.20)',shade:'#426d82',spec:'#ffffff',ring:'rgba(11,123,115,0.16)'
+};
+function labels(){
+ const note=notes[scene]||notes.dna;
+ document.querySelector('.field-label strong').textContent=note[0];
+ document.querySelector('.field-id').textContent='3D FIELD / '+(sceneIndex[scene]||'01');
+ document.querySelector('.atlas-controls').hidden=scene!=='atlas';
+ const group=featureGroups.find(row=>row[0]===atlasSelect.value);
+ document.querySelector('.field-label span').textContent=scene==='atlas'?group[0]+' · '+group[1]+' inputs · '+group[2]:note[1];
+ document.querySelectorAll('[data-scene]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scene===scene)));
+ pause.textContent=(c.reduced||media.matches)?'Motion reduced':stopped?'Resume motion':'Pause motion';
+ pause.disabled=!!c.reduced||media.matches;
+ pause.setAttribute('aria-pressed',String(stopped));
+}
+labels();
+function p3(v,scale,cx,cy){
+ let[x,y,z]=v;
+ const px=mouse&&!stopped?(mouse.x/w-.5)*.16:0, py=mouse&&!stopped?(mouse.y/h-.5)*.12:0;
+ const ay=rotY+px+(scene==='dna'?phase*.14:phase*(c.compact?.12:.28));
+ const ax=rotX+py+(scene==='surface'?0.42:0);
+ const tilt=scene==='dna'?-.58:0.06;
+ const xx=x*Math.cos(ay)-z*Math.sin(ay), zz=x*Math.sin(ay)+z*Math.cos(ay);
+ const tx=xx*Math.cos(tilt)-y*Math.sin(tilt), ty=xx*Math.sin(tilt)+y*Math.cos(tilt);
+ const yy=ty*Math.cos(ax)-zz*Math.sin(ax), depth=ty*Math.sin(ax)+zz*Math.cos(ax);
+ const k=680/(680+depth)*scale;
+ return{x:cx+tx*k,y:cy+yy*k,z:depth,k};
+}
+function geometry(){
+ let nodes=[],edges=[],pulses=[];
+ const put=(xyz,r,color,label)=>{nodes.push({xyz,r,color,label});return nodes.length-1};
+ if(scene==='dna'){
+  for(let i=0;i<42;i++){
+   const t=i*.35+phase*.65,y=(i-20.5)*8.1;
+   put([Math.cos(t)*52,y,Math.sin(t)*52],5.8,i%2?pal.b:pal.a,'DNA strand A · pathway backbone');
+   put([Math.cos(t+Math.PI)*52,y,Math.sin(t+Math.PI)*52],5.8,i%2?pal.c:pal.b,'DNA strand B · pathway backbone');
+   edges.push([i*2,i*2+1,c.dark?'rgba(255,190,132,0.42)':'rgba(198,108,68,0.38)',2.1]);
+   if(i){
+    edges.push([i*2,i*2-2,pal.a,3.1],[i*2+1,i*2-1,pal.b,3.1]);
+    if(i%6===0)pulses.push([i*2,i*2+1,(phase*0.8+i*.17)%1,pal.warm]);
+   }
+  }
+ }else if(scene==='molecule'&&source.molecule){
+  const colors=c.dark?{1:'#b8cad4',6:'#6ba8bc',7:'#66adff',8:'#ff8b80',9:'#67f3ca',17:'#7ad99c'}:{1:'#7a94a3',6:'#2c5d72',7:'#2466cc',8:'#cf4c42',9:'#0c8f7d',17:'#1e8a5c'};
+  const symbols={1:'H',6:'C',7:'N',8:'O',9:'F',17:'Cl'};
+  source.molecule.atoms.forEach((a,i)=>put(a.xyz,a.element===1?2.9:7.6,colors[a.element]||pal.c,(symbols[a.element]||a.element)+' · Afatinib atom '+(i+1)));
+  edges=source.molecule.bonds.map((e,idx)=>{if(idx%5===0)pulses.push([e[0],e[1],(phase*.7+idx*.2)%1,pal.a]);return[...e,pal.edge,3.2]});
+ }else if(scene==='cell'){
+  for(let i=0;i<11;i++){
+   let t=i*2.39996,r=i?Math.sqrt(i)*58:0;
+   const z=Math.sin(i*3.4+phase*.5)*52;
+   put([Math.cos(t)*r,Math.sin(t)*r*.75,z],28+(i%3)*6,i%2?pal.a:pal.b,'Tumor cell cluster '+(i+1));
+   if(i>0){edges.push([0,i,pal.edge,1.2]);if(i%2===0)pulses.push([0,i,(phase*.5+i*.13)%1,pal.a]);}
+  }
+ }else if(scene==='atlas'){
+  featureGroups.forEach(([name,count,description],i)=>{
+   const focused=name===atlasSelect.value,x=(i-2)*68;
+   for(let j=0;j<14;j++){
+    const angle=j*Math.PI/7+phase*(focused?.25:.06);
+    const rad=focused?56:44;
+    put([x,Math.cos(angle)*rad,Math.sin(angle)*rad],focused?6.4:3.4,focused?pal.a:pal.b,name+' · '+count+' inputs · '+description);
+    if(j)edges.push([i*14+j-1,i*14+j,focused?pal.a:pal.edge,focused?2:1.1]);
+   }
+   edges.push([i*14+13,i*14,focused?pal.a:pal.edge,focused?2:1.1]);
+  });
+ }else if(scene==='pathway'&&source.network){
+  put([0,0,0],16,pal.warm,'Afatinib · targeted kinase inhibitor');
+  source.network.genes.forEach((g,i)=>{
+   const a=i*2.39996,r=68+Math.sqrt(i)*22;
+   const n=put([Math.cos(a)*r,Math.sin(a)*r*.72,Math.sin(i*1.3)*54],i<7?7.4:4.8,i%2?pal.a:pal.b,g.name+' · '+g.sources.join(', '));
+   edges.push([0,n,pal.edge,1.4]);
+   if(i%3===0)pulses.push([0,n,(phase*.65+i*.11)%1,pal.a]);
+  });
+ }else if(scene==='surface'){
+  const gx=11,gz=11;
+  for(let ix=0;ix<gx;ix++){
+   for(let iz=0;iz<gz;iz++){
+    const u=(ix/(gx-1))*2-1, v=(iz/(gz-1))*2-1;
+    const wave=Math.sin(u*2.7+phase*.75)*Math.cos(v*2.4-phase*.5)*46 + Math.exp(-(u*u+v*v)*2.6)*58 - 18;
+    const x=u*138, z=v*138, y=-wave;
+    const col=wave>26?pal.a:wave>0?pal.b:pal.warm;
+    const idx=put([x,y,z],wave>28?4.4:3.1,col,'Sensitivity score '+((wave+45)/20).toFixed(2)+' · Pathway × Dose grid');
+    if(ix>0)edges.push([idx,idx-gz,pal.edge,1.25]);
+    if(iz>0)edges.push([idx,idx-1,pal.edge,1.25]);
+   }
+  }
+ }else if(scene==='evaluation'&&source.evaluation){
+  source.evaluation.forEach((a,i)=>put(a.xyz,3.4,i%3===0?pal.a:pal.b,a.drug+' × '+a.cell+' · recorded held-out pair'));
+ }else if(scene==='architecture'){
+  const sizes=[7,9,8,6,4];
+  let offset=0,layers=[];
+  for(let l=0;l<sizes.length;l++){
+   const ids=[];
+   for(let i=0;i<sizes[l];i++){
+    const y=(i-(sizes[l]-1)/2)*28, z=Math.sin(i*1.1+l)*28;
+    ids.push(put([(l-2)*72,y,z],l===4?7.5:5.6,l===4?pal.warm:l%2?pal.b:pal.a,'Neural layer '+(l+1)+' · node '+(i+1)));
+   }
+   if(l>0){
+    const prev=layers[l-1];
+    prev.forEach((a,ai)=>ids.forEach((b,bi)=>{if((ai+bi)%2===0){edges.push([a,b,pal.edge,1]);if((ai+bi)%6===0)pulses.push([a,b,(phase*.9+l*.2+ai*.07)%1,pal.a])}}));
+   }
+   layers.push(ids);
+  }
+ }else{
+  for(let i=0;i<46;i++){
+   const u=(i-22.5)/4.2, x=(i-22.5)*6.8, y=82-164/(1+Math.exp(-u));
+   const z=Math.sin(i*.28+phase*.6)*28;
+   put([x,y,z],4.2,i<23?pal.warm:pal.a,'Dose-response trajectory · IC50 transition');
+   if(i){edges.push([i-1,i,pal.a,2.4]);if(i%9===0)pulses.push([i-1,i,(phase*1.1+i*.1)%1,pal.b])}
+  }
+ }
+ return{nodes,edges,pulses};
+}
+function sphere(v,r,color){
+ r*=v.k;if(r<.7)return;
+ const g=ctx.createRadialGradient(v.x-r*.34,v.y-r*.36,.1,v.x,v.y,r);
+ g.addColorStop(0,pal.spec);
+ g.addColorStop(.26,color);
+ g.addColorStop(1,pal.shade);
+ ctx.fillStyle=g;
+ ctx.beginPath();ctx.arc(v.x,v.y,r,0,Math.PI*2);ctx.fill();
+}
+function render(){
+ if(!w)return;
+ ctx.clearRect(0,0,w,h);
+ const scale=Math.min(w/500,h/490)*zoom*(c.compact?.84:1.05);
+ const cx=w*.51, cy=h*(c.compact?.48:.45)+(scene==='dna'&&!stopped?Math.sin(phase*.7)*5:0);
+ const {nodes,edges,pulses}=geometry();
+ projected=nodes.map(n=>({...p3(n.xyz,scale,cx,cy),...n}));
+ // Subtle 3D orbital gyroscope rings
+ ctx.save();
+ ctx.strokeStyle=pal.ring;ctx.lineWidth=1.1;
+ for(let r=0;r<2;r++){
+  ctx.beginPath();
+  ctx.ellipse(cx,cy,(185+r*24)*scale,(62+r*18)*scale,(-0.42+r*0.85)+rotY*.12,0,Math.PI*2);
+  ctx.stroke();
+ }
+ ctx.restore();
+ // Ambient 3D floating depth field
+ for(let i=0;i<38;i++){
+  const t=i*2.39996+phase*.04, v=p3([Math.cos(t)*215,Math.sin(t)*185,Math.sin(i*3.1)*105],scale,cx,cy);
+  ctx.fillStyle=pal.dust;ctx.beginPath();ctx.arc(v.x,v.y,Math.max(.8,1.5*v.k),0,Math.PI*2);ctx.fill();
+ }
+ // 3D depth-shaded edges
+ edges.forEach(([i,j,color,width])=>{
+  const a=projected[i],b=projected[j];if(!a||!b)return;
+  ctx.strokeStyle=color;ctx.lineWidth=Math.max(.6,width*scale*(a.k+b.k)*.5);
+  ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+ });
+ // Animated energy pulses traveling along 3D connections
+ if(!stopped){
+  pulses.forEach(([i,j,u,color])=>{
+   const a=projected[i],b=projected[j];if(!a||!b)return;
+   const px=a.x+(b.x-a.x)*u, py=a.y+(b.y-a.y)*u;
+   ctx.fillStyle=color;ctx.shadowColor=color;ctx.shadowBlur=10;
+   ctx.beginPath();ctx.arc(px,py,2.6*scale,0,Math.PI*2);ctx.fill();
+   ctx.shadowBlur=0;
+  });
+ }
+ // Depth-sorted 3D spheres
+ projected.slice().sort((a,b)=>b.z-a.z).forEach(v=>{
+  if(scene==='cell'){
+   ctx.globalAlpha=.44;sphere(v,v.r,v.color);ctx.globalAlpha=1;
+   ctx.strokeStyle=v.color;ctx.globalAlpha=.5;ctx.lineWidth=1.2;
+   ctx.beginPath();ctx.ellipse(v.x,v.y,v.r*v.k,v.r*v.k*.82,.25,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1;
+   sphere({...v,x:v.x+4*v.k,y:v.y-2*v.k},v.r*.32,pal.c);
+  }else{
+   sphere(v,v.r,v.color);
+  }
+ });
+ if(mouse){
+  const near=projected.filter(p=>Math.hypot(p.x-mouse.x,p.y-mouse.y)<Math.max(14,p.r*p.k+3)).sort((a,b)=>Math.hypot(a.x-mouse.x,a.y-mouse.y)-Math.hypot(b.x-mouse.x,b.y-mouse.y))[0];
+  document.querySelector('.hover-note').textContent=near?.label||'';
+  if(near){
+   ctx.strokeStyle=pal.accent;ctx.lineWidth=1.6;
+   ctx.beginPath();ctx.arc(near.x,near.y,Math.max(9,near.r*near.k+5),0,Math.PI*2);ctx.stroke();
+  }
+ }
+ window.pathdspScene={scene,pointCount:nodes.length,edgeCount:edges.length,animated:!stopped,provenance:notes[scene]?.[1]};
+}
+function resize(){
+ if(!ctx){canvas.hidden=true;document.querySelector('.field-label strong').textContent='3D scene unavailable';document.querySelector('.field-label span').textContent='The research workspace is available below.';return}
+ const r=canvas.getBoundingClientRect();w=r.width;h=r.height;
+ const d=Math.min(devicePixelRatio||1,1.75);
+ canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0);render();
+}
+function schedule(){cancelAnimationFrame(frame);if(!stopped&&visible&&!document.hidden)frame=requestAnimationFrame(tick)}
+function tick(t){
+ if(t-previous>=28){
+  const dt=previous?Math.min((t-previous)/1000,.06):0;
+  phase+=dt;
+  if(!drag){rotY+=velY;rotX=Math.max(-1.1,Math.min(1.1,rotX+velX));velY*=.92;velX*=.92}
+  previous=t;render();
+ }
+ schedule();
+}
+document.querySelectorAll('[data-scene]').forEach(b=>b.onclick=()=>{scene=b.dataset.scene;phase=0;rotX=scene==='surface'?0.28:0.18;labels();render()});
+pause.onclick=()=>{stopped=!stopped;previous=0;labels();render();schedule()};
+media.addEventListener('change',e=>{stopped=!!c.reduced||e.matches;labels();render();schedule()});
+if(c.compact){
+ const tools=document.querySelector('.motion-tools');
+ document.querySelector('.studio').append(tools);
+ tools.querySelector('#reset-view').hidden=true;
+ tools.querySelector('#pause').hidden=true;
+}
+document.querySelector('#reset-view').onclick=()=>{zoom=1;rotY=0;rotX=0.18;velX=velY=0;phase=0;mouse=null;render()};
+document.querySelector('#zoom-in').onclick=()=>{zoom=Math.min(1.65,zoom+.12);render()};
+document.querySelector('#zoom-out').onclick=()=>{zoom=Math.max(.55,zoom-.12);render()};
+canvas.onpointerdown=e=>{drag=true;lastX=e.clientX;lastY=e.clientY;velX=velY=0;canvas.setPointerCapture(e.pointerId)};
+canvas.onpointerup=()=>drag=false;
+canvas.onpointercancel=()=>drag=false;
+canvas.onpointermove=e=>{
+ const r=canvas.getBoundingClientRect();mouse={x:e.clientX-r.left,y:e.clientY-r.top};
+ if(drag){
+  const dx=(e.clientX-lastX)*.01, dy=(e.clientY-lastY)*.008;
+  rotY+=dx; rotX=Math.max(-1.1,Math.min(1.1,rotX+dy));
+  velY=dx*.35; velX=dy*.35;
+  lastX=e.clientX; lastY=e.clientY;
+ }
+ render();
+};
+canvas.onpointerleave=()=>{mouse=null;document.querySelector('.hover-note').textContent='';render()};
+canvas.onkeydown=e=>{
+ if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){
+  e.preventDefault();
+  if(e.key==='ArrowLeft')rotY-=.14;
+  if(e.key==='ArrowRight')rotY+=.14;
+  if(e.key==='ArrowUp')rotX=Math.max(-1.1,rotX-.12);
+  if(e.key==='ArrowDown')rotX=Math.min(1.1,rotX+.12);
+  render();
+ }
+};
+document.addEventListener('visibilitychange',()=>{previous=0;schedule()});
+const ro=new ResizeObserver(resize);ro.observe(canvas);
+const io=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;schedule()});io.observe(canvas);
+window.addEventListener('pagehide',()=>{cancelAnimationFrame(frame);ro.disconnect();io.disconnect()});
+resize();schedule();
+</script></body></html>

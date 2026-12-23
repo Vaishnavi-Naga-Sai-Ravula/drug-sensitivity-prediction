@@ -1,0 +1,43 @@
+{
+  "input_sha256": "a798079c1ad67dabcfebeee6afbe68179bfe749810757f9608b0166a0cbc6131",
+  "all_manifest_hashes_verified": true,
+  "metrics_recomputed": 16,
+  "histories": [
+    {
+      "optimizer": "adamw",
+      "file": "seed_42_fold_1_p0.1_history.csv",
+      "epochs": 46,
+      "best_epoch": 38,
+      "train_rmse_at_best": 0.267768298104386,
+      "tune_rmse": 0.4152989685535431,
+      "last_tune": 0.420102596282959
+    },
+    {
+      "optimizer": "adamw",
+      "file": "seed_42_fold_1_p0.2_history.csv",
+      "epochs": 42,
+      "best_epoch": 34,
+      "train_rmse_at_best": 0.3611949977436354,
+      "tune_rmse": 0.4193994104862213,
+      "last_tune": 0.4211771190166473
+    },
+    {
+      "optimizer": "adam",
+      "file": "seed_42_fold_1_p0.1_history.csv",
+      "epochs": 36,
+      "best_epoch": 28,
+      "train_rmse_at_best": 0.3329264121381186,
+      "tune_rmse": 0.4237589538097381,
+      "last_tune": 0.4243659973144531
+    },
+    {
+      "optimizer": "adam",
+      "file": "seed_42_fold_1_p0.2_history.csv",
+      "epochs": 33,
+      "best_epoch": 25,
+      "train_rmse_at_best": 0.3993903290084373,
+      "tune_rmse": 0.4305131733417511,
+      "last_tune": 0.4305527508258819
+    }
+  ]
+}

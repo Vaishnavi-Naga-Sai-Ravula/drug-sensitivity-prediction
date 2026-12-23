@@ -1,0 +1,58 @@
+{
+  "release_scope": "research prototype",
+  "clinical_use_validated": false,
+  "production_capacity_proven": false,
+  "supported_use": "Explore drug response in supported cancer cell-line feature profiles.",
+  "unsupported_use": [
+    "patient treatment selection",
+    "dose selection",
+    "patient prognosis"
+  ],
+  "blocking_evidence": [
+    "No patient-outcome or prospective clinical validation supplied.",
+    "GDSC historical holdout reused during model selection; fresh independent validation required.",
+    "CCLE joint-model test is within-source, not independent GDSC-only transfer.",
+    "Exact supplied cell identity links reveal cross-source development exposure in existing candidate test cells; unresolved identities remain.",
+    "Prediction intervals and abstention thresholds are not independently validated.",
+    "Source concentration units remain qualified as assumed.",
+    "Sustained hosted load, security, recovery and monitoring require deployment validation."
+  ],
+  "saved_evaluation": {
+    "GDSC_reused_pair_holdout": {
+      "source": "outputs\\holdout_predictions.csv",
+      "sha256": "4eecf50408d9c4a5781aa5556cc18b277b71ce0dbc916ca6bc993b61c5768617",
+      "pairs": 7547,
+      "mae_neglog10": 0.30971149188574404,
+      "rmse_neglog10": 0.41967265665820286,
+      "r2": 0.8800462595707603,
+      "median_fold_error": 1.739622435408449,
+      "fraction_over_2fold_error": 0.40280906320392207,
+      "fraction_over_10fold_error": 0.026765602226050088,
+      "absolute_log_error_95th_percentile": 0.8397161379999998
+    },
+    "GDSC_only_external_CCLE": {
+      "source": "outputs\\ccle_external_predictions.csv",
+      "sha256": "2d469f58e67f3dfda897e5d28481f34a00440346fe523db2b4b6a71945cd4ad1",
+      "pairs": 10602,
+      "mae_neglog10": 0.8861970505583088,
+      "rmse_neglog10": 1.084878140068364,
+      "r2": -0.5235240712196494,
+      "median_fold_error": 6.217309682548077,
+      "fraction_over_2fold_error": 0.8008866251650631,
+      "fraction_over_10fold_error": 0.3860592341067723,
+      "absolute_log_error_95th_percentile": 2.063501881999997
+    },
+    "joint_candidate_CCLE_cell_holdout": {
+      "source": "artifacts\\ccle_adapted\\ccle_heldout_predictions.csv",
+      "sha256": "602e57db1f1065e057d0047981aa20c40104eec6f42136222a9d6be85dc211b1",
+      "pairs": 2134,
+      "mae_neglog10": 0.2647189213389878,
+      "rmse_neglog10": 0.43557955681660554,
+      "r2": 0.7317805119985421,
+      "median_fold_error": 1.362536436927412,
+      "fraction_over_2fold_error": 0.2891283973758201,
+      "fraction_over_10fold_error": 0.04779756326148079,
+      "absolute_log_error_95th_percentile": 0.9697955174999997
+    }
+  }
+}

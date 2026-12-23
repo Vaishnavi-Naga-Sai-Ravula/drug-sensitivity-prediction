@@ -1,0 +1,61 @@
+{
+  "version": "PathDSP-v8-Aux9-Matern-LocalFusion",
+  "elapsed_seconds": 973.1,
+  "protocol": "5x10-fold repeated CV (Aux9 + Mat\u00e9rn-3/2 fused with verified v7+v5+v6)",
+  "aux9_drugs": [
+    "GNE-317",
+    "KRAS (G12C) Inhibitor-12",
+    "LJI308",
+    "Mirin",
+    "PRIMA-1MET",
+    "Picolinici-acid",
+    "Pyridostatin",
+    "Telomerase Inhibitor IX",
+    "YK-4-279"
+  ],
+  "v7_repbag_eb": {
+    "n": 37732,
+    "mae": 0.2520573833888451,
+    "mse": 0.11716866408935328,
+    "rmse": 0.3422990857267271,
+    "r2": 0.9191443398960776,
+    "pcc": 0.9587262434138446,
+    "spearman": 0.9384247065525861
+  },
+  "v8_super_eb": {
+    "n": 37732,
+    "mae": 0.25147752333978307,
+    "mse": 0.11644896386998431,
+    "rmse": 0.34124619246225196,
+    "r2": 0.9196409900607465,
+    "pcc": 0.9589888084223509,
+    "spearman": 0.9385275408478368
+  },
+  "v8_super_l1": {
+    "n": 37732,
+    "mae": 0.2514859862573635,
+    "mse": 0.1164985090958979,
+    "rmse": 0.3413187792898274,
+    "r2": 0.9196067999299861,
+    "pcc": 0.9589706749869955,
+    "spearman": 0.9385144293244636
+  },
+  "gate_vs_v7": {
+    "nonregression_checks": {
+      "mae_nonregression": true,
+      "mse_nonregression": true,
+      "rmse_nonregression": true,
+      "r2_nonregression": true,
+      "pcc_nonregression": true
+    },
+    "all_nonregression_passed": true,
+    "paper_targets": {
+      "MAE < 0.24": false,
+      "MSE < 0.1225": true,
+      "RMSE < 0.35": true,
+      "R2 > 0.92": false,
+      "PCC > 0.96": false
+    },
+    "all_paper_targets_met": false
+  }
+}

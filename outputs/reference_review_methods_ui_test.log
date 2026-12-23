@@ -1,0 +1,9 @@
+2026-11-10 04:34:16.466 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+test_serving_mode_does_not_allow_retraining (tests.test_interface.SearchTests.test_serving_mode_does_not_allow_retraining) ... 2026-11-10 04:34:16.469 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-10 04:34:16.470 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 4.387s
+
+OK

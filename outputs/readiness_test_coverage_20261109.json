@@ -1,0 +1,6 @@
+{
+  "expected_tests": 51,
+  "individually_passed_tests": 51,
+  "not_recorded_as_passed": [],
+  "limitation": "All individual test results are collected across diagnostic and isolated module runs. The combined process exited without a final suite result; its cause is not established. Software checks do not establish production or clinical safety."
+}

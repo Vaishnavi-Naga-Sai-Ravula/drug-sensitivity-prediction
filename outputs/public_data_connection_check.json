@@ -1,0 +1,14 @@
+{
+  "provider": "PubChem PUG REST",
+  "endpoint": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/10184653/property/MolecularFormula,InChIKey/JSON",
+  "authentication": "Public endpoint; no API key supplied or required for this request",
+  "use": "Optional compound identity metadata; not a training-data update or accuracy improvement",
+  "status": "verified response",
+  "properties": [
+    {
+      "CID": 10184653,
+      "MolecularFormula": "C24H25ClFN5O3",
+      "InChIKey": "ULXXDDBFHOBEHA-CWDCEQMOSA-N"
+    }
+  ]
+}

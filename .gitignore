@@ -26,3 +26,9 @@ drugs.tsv
 
 .local_backups/
 .local_training/
+/outputs/reference_video_review/
+catboost_info/
+app_data/biovyra_studio.db*
+app_data/biovyra_users.db*
+outputs/colab_data/GDSC.npz
+outputs/video_spelling/

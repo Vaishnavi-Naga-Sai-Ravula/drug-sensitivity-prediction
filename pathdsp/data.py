@@ -77,6 +77,95 @@ class DatasetBundle:
         return float(value) if pd.notna(value) else None
 
 
+def pair_features_from_sources(bundles, drug: str, cell: str, drug_source: str, cell_source: str) -> np.ndarray:
+    """Combine one drug feature row and one cell-line feature row from aligned sources."""
+    drug_bundle = bundles[drug_source.upper()]
+    cell_bundle = bundles[cell_source.upper()]
+    if drug_bundle.feature_names != cell_bundle.feature_names:
+        raise ValueError('Drug and cell-line feature definitions do not align across sources.')
+    dkey, ckey = normalize_id(drug), normalize_id(cell)
+    if dkey not in drug_bundle.drug_index:
+        raise KeyError(f"Drug '{drug}' does not have features in {drug_source}.")
+    if ckey not in cell_bundle.cell_index:
+        raise KeyError(f"Cell line '{cell}' does not have features in {cell_source}.")
+    drug_row = drug_bundle.drug_features[drug_bundle.drug_index[dkey]]
+    cell_row = cell_bundle.cell_features[cell_bundle.cell_index[ckey]]
+    return np.concatenate((drug_row, cell_row)).astype(np.float32, copy=False)
+
+
+def resolve_pair_sources(bundles, drug: str, cell: str, preferred_source: str):
+    """Resolve a same-source pair first, otherwise return separate feature sources."""
+    preferred = preferred_source.upper()
+    order = [preferred] + [name for name in ('GDSC', 'CCLE') if name in bundles and name != preferred]
+    dkey, ckey = normalize_id(drug), normalize_id(cell)
+    for source in order:
+        bundle = bundles[source]
+        if dkey in bundle.drug_index and ckey in bundle.cell_index:
+            return source, source, source, False
+    drug_sources = [source for source in order if dkey in bundles[source].drug_index]
+    cell_sources = [source for source in order if ckey in bundles[source].cell_index]
+    if not drug_sources or not cell_sources:
+        raise KeyError(f"Drug '{drug}' or cell line '{cell}' has no feature row in GDSC or CCLE.")
+    # The joint candidate is the only route that can apply source-specific transforms
+    # to separately sourced drug and cell-line features.
+    route = 'CCLE' if 'CCLE' in bundles else order[0]
+    return route, drug_sources[0], cell_sources[0], True
+
+
+class CrossSourceDatasetView:
+    """Catalogue view for combinations whose drug and cell features come from different sources."""
+
+    def __init__(self, route_source: str, bundles: dict[str, DatasetBundle]):
+        self.name = route_source.upper()
+        self._bundles = {name.upper(): bundle for name, bundle in bundles.items()}
+        self._base = self._bundles[self.name]
+        self.is_cross_source = True
+        self.drug_ids = list(dict.fromkeys(
+            value for source in ('GDSC', 'CCLE') if source in self._bundles
+            for value in self._bundles[source].drug_ids
+        ))
+        self.cell_ids = list(dict.fromkeys(
+            value for source in ('GDSC', 'CCLE') if source in self._bundles
+            for value in self._bundles[source].cell_ids
+        ))
+        self.drug_index = {normalize_id(value): index for index, value in enumerate(self.drug_ids)}
+        self.cell_index = {normalize_id(value): index for index, value in enumerate(self.cell_ids)}
+        self.feature_names = self._base.feature_names
+        self.feature_groups = self._base.feature_groups
+
+    def __getattr__(self, name):
+        return getattr(self._base, name)
+
+    def pair_feature_sources(self, drug: str, cell: str) -> tuple[str, str]:
+        dkey, ckey = normalize_id(drug), normalize_id(cell)
+        source_order = [self.name] + [name for name in ('GDSC', 'CCLE') if name in self._bundles and name != self.name]
+        drug_sources = [name for name in source_order if dkey in self._bundles[name].drug_index]
+        cell_sources = [name for name in source_order if ckey in self._bundles[name].cell_index]
+        if not drug_sources:
+            raise KeyError(f"Drug '{drug}' has no feature row in GDSC or CCLE.")
+        if not cell_sources:
+            raise KeyError(f"Cell line '{cell}' has no feature row in GDSC or CCLE.")
+        return drug_sources[0], cell_sources[0]
+
+    def pair_features(self, drug: str, cell: str) -> np.ndarray:
+        drug_source, cell_source = self.pair_feature_sources(drug, cell)
+        return pair_features_from_sources(self._bundles, drug, cell, drug_source, cell_source)
+
+    def observed_response(self, drug: str, cell: str) -> float | None:
+        _, value = self.observed_response_with_source(drug, cell)
+        return value
+
+    def observed_response_with_source(self, drug: str, cell: str) -> tuple[str | None, float | None]:
+        dkey, ckey = normalize_id(drug), normalize_id(cell)
+        source_order = [self.name] + [name for name in ('GDSC', 'CCLE') if name in self._bundles and name != self.name]
+        for source in source_order:
+            bundle = self._bundles[source]
+            value = bundle.observed_response(drug, cell)
+            if value is not None:
+                return source, value
+        return None, None
+
+
 def normalize_id(value: object) -> str:
     return str(value).strip().casefold()
 

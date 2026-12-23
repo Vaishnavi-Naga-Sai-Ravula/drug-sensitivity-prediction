@@ -1,0 +1,17 @@
+{
+  "source_sha256": "d53c68c0a77b386e003937b14c219b445307c3a3fe85c21fc675d9657263cc93",
+  "hashes_verified": true,
+  "rebuilt_pathways": 196,
+  "target_cells": 319,
+  "measured_cells": 317,
+  "median_existing_feature_correlation": 0.6496254352662612,
+  "exact_restoration_established": false,
+  "accuracy_goal_reached": false,
+  "screen_scope": "Linear surrogate screen on fold1 inner validation; no outer test evaluation, no guarantee of neural accuracy improvement.",
+  "linear_screen_best_tuning_rmse": {
+    "append_nine": 0.5167492628097534,
+    "original": 0.5167014598846436,
+    "replace_expression": 0.5167262554168701
+  },
+  "linear_screen_proves_neural_improvement": false
+}

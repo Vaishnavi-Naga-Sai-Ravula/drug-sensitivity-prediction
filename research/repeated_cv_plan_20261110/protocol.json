@@ -1,0 +1,13 @@
+{
+  "folds": 10,
+  "repeats": 5,
+  "planned_fits": 50,
+  "completed_fits": 0,
+  "plan_only": true,
+  "seed": 42,
+  "epochs_limit": 60,
+  "input_features": 1031,
+  "recipe": "Fresh PathDSP-family FNN; Xavier/AdamW/MSE; training-only scaling; early stopping on inner tuning rows. Modified serving recipe, not exact author He/Adamax/RMSE replication.",
+  "limitations": "Available 1031-feature bundle; historical data already used in development; this is not independent external or clinical validation. Paper-style full historical raw processing is not reproduced.",
+  "archive_sha256": "4446efe2966a92089684f9b423d1c2cde7c99f3a2fe04d860682af0ac40b2129"
+}

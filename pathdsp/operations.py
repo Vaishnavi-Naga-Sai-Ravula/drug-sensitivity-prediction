@@ -8,6 +8,17 @@ import time
 import uuid
 from starlette.responses import JSONResponse
 
+def validate_deployment_config():
+    """Opt-in hosted API profile fails closed; local research defaults are retained."""
+    mode=os.environ.get('PATHDSP_DEPLOYMENT_MODE','local').strip().lower()
+    if mode not in ('local','hosted-research'):
+        raise ValueError('PATHDSP_DEPLOYMENT_MODE must be local or hosted-research.')
+    if mode=='hosted-research':
+        key=os.environ.get('PATHDSP_API_KEY','')
+        if len(key)<32 or key.strip()!=key:
+            raise ValueError('Hosted research API requires a secret API key of at least 32 characters without surrounding whitespace.')
+    return mode
+
 class ApiControls:
     def __init__(self):
         self.lock=threading.Lock()
@@ -27,6 +38,8 @@ class ApiControls:
         request_id=uuid.uuid4().hex
         start=time.perf_counter()
         key=os.environ.get('PATHDSP_API_KEY','')
+        if os.environ.get('PATHDSP_DEPLOYMENT_MODE','local').strip().lower()=='hosted-research' and len(key)<32:
+            return JSONResponse({'detail':'Hosted API configuration unavailable','request_id':request_id},status_code=503)
         if key and request.url.path not in ('/health/live','/health/ready'):
             supplied=request.headers.get('authorization','')
             if not secrets.compare_digest(supplied.encode(),('Bearer '+key).encode()):

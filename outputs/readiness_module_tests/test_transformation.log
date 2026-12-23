@@ -1,0 +1,41 @@
+2026-11-09 19:17:48.952 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+test_bundled_public_structure_has_real_three_dimensional_coordinates (tests.test_transformation.TransformationScienceTests.test_bundled_public_structure_has_real_three_dimensional_coordinates) ... 2026-11-09 19:17:48.959 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-09 19:17:48.961 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+ok
+test_cross_source_context_matches_serving_and_never_invents_observations (tests.test_transformation.TransformationScienceTests.test_cross_source_context_matches_serving_and_never_invents_observations) ... ok
+test_gene_annotations_are_packaged_records_with_provenance (tests.test_transformation.TransformationScienceTests.test_gene_annotations_are_packaged_records_with_provenance) ... 2026-11-09 19:17:56.998 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-09 19:17:57.064 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-09 19:17:57.065 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_prediction_remains_available_with_missing_reference_or_measurement (tests.test_transformation.TransformationScienceTests.test_prediction_remains_available_with_missing_reference_or_measurement) ... ok
+test_response_gauge_accepts_positive_negative_and_zero_targets (tests.test_transformation.TransformationScienceTests.test_response_gauge_accepts_positive_negative_and_zero_targets) ... 2026-11-09 19:17:58.458 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-09 19:17:58.459 WARNING streamlit.runtime.state.session_state_proxy: Session state does not function when running a script without `streamlit run`
+2026-11-09 19:17:58.459 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-09 19:17:58.461 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-09 19:18:01.010 
+  [33m[1mWarning:[0m to view this Streamlit app on a browser, run it with the following
+  command:
+
+    streamlit run python.exe -m unittest [ARGUMENTS]
+2026-11-09 19:18:01.010 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-09 19:18:01.011 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-09 19:18:01.339 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-09 19:18:03.116 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-09 19:18:03.117 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-09 19:18:03.119 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-09 19:18:03.120 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-09 19:18:03.120 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-09 19:18:03.180 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-09 19:18:03.247 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-09 19:18:03.247 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-09 19:18:03.249 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-09 19:18:03.250 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-09 19:18:03.250 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-09 19:18:03.290 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_target_roundtrip_and_sign_are_distinct_from_molar_pic50 (tests.test_transformation.TransformationScienceTests.test_target_roundtrip_and_sign_are_distinct_from_molar_pic50) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 14.422s
+
+OK

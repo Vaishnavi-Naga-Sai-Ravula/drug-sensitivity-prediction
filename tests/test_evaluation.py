@@ -16,6 +16,12 @@ class EvaluationTests(unittest.TestCase):
         cls.drug,cls.cell=cls.bundle.drug_ids[0],cls.bundle.cell_ids[0]
         cls.payload=build_evaluation(cls.bundle,cls.model,cls.metadata,cls.drug,cls.cell)
 
+    def test_primary_summary_includes_saved_pcc_and_rank_correlation(self):
+        summary=self.payload['tables']['evaluation_metric_summary']
+        self.assertIn('Pearson correlation (PCC)',summary.columns)
+        self.assertIn('Spearman rank correlation',summary.columns)
+        self.assertAlmostEqual(float(summary.iloc[0]['Pearson correlation (PCC)']),self.payload['metrics']['holdout']['pearson_r'])
+
     def test_sample_csv_and_tsv_are_populated_and_uploadable(self):
         sample=sample_features(self.bundle)
         for separator in (',','\t'):
@@ -33,7 +39,13 @@ class EvaluationTests(unittest.TestCase):
         selected=self.payload['tables']['selected_pair'].iloc[0]
         expected,_,_=infer_features(self.bundle.pair_features(self.drug,self.cell).reshape(1,-1),self.model,self.metadata)
         self.assertAlmostEqual(selected['predicted_neglog10_ic50'],float(expected[0]),places=5)
-        self.assertTrue(table['patient_health_status'].str.contains('Unavailable').all())
+        self.assertEqual(selected['observed_neglog10_ic50'],self.bundle.observed_response(self.drug,self.cell))
+        self.assertIn('predicted_ic50_zscore',selected.index)
+        self.assertIn('observed_ic50_zscore',selected.index)
+        holdout=self.payload['tables']['saved_holdout_predictions']
+        self.assertIn('predicted_ic50_zscore',holdout.columns)
+        self.assertIn('observed_ic50_zscore',holdout.columns)
+        self.assertNotIn('patient_health_status',table.columns)
         self.assertLess(abs(self.payload['context']['group_shap_additivity_residual']),1e-4)
         self.assertFalse(self.payload['tables']['local_pathway_shap'].empty)
         self.assertFalse(self.payload['tables']['local_pathway_shap']['feature'].str.startswith('CHEM__').any())
@@ -53,7 +65,7 @@ class EvaluationTests(unittest.TestCase):
         add_holdout_view(self.payload,view)
         self.assertEqual(self.payload['context']['interactive_holdout_filter'],view)
         html=render_report(self.payload)
-        self.assertIn(b'Patient health status',html)
+        self.assertIn(b'cell-line',html)
         self.assertIn(b'not a clinical recommendation',html)
         self.assertIn(b'data:image/png;base64,',html)
         self.assertIn(b'local_pathway_shap',html)

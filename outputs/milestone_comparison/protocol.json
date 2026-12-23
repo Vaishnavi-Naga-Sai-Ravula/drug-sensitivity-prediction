@@ -1,0 +1,10 @@
+{
+  "seed": 42,
+  "passes": 30,
+  "max_epochs": 35,
+  "shared_features": 1031,
+  "split": "Globally grouped exact cell links; unmatched biological identities may still overlap.",
+  "calibration": "90% nominal absolute residual intervals calibrated on a separate group of cells. Pair-level quantile with correlated rows; empirical coverage only.",
+  "sources": "Cross-source scores use the supplied response scales; assay protocols and ranges may differ.",
+  "tie_tolerance": 1e-06
+}

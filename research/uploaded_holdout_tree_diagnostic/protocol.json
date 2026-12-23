@@ -1,0 +1,25 @@
+{
+  "archive_sha256": "a798079c1ad67dabcfebeee6afbe68179bfe749810757f9608b0166a0cbc6131",
+  "data_sha256": "4446efe2966a92089684f9b423d1c2cde7c99f3a2fe04d860682af0ac40b2129",
+  "code_sha256": "4b40aaf9fa9e0b1790546942096cc7861e8cdac8b69e0a09b1236ff1c4d51efc",
+  "baseline_optimizer": "adamw",
+  "baseline_prefix": "seed_42_fold_1_p0.1",
+  "baseline_tuning_rmse": 0.4152989685535431,
+  "selected_candidate": "drug_centered_xgb_depth7_blend",
+  "fitting_global_mean": -1.0623167753219604,
+  "drug_mean_shrinkage": 10,
+  "weights": {
+    "drug_centered_xgb_depth4": {
+      "tree_weight": 0.27057018876075745,
+      "rounds": 1000
+    },
+    "drug_centered_xgb_depth7": {
+      "tree_weight": 0.37068361043930054,
+      "rounds": 1000
+    }
+  },
+  "fit_pairs": 27166,
+  "tuning_pairs": 3019,
+  "test_pairs": 7547,
+  "scope": "Retrospective known-pair holdout diagnostic. Tuning reused for early stopping/blend selection; historical test already inspected. No independent superiority or unseen-drug claim. Drug references and model fits use fitting responses only. No serving checkpoint changed."
+}

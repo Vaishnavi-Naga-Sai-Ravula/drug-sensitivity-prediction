@@ -1,0 +1,6 @@
+test_served_checkpoint_matches_saved_predictions_and_training_audit (tests.test_model_release.ReleaseConsistencyTests.test_served_checkpoint_matches_saved_predictions_and_training_audit) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 3.418s
+
+OK

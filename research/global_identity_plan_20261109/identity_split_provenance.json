@@ -1,0 +1,5 @@
+{
+  "split_unit": "global linked cell identity across GDSC and CCLE",
+  "mapping_sha256": "ea4e0b2a3bc806f81df62689a5ae75f1a100135727a3d7b8a4c7ccc8815183f8",
+  "limitation": "Exact supplied identity links only; unresolved identities do not establish independence. New partitions of previously used data are not external validation."
+}

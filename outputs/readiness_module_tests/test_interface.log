@@ -1,0 +1,18 @@
+2026-11-09 19:15:24.774 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+test_comparison_persists_and_captures_complete_session_results (tests.test_interface.ComparisonTests.test_comparison_persists_and_captures_complete_session_results) ... 2026-11-09 19:15:24.811 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-09 19:15:24.821 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_catalogue_search_shows_unique_names_without_source_labels (tests.test_interface.SearchTests.test_catalogue_search_shows_unique_names_without_source_labels) ... ok
+test_landing_navigation_and_search (tests.test_interface.SearchTests.test_landing_navigation_and_search) ... 2026-11-09 19:16:14.664 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-09 19:16:14.665 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_name_only_pair_resolution_preserves_gdsc_priority_and_ccle_fallback (tests.test_interface.SearchTests.test_name_only_pair_resolution_preserves_gdsc_priority_and_ccle_fallback) ... ok
+test_partial_case_insensitive_and_no_invented_ids (tests.test_interface.SearchTests.test_partial_case_insensitive_and_no_invented_ids) ... ok
+test_serving_mode_does_not_allow_retraining (tests.test_interface.SearchTests.test_serving_mode_does_not_allow_retraining) ... 2026-11-09 19:16:30.738 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-09 19:16:30.738 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 67.454s
+
+OK

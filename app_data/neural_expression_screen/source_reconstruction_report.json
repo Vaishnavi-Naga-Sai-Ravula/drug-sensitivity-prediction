@@ -1,0 +1,35 @@
+{
+  "source_notes": {
+    "expression_source": "https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-3983/E-MTAB-3983-tpms.tsv",
+    "study": "https://www.ebi.ac.uk/gxa/experiments/E-MTAB-3983/Downloads",
+    "mapping_source": "https://cog.sanger.ac.uk/cmp/download/model_list_20200204.csv",
+    "alias_source": "https://github.com/TangYiChing/GDSC_DataParser",
+    "gene_sets": "User-provided c2.all.v2026.1.Hs.symbols.gmt; PID subset; modern version, NOT proven identical to paper version",
+    "target_cells": 319,
+    "mapped_targets": 317,
+    "limitation": "Current public RNA-seq reconstruction, not exact original pathway-feature reproduction; missing target cells remain NaN. No response labels enter reconstruction."
+  },
+  "raw_expression_sha256": "b113dfc2033ea327b84832cfdf40bffecfee5a5e6aae7d3d51fb5e0297a48e3b",
+  "gseapy_version": "1.3.2",
+  "code_sha256": "5adf371d77c1eefb28b17dd7055abfc7db8958c1ee2b33aca54ed0a0b0c10c4b",
+  "asset_sha256": {
+    "source_notes.json": "d1d8f228d16f2149a2542d270a8b922f774cd4f77ca98acaf5dfd7eef7bc462d",
+    "PID_196_2026_1.gmt": "1a15a0d3a3c2469af950bdc6fa368bd7074f1f158d59ed975fdcd399919a50ba",
+    "target_cells.csv": "c8969fbe0f98f0a1beca16408257220d2778b3685ec2077bcbaad5593fd169ef",
+    "atlas_group_mapping.csv": "87b1990e2025c8aa39e36fd4a551e5f3d91e5d256892070d303df3e3b129e00f"
+  },
+  "target_cells": 319,
+  "measured_cells": 317,
+  "missing_cells": [
+    "SIDM00104",
+    "SIDM00517"
+  ],
+  "requested_pathways": 196,
+  "reconstructed_pathways": 196,
+  "preprocessing": "Median of Atlas grouped TPM summary; log2(TPM+1); duplicate gene-symbol/cell averages; GSEApy ssGSEA min_size1, weight0.25, rank normalization, no permutations; modern PID gene sets.",
+  "missing_policy": "Missing target cells/pathways stay NaN; no invented values, cohort filtering or automatic replacement.",
+  "exact_paper_reproduction": false,
+  "accuracy_improvement_established": false,
+  "serving_model_replaced": false,
+  "scope": "CPU data-reconstruction evidence only. Current processed RNA-seq snapshot and2026 gene sets are not proof of original2021 features. No targets, training, prediction scores or automatic app installation."
+}

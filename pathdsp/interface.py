@@ -1,75 +1,72 @@
 """Presentation and catalogue search for PathDSP Lab."""
 import json
 from pathlib import Path
+import pandas as pd
 import streamlit as st
+from .data import CrossSourceDatasetView, normalize_id
 
 def apply_theme():
-    brand, theme, motion = st.columns([5, 1.3, 1.5])
-    brand.markdown("**🧬 PATHDSP LAB** · Research workspace")
-    dark = theme.toggle("Dark mode", value=False, key="dark_mode")
-    motion.toggle("Reduce motion", value=False, key="reduce_motion")
-    st.markdown('''<style>
-    .stApp{background:linear-gradient(145deg,#edf5f8,#fff 60%,#eaf7f3)}
-    .block-container{max-width:1580px;padding:4rem 3rem 4rem}
-    [data-testid="stHeader"]{background:transparent}
-    .st-key-navigation [role="radiogroup"]{display:flex;gap:8px;flex-wrap:wrap;padding:8px;background:#b6d4df25;border:1px solid #aac7d640;border-radius:18px}
-    .st-key-navigation [role="radiogroup"] label{padding:10px 18px;border-radius:12px;margin:0!important}
-    .st-key-navigation [role="radiogroup"] label:has(input:checked){background:#137d7c;color:white!important}
-    .st-key-navigation [role="radiogroup"] label:has(input:checked) p{color:white!important}
-    .st-key-navigation [role="radiogroup"] label:focus-within{outline:2px solid #2b9f9b;outline-offset:2px}
-    .st-key-navigation [role="radiogroup"] label:hover{box-shadow:inset 0 0 0 1px #65cbbb}
-    .stApp:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 85% 5%,#45b7ac13,transparent 50%);z-index:0}
-    .workflow-card{transition:transform .25s,box-shadow .25s}
-    .workflow-card:hover{transform:translateY(-5px);box-shadow:0 15px 40px #173b4c15}
-    @media(max-width:700px){.block-container{padding:4rem 1rem 3rem}}
-    @media(prefers-reduced-motion:reduce){.workflow-card{transition:none}.workflow-card:hover{transform:none}}
-    h1,h2,h3{letter-spacing:-.035em;color:#102d40}
-    div[data-testid="stMetric"]{background:white;border:1px solid #dbe9ee;border-radius:16px;padding:18px;box-shadow:0 5px 20px #173b4c08}
-    .stButton>button[kind="primary"],.stFormSubmitButton>button{border-radius:12px;background:#117b79;color:white;border:0;padding:.65rem 1.2rem}
-    [data-testid="stForm"]{background:#ffffffb8;border:1px solid #dbe9ee;border-radius:18px;padding:24px}
-    .workflow-card{border:1px solid #dbe9ee;border-radius:18px;background:white;padding:22px;min-height:150px;margin:12px 0}
-    .workflow-card small{color:#117b79;letter-spacing:2px}.workflow-card h3{font-size:22px;margin:8px 0}.workflow-card p{color:#536d7b;font-size:14px}
-    </style>''', unsafe_allow_html=True)
-
-    if st.session_state.get("reduce_motion"):
-        st.markdown('<style>.workflow-card{transition:none!important}.workflow-card:hover{transform:none!important}</style>', unsafe_allow_html=True)
-    if dark:
-        st.markdown('''<style>
-        :root{color-scheme:dark}
-        .stApp{background:linear-gradient(145deg,#091925,#102b3b);color:#deedf5}
-        h1,h2,h3,h4,p,label,[data-testid="stCaptionContainer"], [data-testid="stMetricLabel"], [data-testid="stMetricValue"]{color:#deedf5!important}
-        div[data-testid="stMetric"],[data-testid="stForm"],.workflow-card{background:#132e3f;border-color:#345264;color:#deedf5}
-        .workflow-card p{color:#b8ceda!important}
-        .workflow-card small{color:#7cf4d4}
-        .notice{background:#342c21;color:#f8e7ce}
-        [data-baseweb="select"]>div,[data-baseweb="input"],[data-baseweb="input"] input,[data-testid="stTextInput"] input{background:#173648!important;color:#e6f3fa!important}
-        [data-baseweb="popover"],[data-baseweb="menu"],[role="listbox"],[role="option"]{background:#173648!important;color:#e6f3fa!important}
-        [data-testid="stExpander"]{background:#132e3f;border-color:#345264}
-        .stButton>button,.stDownloadButton>button{background:#173e50;color:#e6f3fa;border-color:#477182}
-        </style>''', unsafe_allow_html=True)
+    from .intro import replay_intro
+    brand,theme,motion,replay=st.columns([5,1.25,1.4,1.15],vertical_alignment="center")
+    brand.markdown('<div class="lab-brand"><span class="brand-symbol">✧</span><div><strong>BIOVYRA</strong><small>COMPUTATIONAL ONCOLOGY STUDIO</small></div></div>',unsafe_allow_html=True)
+    choices={'default':'Default (Dark)','dark':'Dark','light':'Light'}
+    st.session_state.setdefault("theme_choice",st.session_state.get("_theme_preference","default"))
+    def save_theme():
+        st.session_state["_theme_preference"]=st.session_state["theme_choice"]
+    choice=theme.selectbox("Theme",list(choices),format_func=choices.__getitem__,key="theme_choice",on_change=save_theme)
+    dark=choice!='light'
+    st.session_state['dark_mode']=dark
+    motion.toggle("Reduce motion",value=st.session_state.get("reduce_motion",False),key="reduce_motion")
+    replay.button("Replay Intro",key="replay_intro",on_click=replay_intro)
+    tokens={
+        "bg":"#060f1c","surface":"#0c1d2d","raised":"#132b40","ink":"#eef7fc","muted":"#9ebad0",
+        "line":"#24475d","accent":"#5df2c8","accent2":"#6eb6ff","accent3":"#a78bfa","accentink":"#042922","field":"#0f2538","hero":"#081826",
+        "glow":"rgba(93,242,200,0.18)","glow2":"rgba(110,182,255,0.14)","shadow":"rgba(0,8,18,0.46)","grid":"rgba(120,196,214,0.045)"
+    } if dark else {
+        "bg":"#f4f8fc","surface":"#ffffff","raised":"#ebf4f9","ink":"#0d2538","muted":"#446377",
+        "line":"#c5dae6","accent":"#0a857a","accent2":"#2563d0","accent3":"#6d4fd6","accentink":"#ffffff","field":"#f7fbfe","hero":"#e5f3f7",
+        "glow":"rgba(14,175,158,0.17)","glow2":"rgba(86,120,235,0.13)","shadow":"rgba(14,42,66,0.09)","grid":"rgba(20,90,120,0.042)"
+    }
+    variables=':root{'+''.join('--lab-'+key+':'+value+';' for key,value in tokens.items())+'color-scheme:'+('dark' if dark else 'light')+'}'
+    css=(Path(__file__).resolve().parents[1]/'ui/lab.css').read_text(encoding='utf-8')
+    if not dark:
+        # Streamlit's configured native dark theme paints dataframe cells on a canvas.
+        css+='[data-testid="stDataFrame"] canvas{filter:grayscale(1) invert(1) contrast(1.13)!important}'
+    reduced='*{animation:none!important;transition:none!important;scroll-behavior:auto!important}' if st.session_state.get('reduce_motion') else ''
+    st.markdown('<style>'+variables+css+reduced+'</style>',unsafe_allow_html=True)
 
 
 def molecular_intro(page="Overview"):
     """A responsive local illustration; no CDN, external structures or user HTML."""
     copy = {
-        "Predict": ("From pathways to predictions.", "Find a drug–cell pair, run inference and compare the estimate with the measured response."),
-        "Evaluation": ("Evidence before confidence.", "Separate development fit, held-out performance and cross-study transfer."),
-        "Explainability": ("Understand the model’s reasoning.", "Explore how chemistry and pathway features contribute to a response estimate."),
-        "Methods & deploy": ("Built on transparent science.", "Inspect the architecture, validation limits and reproducible research workflow."),
+        "Predict": ("From pathways to predictions.", "Find a drug–cell pair, run real-time inference with MC stability & PDF reports, rank wet-lab candidates, and inspect SHAP."),
+        "Explorer": ("Search 48,334 benchmark pairs.", "Filter every measured GDSC and CCLE pair by drug, cell line, or cancer tissue, and launch directly into live inference."),
+        "Evaluation": ("Evidence before confidence.", "Separate development fit, held-out performance, cross-study transfer, and verified 10-fold CV research benchmarks."),
+        "Explainability": ("Understand the model’s reasoning.", "Explore in 3D how chemical fingerprints and cancer pathway enrichment drive every response estimate."),
+        "History": ("Your persistent research archive.", "Review, filter, and export every saved prediction, ranking, and multi-comparison stored in your SQLite workspace."),
+        "Methods & deploy": ("Built on transparent science.", "Inspect the neural architecture, API contracts, validation limits, and reproducible deployment workflow."),
     }
     compact = page != "Overview"
     config = {"dark": st.session_state.get("dark_mode", False), "reduced": st.session_state.get("reduce_motion", False), "compact": compact,
-              "scene": {"Predict": "molecule", "Evaluation": "pathway", "Explainability": "pathway", "Methods & deploy": "cell"}.get(page, "molecule")}
+              "scene": {"Predict": "response", "Explorer": "evaluation", "Evaluation": "evaluation", "Explainability": "pathway", "History": "atlas", "Methods & deploy": "architecture"}.get(page, "dna")}
+    config['data']=scene_data()
     if compact:
         config["title"], config["description"] = copy[page]
-    html = (Path(__file__).resolve().parents[1] / 'ui/molecule.html').read_text(encoding='utf-8')
-    html = html.replace('/*CONFIG*/{}', json.dumps(config))
-    height = 225 if compact else 745
+    html = (Path(__file__).resolve().parents[1] / 'ui/studio.html').read_text(encoding='utf-8')
+    encoded=json.dumps(config).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
+    html = html.replace('/*CONFIG*/{}', encoded)
+    height = 315 if compact else 720
     if hasattr(st, 'iframe'):
-        st.iframe(html, height=height, alt='Interactive scientific illustration with scene and motion controls')
+        st.iframe(html, width='stretch', height=height, alt='Interactive 3D scientific illustration with scene and motion controls')
     else:
         import streamlit.components.v1 as components
         components.html(html, height=height)
+
+
+@st.cache_data(max_entries=1)
+def scene_data():
+    path=Path(__file__).resolve().parents[1]/'ui/scene_data.json'
+    return json.loads(path.read_text(encoding='utf-8')) if path.is_file() else {}
 
 
 def search_options(values, query):
@@ -86,6 +83,87 @@ def searchable_pair(bundle, prefix):
     right.caption(f'{len(cells):,} matching cell lines')
     if not drugs or not cells:
         st.info('No matching options. Try a shorter name or clear the search fields.')
+    return drugs, cells
+
+
+def catalogue_option_label(option):
+    """Return the user-facing identifier without exposing its data source."""
+    return str(option[1] if isinstance(option, tuple) else option)
+
+
+def searchable_catalogue_options(catalogues, query, kind):
+    if kind not in ('drug', 'cell'):
+        raise ValueError("Catalogue kind must be 'drug' or 'cell'.")
+    field = 'drug_ids' if kind == 'drug' else 'cell_ids'
+    needle = query.strip().casefold()
+    source_order = [source for source in ('GDSC', 'CCLE') if source in catalogues]
+    source_order.extend(sorted(source for source in catalogues if source not in source_order))
+    options_by_id = {}
+    for source in source_order:
+        for value in getattr(catalogues[source], field):
+            display_value = str(value)
+            options_by_id.setdefault(display_value.strip().casefold(), display_value)
+    return sorted(
+        (value for value in options_by_id.values() if needle in value.casefold()),
+        key=str.casefold,
+    )
+
+
+def resolve_catalogue_pair(catalogues, drug, cell):
+    """Resolve same-source pairs first, then assemble a cross-source feature pair."""
+    if drug is None or cell is None:
+        return None, None
+    drug_key, cell_key = str(drug).strip().casefold(), str(cell).strip().casefold()
+    source_order = [source for source in ('GDSC', 'CCLE') if source in catalogues]
+    source_order.extend(sorted(source for source in catalogues if source not in source_order))
+    for source in source_order:
+        bundle = catalogues[source]
+        has_drug = drug_key in {str(value).strip().casefold() for value in bundle.drug_ids}
+        has_cell = cell_key in {str(value).strip().casefold() for value in bundle.cell_ids}
+        if has_drug and has_cell:
+            return source, bundle
+    drug_sources = [
+        source for source in source_order
+        if drug_key in {normalize_id(value) for value in catalogues[source].drug_ids}
+    ]
+    cell_sources = [
+        source for source in source_order
+        if cell_key in {normalize_id(value) for value in catalogues[source].cell_ids}
+    ]
+    if drug_sources and cell_sources:
+        route = 'CCLE' if 'CCLE' in catalogues else source_order[0]
+        return route, CrossSourceDatasetView(route, catalogues)
+    return None, None
+
+
+def _search_results(container, options, kind):
+    noun = 'drug' if kind == 'drug' else 'cell line'
+    plural = '' if len(options) == 1 else 's'
+    count_col, show_col = container.columns([4, 1])
+    count_col.caption(f'{len(options):,} matching {noun}{plural}')
+    with show_col.popover('Show', use_container_width=True):
+        st.caption(f'{len(options):,} matching options')
+        if options:
+            st.dataframe(
+                pd.DataFrame({'Matching option': [catalogue_option_label(option) for option in options]}),
+                hide_index=True,
+                height=320,
+                width='stretch',
+            )
+        else:
+            st.write('No matches. Try a shorter search or clear the field.')
+
+
+def searchable_catalogue_pair(catalogues, prefix):
+    left, right = st.columns(2)
+    drug_query = left.text_input('Search drug name', key=f'{prefix}_drug_search', placeholder='Type all or part of a drug name…')
+    cell_query = right.text_input('Search cancer cell line', key=f'{prefix}_cell_search', placeholder='Type all or part of a cell-line name…')
+    drugs = searchable_catalogue_options(catalogues, drug_query, 'drug')
+    cells = searchable_catalogue_options(catalogues, cell_query, 'cell')
+    _search_results(left, drugs, 'drug')
+    _search_results(right, cells, 'cell')
+    if not drugs or not cells:
+        st.info('No matching options for one or both searches. Try a shorter name or clear the search fields.')
     return drugs, cells
 
 

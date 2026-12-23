@@ -1,0 +1,6 @@
+{
+  "source_archive_sha256": "ce11aacc950944930cfdaf411caeca05a462f0fa94bfb7e936e70f309dc61319",
+  "source_manifest_verified": true,
+  "control": "original inputs, batch256, three inner-validation splits,50 epochs maximum",
+  "recovered_feature_branch": "rejected; no recovered inputs used in next experiment"
+}

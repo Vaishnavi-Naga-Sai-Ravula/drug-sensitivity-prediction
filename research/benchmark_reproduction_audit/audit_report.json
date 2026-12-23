@@ -1,0 +1,20 @@
+{
+  "source_sha256": "b8262295a5881e37f3b9644491d14e6bce0a739bc0cda6c71714fee2f9696ec8",
+  "hashes_verified": true,
+  "metrics_recomputed": true,
+  "targets": {
+    "MAE < 0.24": false,
+    "RMSE < 0.35": false,
+    "R2 > 0.92": false,
+    "PCC > 0.96": false
+  },
+  "all_numeric_targets_met": false,
+  "independent_validation": false,
+  "serving_promotion": false,
+  "decision": "Do not rerun failed feature/optimizer searches. Recover exact original feature/target construction and supplementary evaluation details before another training prescription.",
+  "cautions": [
+    "More repetitions estimate variability; they do not guarantee lower mean error.",
+    "R2 and PCC have maximum1.",
+    "No fixed notebook can guarantee future modifications preserve all metrics."
+  ]
+}

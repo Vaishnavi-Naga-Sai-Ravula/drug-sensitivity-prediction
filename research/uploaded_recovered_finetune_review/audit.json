@@ -1,0 +1,9 @@
+{
+  "source_sha256": "01bd775cf07fdd8677e306422fbd59a6170883e9e3073dc88906ab6c27407acf",
+  "manifest_verified": true,
+  "aggregate_recomputed": true,
+  "prediction_metrics_independently_recomputed": false,
+  "reason": "Export contains validation aggregates and weights, not individual validation predictions.",
+  "relative_validation_rmse_reduction_percent": 0.1063869268404942,
+  "conclusion": "No material improvement; stop this epoch/fine-tuning path. No new test scores or serving promotion."
+}

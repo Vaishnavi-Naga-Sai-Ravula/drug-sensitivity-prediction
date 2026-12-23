@@ -1,0 +1,17 @@
+{
+  "expression_pathways": 187,
+  "paper_described_expression_pathways": 196,
+  "absent_from_exp_relative_to_dgnet": [
+    "PID_ALK2_PATHWAY",
+    "PID_IL5_PATHWAY",
+    "PID_INTEGRIN4_PATHWAY",
+    "PID_P38_GAMMA_DELTA_PATHWAY",
+    "PID_RANBP2_PATHWAY",
+    "PID_S1P_S1P4_PATHWAY",
+    "PID_TCR_JNK_PATHWAY",
+    "PID_TCR_RAS_PATHWAY",
+    "PID_VEGF_VEGFR_PATHWAY"
+  ],
+  "raw_data_required": true,
+  "cause_of_gap_established": false
+}

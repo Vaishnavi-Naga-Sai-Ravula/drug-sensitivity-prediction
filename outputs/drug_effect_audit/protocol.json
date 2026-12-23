@@ -1,0 +1,38 @@
+{
+  "GDSC": {
+    "fit_rows": 27166,
+    "test_rows": 7547,
+    "unseen_drug_baseline_fallback_rows": 0,
+    "unseen_cell_baseline_fallback_rows": 0,
+    "relative_scale_fallback_rows": 0
+  },
+  "CCLE": {
+    "fit_rows": 7407,
+    "test_rows": 2134,
+    "unseen_drug_baseline_fallback_rows": 0,
+    "unseen_cell_baseline_fallback_rows": 2134,
+    "relative_scale_fallback_rows": 0
+  },
+  "protocol": {
+    "source": "Slide-supported research ideas from linked milestone video; local transcript may contain speech-recognition errors.",
+    "video": "https://www.youtube.com/watch?v=hZipONccyiY",
+    "references": "https://www.nature.com/articles/s41698-024-00583-0",
+    "fitting": "All baseline means and SDs use recorded fitting responses only. Unseen entities fall back to fitting global values, with counts recorded.",
+    "relative_Z": "(fitting drug mean of negative-log target minus target) / fitting drug SD; same sensitivity direction as displayed Z. Raw predictions remain unchanged.",
+    "controls": "GDSC only: fixed cell features at standardized fitting mean, and shuffled intact standardized cell-feature blocks; drug features preserved. These are inference perturbations, not separately retrained ablations.",
+    "limitations": [
+      "Historical holdout reuse and cross-source cell-identity exposure remain. This is not independent final validation.",
+      "Perturbations can be out of distribution and do not establish pathway causation or patient benefit.",
+      "CCLE candidate is evaluated on its original within-source test, not external GDSC-only transfer.",
+      "No AUC/GR/DSS or new wet-lab measurements are fabricated from IC50."
+    ],
+    "sha256": {
+      "outputs\\model_split_membership.csv": "57a29eb5844011f36137285dc0aaba1fb5640c35a4703e0078a09d95c9e13cc9",
+      "outputs\\holdout_predictions.csv": "4eecf50408d9c4a5781aa5556cc18b277b71ce0dbc916ca6bc993b61c5768617",
+      "artifacts\\ccle_adapted\\split_membership.csv": "2ea914c7f161a429e9f0ba26ab668e4ae4e4435bdd14cc956b4e56617ab481e6",
+      "artifacts\\ccle_adapted\\ccle_heldout_predictions.csv": "602e57db1f1065e057d0047981aa20c40104eec6f42136222a9d6be85dc211b1",
+      "artifacts\\model.pt": "d8c46e8341ea56a78f23f05191c78491d489592d3a91bda42642045fa2287cf3",
+      "artifacts\\ccle_adapted\\model.pt": "e6db541207a38660e6368e696ab6e6186e4a4bd4567becd870108f0d04249d29"
+    }
+  }
+}

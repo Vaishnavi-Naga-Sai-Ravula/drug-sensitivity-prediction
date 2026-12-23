@@ -1,0 +1,8 @@
+{
+  "source": "GDSC",
+  "rows": 37732,
+  "features": 1031,
+  "target": "-log10(IC50)",
+  "input_archive_sha256": "4446efe2966a92089684f9b423d1c2cde7c99f3a2fe04d860682af0ac40b2129",
+  "npz_sha256": "4e2f7f63250ccd68bf6a80eda9f42205746216e5a594b3cfe2fff5b952deea2d"
+}

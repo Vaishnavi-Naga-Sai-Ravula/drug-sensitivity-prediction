@@ -1,0 +1,11 @@
+{
+  "source": "User-supplied DGIdb interactions.tsv",
+  "data_version": "2026-09",
+  "dgidb_version": "5.0.13",
+  "matching": "Exact case-insensitive catalogue drug_name or drug_claim_name; no inferred aliases",
+  "source_sha256": "c630a0e67e23f76440122528e89b1accc539cabde0683576225dc3c5853c3b85",
+  "packaged_sha256": "37796f8b45c2f907416f5577e2029a002baad9c8bd3cbdc6bcd9a61eac9c8fca",
+  "records": 5314,
+  "drugs": 142,
+  "scope": "Reported database associations, independent of SHAP; not verified assay binding or clinical effectiveness."
+}

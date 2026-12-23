@@ -1,0 +1,9 @@
+test_recorded_data_hashes_and_split_identity (tests.test_research.RecordedResearchTests.test_recorded_data_hashes_and_split_identity) ... ok
+test_conformal_uses_finite_sample_rank_and_rejects_invalid_data (tests.test_research.ResearchTests.test_conformal_uses_finite_sample_rank_and_rejects_invalid_data) ... ok
+test_rankings_compare_only_within_cell_and_high_target_is_sensitive (tests.test_research.ResearchTests.test_rankings_compare_only_within_cell_and_high_target_is_sensitive) ... ok
+test_split_roles_and_unseen_entities_are_disjoint_and_reproducible (tests.test_research.ResearchTests.test_split_roles_and_unseen_entities_are_disjoint_and_reproducible) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.801s
+
+OK

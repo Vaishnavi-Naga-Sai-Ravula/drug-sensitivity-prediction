@@ -1,0 +1,12 @@
+{
+  "n": 256,
+  "passes": 30,
+  "seed": 42,
+  "draw_range_observed_fraction": 0.52734375,
+  "median_draw_range_width": 0.4983644485473633,
+  "spearman_mc_sd_absolute_error": 0.20330024032959482,
+  "status": "Retrospective diagnostic on a historically reused holdout subset, not independent calibration. No clinical trust badges assigned.",
+  "deterministic_predictions_unchanged": true,
+  "model_sha256": "d8c46e8341ea56a78f23f05191c78491d489592d3a91bda42642045fa2287cf3",
+  "source_sha256": "4eecf50408d9c4a5781aa5556cc18b277b71ce0dbc916ca6bc993b61c5768617"
+}

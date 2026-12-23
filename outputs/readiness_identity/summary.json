@@ -1,0 +1,87 @@
+{
+  "scope": "Retrospective identity audit of existing candidate evaluation; not new independent validation.",
+  "mapping": "Exact unique Model.csv ModelID to SangerModelID; no fuzzy names. Source metadata is supplied, not independently authenticated.",
+  "source_sha256": {
+    "Model.csv": "ea4e0b2a3bc806f81df62689a5ae75f1a100135727a3d7b8a4c7ccc8815183f8",
+    "artifacts\\ccle_adapted\\split_membership.csv": "2ea914c7f161a429e9f0ba26ab668e4ae4e4435bdd14cc956b4e56617ab481e6",
+    "artifacts\\ccle_adapted\\ccle_heldout_predictions.csv": "602e57db1f1065e057d0047981aa20c40104eec6f42136222a9d6be85dc211b1"
+  },
+  "unique_exact_links": 1218,
+  "test_cell_status_counts": [
+    {
+      "dataset": "CCLE",
+      "identity_audit_status": "mapped counterpart absent from candidate membership",
+      "cells": 71
+    },
+    {
+      "dataset": "CCLE",
+      "identity_audit_status": "mapped counterpart also test",
+      "cells": 3
+    },
+    {
+      "dataset": "CCLE",
+      "identity_audit_status": "other-source development exposure",
+      "cells": 6
+    },
+    {
+      "dataset": "CCLE",
+      "identity_audit_status": "unresolved identity",
+      "cells": 16
+    },
+    {
+      "dataset": "GDSC",
+      "identity_audit_status": "mapped counterpart absent from candidate membership",
+      "cells": 58
+    },
+    {
+      "dataset": "GDSC",
+      "identity_audit_status": "mapped counterpart also test",
+      "cells": 3
+    },
+    {
+      "dataset": "GDSC",
+      "identity_audit_status": "other-source development exposure",
+      "cells": 3
+    }
+  ],
+  "CCLE_saved_test_metrics_by_identity_status": {
+    "mapped counterpart absent from candidate membership": {
+      "pairs": 1576,
+      "cells": 71,
+      "mae": 0.26539507309961924,
+      "rmse": 0.433865012192789,
+      "r2": 0.7328413917768106,
+      "median_fold_error": 1.3709644234923652
+    },
+    "mapped counterpart also test": {
+      "pairs": 65,
+      "cells": 3,
+      "mae": 0.15826882511384613,
+      "rmse": 0.23625791876682462,
+      "r2": 0.8799582783801416,
+      "median_fold_error": 1.2405973524352407
+    },
+    "other-source development exposure": {
+      "pairs": 137,
+      "cells": 6,
+      "mae": 0.28280069683211684,
+      "rmse": 0.484978814404849,
+      "r2": 0.675350024466166,
+      "median_fold_error": 1.3175645459932526
+    },
+    "unresolved identity": {
+      "pairs": 356,
+      "cells": 16,
+      "mae": 0.2742032972865168,
+      "rmse": 0.45086454927817643,
+      "r2": 0.730037572170334,
+      "median_fold_error": 1.4019209474362808
+    }
+  },
+  "limitations": [
+    "Unresolved identities cannot be counted as independent.",
+    "An absent counterpart does not rule out unrecorded aliases, donor relationships or provenance errors.",
+    "These subsets were selected retrospectively and must not be used to tune a model then claim independent final performance.",
+    "Any exposed test cells weaken claims of globally unseen biological cell lines; source-specific assay holdout remains a different question."
+  ]
+}

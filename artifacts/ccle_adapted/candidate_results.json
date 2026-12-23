@@ -1,0 +1,149 @@
+{
+  "method": "joint GDSC+CCLE PathDSP FNN candidate; separate from the serving model",
+  "response_scale_verification": {
+    "GDSC": "GDSC.RESP.negLog10IC50.txt; model uses supplied values directly as -log10(IC50)",
+    "CCLE": "CCLE.RESP.negLog10IC50.txt; model uses supplied values directly as -log10(IC50)",
+    "ln_to_log10_conversion_applied": false
+  },
+  "feature_alignment": {
+    "common_feature_count": 1031,
+    "GDSC_feature_count": 1031,
+    "CCLE_feature_count": 1031
+  },
+  "missingness": {
+    "GDSC": {
+      "drug_feature_missing_fraction": 0.0,
+      "cell_feature_missing_fraction": 0.0,
+      "drug_imputation": "none; no missing values",
+      "cell_imputation": "none; no missing values",
+      "robust_scaled_pathway_feature_count": 579
+    },
+    "CCLE": {
+      "drug_feature_missing_fraction": 0.0,
+      "cell_feature_missing_fraction": 0.0,
+      "drug_imputation": "none; no missing values",
+      "cell_imputation": "none; no missing values",
+      "robust_scaled_pathway_feature_count": 579
+    }
+  },
+  "split": {
+    "GDSC": {
+      "train": {
+        "pairs": 26235,
+        "cell_lines": 223
+      },
+      "valid": {
+        "pairs": 3773,
+        "cell_lines": 32
+      },
+      "test": {
+        "pairs": 7724,
+        "cell_lines": 64
+      }
+    },
+    "CCLE": {
+      "train": {
+        "pairs": 7407,
+        "cell_lines": 334
+      },
+      "valid": {
+        "pairs": 1061,
+        "cell_lines": 48
+      },
+      "test": {
+        "pairs": 2134,
+        "cell_lines": 96
+      }
+    }
+  },
+  "training": {
+    "epochs": 24,
+    "best_balanced_validation_rmse_per_drug_z": 0.9238258302211761,
+    "seconds": 147.12165630000527,
+    "batch_weighting": {
+      "GDSC": 0.75,
+      "CCLE": 0.25
+    }
+  },
+  "per_source_test_metrics": {
+    "GDSC": {
+      "evaluation_design": "held-out cell lines; candidate was trained on training-cell responses from both GDSC and CCLE",
+      "n_test_pairs": 7724,
+      "heldout_cell_lines": 64,
+      "current_gdsc_trained_model_raw_scale": {
+        "n": 7724,
+        "mae": 0.19388856199097013,
+        "rmse": 0.2731263912731426,
+        "r2": 0.9485416087163386,
+        "pearson_r": 0.9739972185761933,
+        "spearman_r": 0.9619907451368046
+      },
+      "joint_candidate_raw_scale": {
+        "n": 7724,
+        "mae": 0.44415097049072755,
+        "rmse": 0.593796747032028,
+        "r2": 0.7567770789052063,
+        "pearson_r": 0.8705157833323591,
+        "spearman_r": 0.8187341865114881
+      },
+      "current_model_per_drug_z_scale": {
+        "n": 7724,
+        "mae": 0.32544482725818696,
+        "rmse": 0.449498874433493,
+        "r2": 0.8162134550456683,
+        "pearson_r": 0.9035609767790959,
+        "spearman_r": 0.8949380481199097
+      },
+      "joint_candidate_per_drug_z_scale": {
+        "n": 7724,
+        "mae": 0.722277523864279,
+        "rmse": 0.9377407582833887,
+        "r2": 0.20012507626820342,
+        "pearson_r": 0.47354604416864543,
+        "spearman_r": 0.49479312494846456
+      },
+      "per_drug_reference_fallbacks": 0,
+      "baseline_z_reference_fallbacks": 0
+    },
+    "CCLE": {
+      "evaluation_design": "held-out cell lines; candidate was trained on training-cell responses from both GDSC and CCLE",
+      "n_test_pairs": 2134,
+      "heldout_cell_lines": 96,
+      "current_gdsc_trained_model_raw_scale": {
+        "n": 2134,
+        "mae": 0.8757717051620378,
+        "rmse": 1.0694629681279642,
+        "r2": -0.6169137439547019,
+        "pearson_r": 0.5685855553306836,
+        "spearman_r": 0.41358508072987726
+      },
+      "joint_candidate_raw_scale": {
+        "n": 2134,
+        "mae": 0.2647189219892643,
+        "rmse": 0.4355795582605971,
+        "r2": 0.7317805109735183,
+        "pearson_r": 0.8597568058567951,
+        "spearman_r": 0.6774730983502921
+      },
+      "current_model_per_drug_z_scale": {
+        "n": 2134,
+        "mae": 2.295222309485227,
+        "rmse": 2.967958321571836,
+        "r2": -10.035130203144977,
+        "pearson_r": 0.11525043164943638,
+        "spearman_r": 0.05493479954229204
+      },
+      "joint_candidate_per_drug_z_scale": {
+        "n": 2134,
+        "mae": 0.5582777647811689,
+        "rmse": 0.8752813376708865,
+        "r2": 0.04025202741773781,
+        "pearson_r": 0.3585073886355703,
+        "spearman_r": 0.3228587824945893
+      },
+      "per_drug_reference_fallbacks": 0,
+      "baseline_z_reference_fallbacks": 0
+    }
+  },
+  "interpretation": "The candidate was trained on training-cell responses from both GDSC and CCLE, so its CCLE result is a within-CCLE held-out-cell-line score rather than an external GDSC-only transfer score. Original outputs/metrics.json and the original GDSC model bundle remain unchanged; the separately packaged candidate is routed for CCLE predictions."
+}

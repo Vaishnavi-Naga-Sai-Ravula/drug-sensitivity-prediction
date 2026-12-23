@@ -1,0 +1,12 @@
+{
+  "gene_effect": {
+    "models": 514,
+    "genes": 1357,
+    "finite_scores": 686968
+  },
+  "dependency_probability": {
+    "models": 514,
+    "genes": 1357,
+    "finite_scores": 686968
+  }
+}

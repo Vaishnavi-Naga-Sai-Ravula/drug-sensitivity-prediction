@@ -120,5 +120,5 @@ class InferenceTests(unittest.TestCase):
     def test_ccle_external_limitation_is_returned(self):
         bundle = dataset_resource('CCLE')
         response = predict_pairs('CCLE', [(bundle.drug_ids[0], bundle.cell_ids[0])])
-        self.assertTrue(any('Poor cross-study' in warning for warning in response['warnings']))
+        self.assertTrue(any('not independent GDSC-only transfer' in warning for warning in response['warnings']))
         self.assertTrue(np.isfinite(response['results'][0]['predicted_neglog10_ic50']))

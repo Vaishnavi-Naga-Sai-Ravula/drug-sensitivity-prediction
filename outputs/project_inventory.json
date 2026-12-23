@@ -1,0 +1,126 @@
+{
+  "datasets": {
+    "GDSC": {
+      "response_table_drugs": 153,
+      "response_table_cells": 319,
+      "finite_response_pairs_before_feature_join": 40365,
+      "feature_ready_drugs": 144,
+      "feature_ready_cells": 319,
+      "feature_ready_measured_pairs": 37732,
+      "input_feature_count": 1031,
+      "feature_groups": {
+        "CHEM": 256,
+        "DGNet": 196,
+        "EXP": 187,
+        "MUT-Net": 196,
+        "CNV-Net": 196
+      },
+      "unique_pathway_labels": 196,
+      "pathways_absent_from_expression": [
+        "PID_ALK2_PATHWAY",
+        "PID_IL5_PATHWAY",
+        "PID_INTEGRIN4_PATHWAY",
+        "PID_P38_GAMMA_DELTA_PATHWAY",
+        "PID_RANBP2_PATHWAY",
+        "PID_S1P_S1P4_PATHWAY",
+        "PID_TCR_JNK_PATHWAY",
+        "PID_TCR_RAS_PATHWAY",
+        "PID_VEGF_VEGFR_PATHWAY"
+      ],
+      "drugs_without_complete_features": [
+        "GNE-317",
+        "KRAS (G12C) Inhibitor-12",
+        "LJI308",
+        "Mirin",
+        "PRIMA-1MET",
+        "Picolinici-acid",
+        "Pyridostatin",
+        "Telomerase Inhibitor IX",
+        "YK-4-279"
+      ]
+    },
+    "CCLE": {
+      "response_table_drugs": 24,
+      "response_table_cells": 478,
+      "finite_response_pairs_before_feature_join": 11067,
+      "feature_ready_drugs": 23,
+      "feature_ready_cells": 478,
+      "feature_ready_measured_pairs": 10602,
+      "input_feature_count": 1031,
+      "feature_groups": {
+        "CHEM": 256,
+        "DGNet": 196,
+        "EXP": 187,
+        "MUT-Net": 196,
+        "CNV-Net": 196
+      },
+      "unique_pathway_labels": 196,
+      "pathways_absent_from_expression": [
+        "PID_ALK2_PATHWAY",
+        "PID_IL5_PATHWAY",
+        "PID_INTEGRIN4_PATHWAY",
+        "PID_P38_GAMMA_DELTA_PATHWAY",
+        "PID_RANBP2_PATHWAY",
+        "PID_S1P_S1P4_PATHWAY",
+        "PID_TCR_JNK_PATHWAY",
+        "PID_TCR_RAS_PATHWAY",
+        "PID_VEGF_VEGFR_PATHWAY"
+      ],
+      "drugs_without_complete_features": [
+        "L-685458"
+      ]
+    }
+  },
+  "combined_catalogue": {
+    "unique_drug_names": 161,
+    "cell_identifiers": 797,
+    "limitation": "Different source identifiers can represent the same biological cell. See identity audit."
+  },
+  "served_GDSC_pair_roles": {
+    "fit": 27166,
+    "holdout": 7547,
+    "validation": 3019
+  },
+  "joint_candidate_cell_roles": [
+    {
+      "dataset": "CCLE",
+      "model_split": "test",
+      "cells": 96
+    },
+    {
+      "dataset": "CCLE",
+      "model_split": "train",
+      "cells": 334
+    },
+    {
+      "dataset": "CCLE",
+      "model_split": "valid",
+      "cells": 48
+    },
+    {
+      "dataset": "GDSC",
+      "model_split": "test",
+      "cells": 64
+    },
+    {
+      "dataset": "GDSC",
+      "model_split": "train",
+      "cells": 223
+    },
+    {
+      "dataset": "GDSC",
+      "model_split": "valid",
+      "cells": 32
+    }
+  ],
+  "serving_architecture": "Two PathDSP-family FNN checkpoints; widths 1000/800/500/100, ELU, dropout 0.1. No serving DeepDSC or ensemble.",
+  "current_GDSC_validation": "One fixed random pair holdout with separate fitting/early-stopping rows; not repeated tenfold CV. Historical holdout reused during model selection.",
+  "current_CCLE_validation": "One source-specific cell-line holdout in joint GDSC+CCLE training; known cross-source identity exposure in original candidate.",
+  "paper_protocol": "Tenfold CV repeated five times, plus exhaustive LODO/LOCO and GDSC-only external CCLE evaluation.",
+  "full_paper_reproduction_complete": false,
+  "source_sha256": {
+    "app_data\\pathdsp_core.zip": "4446efe2966a92089684f9b423d1c2cde7c99f3a2fe04d860682af0ac40b2129",
+    "outputs\\model_split_membership.csv": "57a29eb5844011f36137285dc0aaba1fb5640c35a4703e0078a09d95c9e13cc9",
+    "artifacts\\ccle_adapted\\split_membership.csv": "2ea914c7f161a429e9f0ba26ab668e4ae4e4435bdd14cc956b4e56617ab481e6"
+  }
+}

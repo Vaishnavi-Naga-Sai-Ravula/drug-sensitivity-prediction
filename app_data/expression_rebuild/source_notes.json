@@ -1,0 +1,10 @@
+{
+  "expression_source": "https://ftp.ebi.ac.uk/pub/databases/microarray/data/atlas/experiments/E-MTAB-3983/E-MTAB-3983-tpms.tsv",
+  "study": "https://www.ebi.ac.uk/gxa/experiments/E-MTAB-3983/Downloads",
+  "mapping_source": "https://cog.sanger.ac.uk/cmp/download/model_list_20200204.csv",
+  "alias_source": "https://github.com/TangYiChing/GDSC_DataParser",
+  "gene_sets": "User-provided c2.all.v2026.1.Hs.symbols.gmt; PID subset; modern version, NOT proven identical to paper version",
+  "target_cells": 319,
+  "mapped_targets": 317,
+  "limitation": "Current public RNA-seq reconstruction, not exact original pathway-feature reproduction; missing target cells remain NaN. No response labels enter reconstruction."
+}

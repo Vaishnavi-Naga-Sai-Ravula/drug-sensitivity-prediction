@@ -1,0 +1,40 @@
+{
+  "selected": "rmse_depth8",
+  "tree_weight": 0.12603836373476518,
+  "metrics": {
+    "uploaded_neural": {
+      "pairs": 5660,
+      "mae": 0.2931210696697235,
+      "mse": 0.15959614515304565,
+      "rmse": 0.39949485659599304,
+      "r2": 0.8912104964256287,
+      "pcc": 0.9441652894020081
+    },
+    "selected_tree": {
+      "pairs": 5660,
+      "mae": 0.34894834946211434,
+      "mse": 0.22027986648498962,
+      "rmse": 0.46933981983738565,
+      "r2": 0.849845175637696,
+      "pcc": 0.9218941576803545
+    },
+    "hybrid": {
+      "pairs": 5660,
+      "mae": 0.2927718298596215,
+      "mse": 0.15902604880453233,
+      "rmse": 0.39878070264812504,
+      "r2": 0.8915991333738035,
+      "pcc": 0.9442766107634781
+    }
+  },
+  "gates": {
+    "matched_baseline_nonregression": true,
+    "published_numeric_targets_met": false,
+    "matched_baseline_improvement": true,
+    "paper_mse_reference_available": false,
+    "independent_validation_verified": false,
+    "serving_promotion_approved": false,
+    "reason": "Numerical checks alone cannot establish matched-paper superiority or clinical/production readiness."
+  },
+  "scope": "Retrospective known-entity pair experiment. Test results already inspected in prior search. Not independent validation or unseen-drug/cell prediction. No guarantee or automatic serving promotion."
+}

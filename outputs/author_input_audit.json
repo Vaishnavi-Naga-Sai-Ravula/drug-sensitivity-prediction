@@ -1,0 +1,71 @@
+{
+  "source": "input\\input.txt",
+  "columns": 1034,
+  "input_features": 1031,
+  "feature_groups": {
+    "CHEM": 256,
+    "TARGETnNEIGHBOR": 196,
+    "EXP": 187,
+    "MUT": 196,
+    "CNV": 196
+  },
+  "column_prefix_mapping": {
+    "CHEM": "CHEM",
+    "TARGETnNEIGHBOR": "DGNet",
+    "EXP": "EXP",
+    "MUT": "MUTNet",
+    "CNV": "CNVNet"
+  },
+  "per_group_comparison": {
+    "CHEM": {
+      "mismatch_rows": 0,
+      "max_absolute_difference": 0.0
+    },
+    "DGNet": {
+      "mismatch_rows": 37732,
+      "max_absolute_difference": 1.0552656650543213,
+      "per_feature_affine_check": {
+        "entities": 144,
+        "columns_not_explained_by_single_affine_transform": 0,
+        "max_absolute_residual": 3.8422013570738045e-07,
+        "interpretation": "Descriptive affine relationship only; transformation provenance is not established."
+      }
+    },
+    "EXP": {
+      "mismatch_rows": 37732,
+      "max_absolute_difference": 0.13864898681640625,
+      "per_feature_affine_check": {
+        "entities": 319,
+        "columns_not_explained_by_single_affine_transform": 0,
+        "max_absolute_residual": 3.9991272782202714e-07,
+        "interpretation": "Descriptive affine relationship only; transformation provenance is not established."
+      }
+    },
+    "MUT-Net": {
+      "mismatch_rows": 0,
+      "max_absolute_difference": 0.0
+    },
+    "CNV-Net": {
+      "mismatch_rows": 0,
+      "max_absolute_difference": 0.0
+    }
+  },
+  "response_column": "resp",
+  "rows": 37732,
+  "drugs": 144,
+  "cells": 319,
+  "duplicate_pairs": 0,
+  "pairs_not_in_feature_ready_GDSC": 0,
+  "GDSC_pairs_absent_from_input": 0,
+  "feature_mismatch_rows": 37732,
+  "response_mismatch_rows": 0,
+  "max_absolute_feature_difference_float32": 1.0552656650543213,
+  "max_absolute_response_difference": 1.1917083808654638e-07,
+  "comparison_tolerance": {
+    "rtol": 1e-06,
+    "atol": 1e-06
+  },
+  "sha256": "4f8db09c20ef6f01ed500786cc4458ee860cfaf80d8cdb7d2ede3898d99b2eee",
+  "author_folder_copy_sha256": "4f8db09c20ef6f01ed500786cc4458ee860cfaf80d8cdb7d2ede3898d99b2eee",
+  "interpretation": "Prepared supervised GDSC feature/response table, not trained neural-network weights. Does not supply missing expression pathways, raw omics, independent CCLE data or proof of repeated CV."
+}

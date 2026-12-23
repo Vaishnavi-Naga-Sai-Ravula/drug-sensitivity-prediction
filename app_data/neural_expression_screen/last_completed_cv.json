@@ -1,0 +1,38 @@
+{
+  "primary_model": "inner_validation_blend",
+  "mean_fold_metrics": {
+    "baseline": {
+      "mae": 0.2957420140504837,
+      "mse": 0.15905117094516755,
+      "rmse": 0.3987461268901825,
+      "r2": 0.890156352519989,
+      "pcc": 0.943885326385498
+    },
+    "drug_centered": {
+      "mae": 0.29076795279979706,
+      "mse": 0.1536066085100174,
+      "rmse": 0.39187503755092623,
+      "r2": 0.8939181864261627,
+      "pcc": 0.9456211566925049
+    },
+    "inner_validation_blend": {
+      "mae": 0.2869225114583969,
+      "mse": 0.1501591607928276,
+      "rmse": 0.3874427735805511,
+      "r2": 0.896298062801361,
+      "pcc": 0.9468867957592011
+    }
+  },
+  "mean_fold_acceptance": {
+    "matched_baseline_nonregression": true,
+    "published_numeric_targets_met": false,
+    "matched_baseline_improvement": true,
+    "paper_mse_reference_available": false,
+    "independent_validation_verified": false,
+    "serving_promotion_approved": false,
+    "reason": "Numerical checks alone cannot establish matched-paper superiority or clinical/production readiness."
+  },
+  "repetitions": 1,
+  "folds": 10,
+  "scope": "Matched BIOVYRA random-pair CV, historically reused dataset, fixed chosen recipes. Not exact original-paper feature representation, five-repeat protocol unless five seeds supplied, independent external validation, or unseen-drug/cell evaluation. No serving update."
+}

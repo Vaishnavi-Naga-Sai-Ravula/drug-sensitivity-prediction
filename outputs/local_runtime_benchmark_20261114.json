@@ -1,0 +1,30 @@
+{
+  "scope": "Local HTTP benchmark, one warmed API process, OMP_NUM_THREADS=2. Synthetic repeat requests, not a clinical or internet-scale readiness claim.",
+  "python": "3.13.7",
+  "platform": "Windows",
+  "model_versions": {
+    "GDSC": "d8c46e8341ea56a7",
+    "CCLE": "e6db541207a38660"
+  },
+  "single_pair": {
+    "requests": 30,
+    "p50_ms": 210.2471499965759,
+    "p95_ms": 225.77273499919102,
+    "max_ms": 230.59680000005756
+  },
+  "batch_256_pairs": {
+    "requests": 5,
+    "p50_ms": 1280.1741000002949,
+    "p95_ms": 1333.2193000038387,
+    "max_ms": 1343.903600005433
+  },
+  "concurrent_8_clients": {
+    "requests": 64,
+    "p50_ms": 1944.138250000833,
+    "p95_ms": 2526.6370150042344,
+    "max_ms": 3210.870499999146,
+    "successful_requests": 64,
+    "requests_per_second": 4.049671703873606
+  },
+  "invalid_identifiers_status": 422
+}

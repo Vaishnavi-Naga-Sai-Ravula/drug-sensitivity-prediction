@@ -1,0 +1,3 @@
+Dataset,response_table_drugs,response_table_cells,finite_response_pairs_before_feature_join,feature_ready_drugs,feature_ready_cells,feature_ready_measured_pairs,input_feature_count,unique_pathway_labels
+GDSC,153,319,40365,144,319,37732,1031,196
+CCLE,24,478,11067,23,478,10602,1031,196

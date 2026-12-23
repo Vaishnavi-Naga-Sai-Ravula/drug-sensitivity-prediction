@@ -1,0 +1,25 @@
+source             model_or_control                    scale    n      mae     rmse        r2
+  GDSC            served_checkpoint            neglog10_IC50 7547 0.309711 0.419673  0.880046
+  GDSC            served_checkpoint same_drug_fit_relative_Z 7547 0.496798 0.656190  0.587948
+  GDSC                  global_mean            neglog10_IC50 7547 0.931523 1.211753 -0.000048
+  GDSC                  global_mean same_drug_fit_relative_Z 7547 1.546624 2.014352 -2.882974
+  GDSC                    drug_mean            neglog10_IC50 7547 0.503747 0.666377  0.697565
+  GDSC                    drug_mean same_drug_fit_relative_Z 7547 0.800472 1.022243 -0.000004
+  GDSC                    cell_mean            neglog10_IC50 7547 0.873006 1.141951  0.111848
+  GDSC                    cell_mean same_drug_fit_relative_Z 7547 1.457015 1.907888 -2.483370
+  GDSC               additive_means            neglog10_IC50 7547 0.383345 0.516196  0.818523
+  GDSC               additive_means same_drug_fit_relative_Z 7547 0.604912 0.782574  0.413936
+  GDSC    cell_features_at_fit_mean            neglog10_IC50 7547 0.588444 0.791808  0.572996
+  GDSC    cell_features_at_fit_mean same_drug_fit_relative_Z 7547 0.933814 1.202922 -0.384741
+  GDSC cell_feature_blocks_shuffled            neglog10_IC50 7547 0.675689 0.897999  0.450783
+  GDSC cell_feature_blocks_shuffled same_drug_fit_relative_Z 7547 1.068202 1.361495 -0.773885
+  CCLE            served_checkpoint            neglog10_IC50 2134 0.264719 0.435580  0.731781
+  CCLE            served_checkpoint same_drug_fit_relative_Z 2134 0.558278 0.875281  0.040252
+  CCLE                  global_mean            neglog10_IC50 2134 0.681491 0.843452 -0.005719
+  CCLE                  global_mean same_drug_fit_relative_Z 2134 1.635109 1.892170 -3.485203
+  CCLE                    drug_mean            neglog10_IC50 2134 0.295432 0.457285  0.704383
+  CCLE                    drug_mean same_drug_fit_relative_Z 2134 0.613515 0.901651 -0.018448
+  CCLE                    cell_mean            neglog10_IC50 2134 0.681491 0.843452 -0.005719
+  CCLE                    cell_mean same_drug_fit_relative_Z 2134 1.635109 1.892170 -3.485203
+  CCLE               additive_means            neglog10_IC50 2134 0.295432 0.457285  0.704383
+  CCLE               additive_means same_drug_fit_relative_Z 2134 0.613515 0.901651 -0.018448

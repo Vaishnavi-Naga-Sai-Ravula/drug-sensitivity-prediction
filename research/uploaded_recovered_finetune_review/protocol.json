@@ -1,0 +1,14 @@
+{
+  "epochs": 150,
+  "device": "cuda",
+  "source_protocol_sha256": "eb9e7cdc59b983d38f139f5377a19f9113c3a62d60445af1ad5ade2483d6b738",
+  "data_sha256": "4446efe2966a92089684f9b423d1c2cde7c99f3a2fe04d860682af0ac40b2129",
+  "torch_version": "2.14.1+cu130",
+  "code_sha256": "0f7bbee2bbd9b8c07c494688d99d5dca150f0e986fdce6dd3504ad3ebd0d90e6",
+  "source_checkpoints": {
+    "fold1_original": "27472ffc3490c90a2ddcf78d5c0ee49b7708e3cc7b00ee550d831134f9fa625b",
+    "fold2_original": "53c7869351a8499392fb6b7dc46bcef60fe09ba93fa71cdbf5bdbf35ea561d2a",
+    "fold3_original": "e07b2fe4ae5070ad106bb961050fbae0f5405b2d03d3834401390bbed6385139"
+  },
+  "scope": "Continuation of three original-feature inner-validation models only, not outer-test/CV evaluation. Source remains intact. WEIGHTS-ONLY warm start; fresh AdamW lr0.00005 and fresh scheduler, patience12. Not exact optimizer resume."
+}

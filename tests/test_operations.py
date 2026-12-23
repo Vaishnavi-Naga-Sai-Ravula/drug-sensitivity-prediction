@@ -9,6 +9,17 @@ except ImportError:
 
 @unittest.skipIf(app is None, 'Optional API dependencies not installed')
 class OperationsTests(unittest.TestCase):
+    def test_hosted_profile_requires_key_and_fails_closed_after_key_removal(self):
+        from pathdsp.operations import validate_deployment_config
+        with patch.dict(os.environ,{'PATHDSP_DEPLOYMENT_MODE':'hosted-research','PATHDSP_API_KEY':''}):
+            with self.assertRaises(ValueError):validate_deployment_config()
+        with patch.dict(os.environ,{'PATHDSP_DEPLOYMENT_MODE':'hosted-research','PATHDSP_API_KEY':'x'*32}):
+            self.assertEqual(validate_deployment_config(),'hosted-research')
+            with TestClient(app) as client:
+                self.assertEqual(client.get('/v1/intended-use').status_code,401)
+                self.assertEqual(client.get('/v1/intended-use',headers={'Authorization':'Bearer '+'x'*32}).status_code,200)
+                with patch.dict(os.environ,{'PATHDSP_API_KEY':''}):
+                    self.assertEqual(client.get('/v1/intended-use').status_code,503)
     def test_authentication_liveness_and_tracing(self):
         with patch.dict(os.environ,{'PATHDSP_API_KEY':'test-only-value'}):
             with TestClient(app) as client:

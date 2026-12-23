@@ -1,0 +1,161 @@
+dataset,cell,other_source,counterpart,counterpart_role,identity_audit_status
+GDSC,SIDM00043,CCLE,ACH-002297,,mapped counterpart absent from candidate membership
+GDSC,SIDM00045,CCLE,ACH-002141,,mapped counterpart absent from candidate membership
+GDSC,SIDM00049,CCLE,ACH-002233,,mapped counterpart absent from candidate membership
+GDSC,SIDM00056,CCLE,ACH-002148,,mapped counterpart absent from candidate membership
+GDSC,SIDM00098,CCLE,ACH-002129,,mapped counterpart absent from candidate membership
+GDSC,SIDM00111,CCLE,ACH-000232,,mapped counterpart absent from candidate membership
+GDSC,SIDM00113,CCLE,ACH-001208,,mapped counterpart absent from candidate membership
+GDSC,SIDM00137,CCLE,ACH-000337,,mapped counterpart absent from candidate membership
+GDSC,SIDM00188,CCLE,ACH-002139,,mapped counterpart absent from candidate membership
+GDSC,SIDM00195,CCLE,ACH-002117,,mapped counterpart absent from candidate membership
+GDSC,SIDM00196,CCLE,ACH-002116,,mapped counterpart absent from candidate membership
+GDSC,SIDM00218,CCLE,ACH-001384,,mapped counterpart absent from candidate membership
+GDSC,SIDM00227,CCLE,ACH-001344,,mapped counterpart absent from candidate membership
+GDSC,SIDM00233,CCLE,ACH-002058,,mapped counterpart absent from candidate membership
+GDSC,SIDM00257,CCLE,ACH-002280,,mapped counterpart absent from candidate membership
+GDSC,SIDM00259,CCLE,ACH-002278,,mapped counterpart absent from candidate membership
+GDSC,SIDM00261,CCLE,ACH-002109,,mapped counterpart absent from candidate membership
+GDSC,SIDM00267,CCLE,ACH-002312,,mapped counterpart absent from candidate membership
+GDSC,SIDM00274,CCLE,ACH-000047,test,mapped counterpart also test
+GDSC,SIDM00294,CCLE,ACH-001549,,mapped counterpart absent from candidate membership
+GDSC,SIDM00317,CCLE,ACH-000171,test,mapped counterpart also test
+GDSC,SIDM00324,CCLE,ACH-001674,,mapped counterpart absent from candidate membership
+GDSC,SIDM00343,CCLE,ACH-002268,,mapped counterpart absent from candidate membership
+GDSC,SIDM00346,CCLE,ACH-000301,,mapped counterpart absent from candidate membership
+GDSC,SIDM00367,CCLE,ACH-002197,,mapped counterpart absent from candidate membership
+GDSC,SIDM00374,CCLE,ACH-002062,,mapped counterpart absent from candidate membership
+GDSC,SIDM00377,CCLE,ACH-001655,,mapped counterpart absent from candidate membership
+GDSC,SIDM00393,CCLE,ACH-001653,,mapped counterpart absent from candidate membership
+GDSC,SIDM00406,CCLE,ACH-000660,,mapped counterpart absent from candidate membership
+GDSC,SIDM00416,CCLE,ACH-001703,,mapped counterpart absent from candidate membership
+GDSC,SIDM00424,CCLE,ACH-001680,,mapped counterpart absent from candidate membership
+GDSC,SIDM00441,CCLE,ACH-002273,,mapped counterpart absent from candidate membership
+GDSC,SIDM00482,CCLE,ACH-002302,,mapped counterpart absent from candidate membership
+GDSC,SIDM00530,CCLE,ACH-001544,,mapped counterpart absent from candidate membership
+GDSC,SIDM00532,CCLE,ACH-001125,,mapped counterpart absent from candidate membership
+GDSC,SIDM00535,CCLE,ACH-001519,,mapped counterpart absent from candidate membership
+GDSC,SIDM00537,CCLE,ACH-001345,,mapped counterpart absent from candidate membership
+GDSC,SIDM00542,CCLE,ACH-002227,,mapped counterpart absent from candidate membership
+GDSC,SIDM00544,CCLE,ACH-001716,,mapped counterpart absent from candidate membership
+GDSC,SIDM00549,CCLE,ACH-002267,,mapped counterpart absent from candidate membership
+GDSC,SIDM00550,CCLE,ACH-002264,,mapped counterpart absent from candidate membership
+GDSC,SIDM00565,CCLE,ACH-001626,,mapped counterpart absent from candidate membership
+GDSC,SIDM00576,CCLE,ACH-002290,,mapped counterpart absent from candidate membership
+GDSC,SIDM00577,CCLE,ACH-001603,,mapped counterpart absent from candidate membership
+GDSC,SIDM00579,CCLE,ACH-002277,,mapped counterpart absent from candidate membership
+GDSC,SIDM00606,CCLE,ACH-000858,test,mapped counterpart also test
+GDSC,SIDM00623,CCLE,ACH-002339,,mapped counterpart absent from candidate membership
+GDSC,SIDM00638,CCLE,ACH-001360,,mapped counterpart absent from candidate membership
+GDSC,SIDM00679,CCLE,ACH-001525,,mapped counterpart absent from candidate membership
+GDSC,SIDM00680,CCLE,ACH-000957,,mapped counterpart absent from candidate membership
+GDSC,SIDM00699,CCLE,ACH-001138,,mapped counterpart absent from candidate membership
+GDSC,SIDM00783,CCLE,ACH-000971,valid,other-source development exposure
+GDSC,SIDM00792,CCLE,ACH-002170,,mapped counterpart absent from candidate membership
+GDSC,SIDM00813,CCLE,ACH-001182,,mapped counterpart absent from candidate membership
+GDSC,SIDM00837,CCLE,ACH-000958,train,other-source development exposure
+GDSC,SIDM00864,CCLE,ACH-001341,,mapped counterpart absent from candidate membership
+GDSC,SIDM00896,CCLE,ACH-002214,,mapped counterpart absent from candidate membership
+GDSC,SIDM00969,CCLE,ACH-001063,,mapped counterpart absent from candidate membership
+GDSC,SIDM01093,CCLE,ACH-000556,,mapped counterpart absent from candidate membership
+GDSC,SIDM01095,CCLE,ACH-001189,,mapped counterpart absent from candidate membership
+GDSC,SIDM01114,CCLE,ACH-001383,,mapped counterpart absent from candidate membership
+GDSC,SIDM01160,CCLE,ACH-000384,train,other-source development exposure
+GDSC,SIDM01168,CCLE,ACH-001399,,mapped counterpart absent from candidate membership
+GDSC,SIDM01245,CCLE,ACH-002216,,mapped counterpart absent from candidate membership
+CCLE,ACH-000001,GDSC,SIDM00105,,mapped counterpart absent from candidate membership
+CCLE,ACH-000018,GDSC,SIDM01184,,mapped counterpart absent from candidate membership
+CCLE,ACH-000021,GDSC,SIDM00742,,mapped counterpart absent from candidate membership
+CCLE,ACH-000040,GDSC,SIDM01193,,mapped counterpart absent from candidate membership
+CCLE,ACH-000046,GDSC,SIDM00123,,mapped counterpart absent from candidate membership
+CCLE,ACH-000047,GDSC,SIDM00274,test,mapped counterpart also test
+CCLE,ACH-000056,GDSC,SIDM00981,,mapped counterpart absent from candidate membership
+CCLE,ACH-000066,GDSC,,,unresolved identity
+CCLE,ACH-000072,GDSC,SIDM00526,,mapped counterpart absent from candidate membership
+CCLE,ACH-000080,GDSC,,,unresolved identity
+CCLE,ACH-000092,GDSC,SIDM00722,,mapped counterpart absent from candidate membership
+CCLE,ACH-000113,GDSC,SIDM00446,,mapped counterpart absent from candidate membership
+CCLE,ACH-000114,GDSC,SIDM01188,,mapped counterpart absent from candidate membership
+CCLE,ACH-000137,GDSC,SIDM00998,,mapped counterpart absent from candidate membership
+CCLE,ACH-000149,GDSC,SIDM01098,train,other-source development exposure
+CCLE,ACH-000151,GDSC,SIDM00689,,mapped counterpart absent from candidate membership
+CCLE,ACH-000153,GDSC,SIDM00713,,mapped counterpart absent from candidate membership
+CCLE,ACH-000161,GDSC,SIDM00513,,mapped counterpart absent from candidate membership
+CCLE,ACH-000163,GDSC,SIDM01167,,mapped counterpart absent from candidate membership
+CCLE,ACH-000167,GDSC,,,unresolved identity
+CCLE,ACH-000169,GDSC,SIDM00847,,mapped counterpart absent from candidate membership
+CCLE,ACH-000171,GDSC,SIDM00317,test,mapped counterpart also test
+CCLE,ACH-000181,GDSC,SIDM01080,,mapped counterpart absent from candidate membership
+CCLE,ACH-000202,GDSC,SIDM00071,,mapped counterpart absent from candidate membership
+CCLE,ACH-000207,GDSC,SIDM00831,,mapped counterpart absent from candidate membership
+CCLE,ACH-000226,GDSC,SIDM00421,,mapped counterpart absent from candidate membership
+CCLE,ACH-000234,GDSC,,,unresolved identity
+CCLE,ACH-000256,GDSC,,,unresolved identity
+CCLE,ACH-000308,GDSC,SIDM01052,,mapped counterpart absent from candidate membership
+CCLE,ACH-000319,GDSC,SIDM00222,,mapped counterpart absent from candidate membership
+CCLE,ACH-000323,GDSC,SIDM00982,,mapped counterpart absent from candidate membership
+CCLE,ACH-000361,GDSC,SIDM01110,,mapped counterpart absent from candidate membership
+CCLE,ACH-000363,GDSC,SIDM00391,,mapped counterpart absent from candidate membership
+CCLE,ACH-000366,GDSC,SIDM01100,,mapped counterpart absent from candidate membership
+CCLE,ACH-000393,GDSC,SIDM00065,,mapped counterpart absent from candidate membership
+CCLE,ACH-000395,GDSC,SIDM01130,,mapped counterpart absent from candidate membership
+CCLE,ACH-000397,GDSC,,,unresolved identity
+CCLE,ACH-000405,GDSC,SIDM00001,,mapped counterpart absent from candidate membership
+CCLE,ACH-000408,GDSC,SIDM00347,,mapped counterpart absent from candidate membership
+CCLE,ACH-000411,GDSC,SIDM00803,,mapped counterpart absent from candidate membership
+CCLE,ACH-000427,GDSC,SIDM01147,,mapped counterpart absent from candidate membership
+CCLE,ACH-000431,GDSC,SIDM00741,,mapped counterpart absent from candidate membership
+CCLE,ACH-000448,GDSC,SIDM00743,,mapped counterpart absent from candidate membership
+CCLE,ACH-000464,GDSC,SIDM00212,,mapped counterpart absent from candidate membership
+CCLE,ACH-000496,GDSC,SIDM00771,,mapped counterpart absent from candidate membership
+CCLE,ACH-000501,GDSC,SIDM00776,,mapped counterpart absent from candidate membership
+CCLE,ACH-000547,GDSC,SIDM00676,,mapped counterpart absent from candidate membership
+CCLE,ACH-000553,GDSC,,,unresolved identity
+CCLE,ACH-000558,GDSC,SIDM00799,,mapped counterpart absent from candidate membership
+CCLE,ACH-000580,GDSC,SIDM00890,,mapped counterpart absent from candidate membership
+CCLE,ACH-000584,GDSC,SIDM00303,,mapped counterpart absent from candidate membership
+CCLE,ACH-000588,GDSC,,,unresolved identity
+CCLE,ACH-000613,GDSC,SIDM00806,,mapped counterpart absent from candidate membership
+CCLE,ACH-000616,GDSC,SIDM00665,,mapped counterpart absent from candidate membership
+CCLE,ACH-000643,GDSC,SIDM01062,,mapped counterpart absent from candidate membership
+CCLE,ACH-000650,GDSC,SIDM01066,,mapped counterpart absent from candidate membership
+CCLE,ACH-000651,GDSC,SIDM00841,train,other-source development exposure
+CCLE,ACH-000654,GDSC,SIDM00844,,mapped counterpart absent from candidate membership
+CCLE,ACH-000663,GDSC,SIDM00425,,mapped counterpart absent from candidate membership
+CCLE,ACH-000667,GDSC,SIDM01069,,mapped counterpart absent from candidate membership
+CCLE,ACH-000685,GDSC,,,unresolved identity
+CCLE,ACH-000687,GDSC,,,unresolved identity
+CCLE,ACH-000696,GDSC,SIDM00090,,mapped counterpart absent from candidate membership
+CCLE,ACH-000699,GDSC,SIDM00884,,mapped counterpart absent from candidate membership
+CCLE,ACH-000709,GDSC,,,unresolved identity
+CCLE,ACH-000734,GDSC,,,unresolved identity
+CCLE,ACH-000748,GDSC,SIDM01112,,mapped counterpart absent from candidate membership
+CCLE,ACH-000754,GDSC,SIDM00327,,mapped counterpart absent from candidate membership
+CCLE,ACH-000766,GDSC,SIDM00746,,mapped counterpart absent from candidate membership
+CCLE,ACH-000789,GDSC,SIDM01116,,mapped counterpart absent from candidate membership
+CCLE,ACH-000822,GDSC,SIDM01106,,mapped counterpart absent from candidate membership
+CCLE,ACH-000828,GDSC,SIDM00971,train,other-source development exposure
+CCLE,ACH-000832,GDSC,SIDM00937,,mapped counterpart absent from candidate membership
+CCLE,ACH-000841,GDSC,SIDM00708,,mapped counterpart absent from candidate membership
+CCLE,ACH-000845,GDSC,,,unresolved identity
+CCLE,ACH-000849,GDSC,SIDM00628,,mapped counterpart absent from candidate membership
+CCLE,ACH-000853,GDSC,SIDM01122,train,other-source development exposure
+CCLE,ACH-000858,GDSC,SIDM00606,test,mapped counterpart also test
+CCLE,ACH-000865,GDSC,SIDM01027,,mapped counterpart absent from candidate membership
+CCLE,ACH-000866,GDSC,SIDM00654,,mapped counterpart absent from candidate membership
+CCLE,ACH-000885,GDSC,SIDM01169,,mapped counterpart absent from candidate membership
+CCLE,ACH-000893,GDSC,SIDM00744,,mapped counterpart absent from candidate membership
+CCLE,ACH-000910,GDSC,SIDM00272,,mapped counterpart absent from candidate membership
+CCLE,ACH-000912,GDSC,SIDM00017,,mapped counterpart absent from candidate membership
+CCLE,ACH-000925,GDSC,,,unresolved identity
+CCLE,ACH-000930,GDSC,SIDM00878,,mapped counterpart absent from candidate membership
+CCLE,ACH-000946,GDSC,,,unresolved identity
+CCLE,ACH-000976,GDSC,SIDM00587,,mapped counterpart absent from candidate membership
+CCLE,ACH-000978,GDSC,SIDM01045,,mapped counterpart absent from candidate membership
+CCLE,ACH-000984,GDSC,,,unresolved identity
+CCLE,ACH-000987,GDSC,SIDM00545,,mapped counterpart absent from candidate membership
+CCLE,ACH-000997,GDSC,SIDM00789,train,other-source development exposure
+CCLE,ACH-001041,GDSC,SIDM00911,,mapped counterpart absent from candidate membership
+CCLE,ACH-001145,GDSC,SIDM00219,,mapped counterpart absent from candidate membership
+CCLE,ACH-001190,GDSC,SIDM00082,train,other-source development exposure
+CCLE,ACH-000467,GDSC,SIDM00597,,mapped counterpart absent from candidate membership

@@ -1,0 +1,29 @@
+{
+  "source_sha256": {
+    "scripts/update_architecture_diagrams.py": "46fc8662eb1c07972be20533dc61ef8c02c912a44d9e1eabb60728588dd6f295",
+    "app.py": "409abc47dcea8fe8bf9720e257fdd255a3d4722bd16344a00cd4352bd4d4f91f",
+    "api.py": "4849d6611f67e1f3ba4dbd5b831523159bb85a168867ebdded75776722b65b73",
+    "pathdsp/data.py": "aba61ce2b08f09b308ca2fbed9d1eb01a6ff7d9ae0ae8ff75e94d0aa7ed7801a",
+    "pathdsp/model.py": "a4f5550b694107f96b944b30151818ffc5494bee35169b4f30b86e4cbb282421",
+    "pathdsp/inference.py": "88406a8bf53a9421873d1874b67819dab7c795e8217bd5959fcaa84668d7a2b5",
+    "pathdsp/ic50.py": "80343dfaaf973d70bdff8cf9be3bb2ce88a6bf83ef4cfcab0b99c9a50c6b2d14",
+    "pathdsp/uncertainty.py": "2fe59e4fe28bd1b010a0b2b60bbf906ab17461ff28c3d01bc95dac7e626eedca",
+    "pathdsp/biology.py": "fe6df03aa7bbdbbeda7e0c97ab403325c8c43adae476b1a31524c31482c89f33",
+    "pathdsp/project_scope.py": "34204ed6e5ab1a45cff0b5c3f976f1e795a62629581b250af395c3393b5b3696",
+    "pathdsp/interactive.py": "f068dd80d2713af6fad6fbec4d86d07468e64dac50fb4ce4add28af337d8275e",
+    "pathdsp/error_landscape.py": "4bab216b2be27af3e6feb8af7e9c8db41412e129971440f43df657f91e8a8eb6",
+    "pathdsp/evaluation_ui.py": "9eaccd8552e4ef334195ccaa8ea82d8108bd35239bbb980e571f4221d2917532",
+    "artifacts/manifest.json": "6532ca081010d68c4275e5b83992df2acb11a66fb407dd781885812405b47413",
+    "artifacts/ccle_adapted/manifest.json": "3f795131b0c097e911067e71571d8c8d072574bad3f2641c0c71fefbade43101",
+    "pathdsp/project_brief.py": "9bce66dc9c7b1abd4f702db14112ef3f1e293219beb0c82c3ff01dba040a090e",
+    "pathdsp/research_workflows.py": "62fb87ce34c10f674fb41fd6d906165420ec5af0967e1a136f417090280a8877",
+    "pathdsp/gene_set_workflow.py": "6a26ea99b74574f1221e45007bf6b989c89bc4f0dae71f2cd4985eceaf96d39b",
+    "pathdsp/intro.py": "4898d81a24ab0764ddba9bebbf1290f863e46a5ec24f25ec54698567573010c4",
+    "pathdsp/milestone.py": "8e249b06248b7b8646910c0c5ee64a777fde635a20c724d7a989ecde27633bbf",
+    "pathdsp/pdf_report.py": "ba1ee50f7a41c8f4f54a042ef02ab680bdfce3e0b703a1c4d59f2d032718b6ed",
+    "pathdsp/paper_extensions.py": "d706c2c2e41067924bde018019c489f976c03712ccde30e08614fb57039cbb9a",
+    "pathdsp/literature.py": "b31dc7a63b5e86c3c7af28c674e504d461b5d6ff11518b76fcde0e7f2ba45e5e"
+  },
+  "maintenance": "Regenerate after architecture changes; --check flags watched-code drift. Human review is needed for conceptual changes.",
+  "paper": "Drug_Sensitivity_Prediction.pdf"
+}

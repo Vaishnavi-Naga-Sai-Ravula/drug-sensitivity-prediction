@@ -1,0 +1,31 @@
+{
+  "known_cross_source_development_exposure_cells": 0,
+  "status_counts": [
+    {
+      "dataset": "CCLE",
+      "identity_audit_status": "mapped counterpart absent from candidate membership",
+      "cells": 76
+    },
+    {
+      "dataset": "CCLE",
+      "identity_audit_status": "mapped counterpart also test",
+      "cells": 7
+    },
+    {
+      "dataset": "CCLE",
+      "identity_audit_status": "unresolved identity",
+      "cells": 14
+    },
+    {
+      "dataset": "GDSC",
+      "identity_audit_status": "mapped counterpart absent from candidate membership",
+      "cells": 56
+    },
+    {
+      "dataset": "GDSC",
+      "identity_audit_status": "mapped counterpart also test",
+      "cells": 7
+    }
+  ],
+  "limitation": "Known exact links share roles. Unresolved identities remain; this plan is not independent external validation. No model was trained or promoted."
+}

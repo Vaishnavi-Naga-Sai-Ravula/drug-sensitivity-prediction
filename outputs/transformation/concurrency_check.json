@@ -1,0 +1,7 @@
+{
+  "requests": 8,
+  "workers": 4,
+  "seconds": 2.88654469998437,
+  "finite_and_consistent": true,
+  "scope": "Local warm inference smoke check; not a production load test"
+}

@@ -1,0 +1,85 @@
+{
+  "pairs": 37732,
+  "folds": 10,
+  "repetitions": 1,
+  "mean_fold_metrics": [
+    {
+      "model": "baseline",
+      "mae": 0.2957420140504837,
+      "mse": 0.1590511709451675,
+      "rmse": 0.3987461268901825,
+      "r2": 0.890156352519989,
+      "pcc": 0.943885326385498
+    },
+    {
+      "model": "drug_centered",
+      "mae": 0.290767952799797,
+      "mse": 0.1536066085100174,
+      "rmse": 0.3918750375509262,
+      "r2": 0.8939181864261627,
+      "pcc": 0.9456211566925048
+    },
+    {
+      "model": "inner_validation_blend",
+      "mae": 0.2869225114583969,
+      "mse": 0.1501591607928276,
+      "rmse": 0.3874427735805511,
+      "r2": 0.896298062801361,
+      "pcc": 0.9468867957592012
+    }
+  ],
+  "pooled_metrics": [
+    {
+      "seed": 42,
+      "model": "baseline",
+      "pairs": 37732,
+      "mae": 0.2957419259410822,
+      "mse": 0.1590511726495721,
+      "rmse": 0.3988122022325447,
+      "r2": 0.890242091219893,
+      "pcc": 0.9438454626607208,
+      "spearman": null
+    },
+    {
+      "seed": 42,
+      "model": "drug_centered",
+      "pairs": 37732,
+      "mae": 0.2907677284025994,
+      "mse": 0.1536064415888311,
+      "rmse": 0.3919265767829877,
+      "r2": 0.8939993869703222,
+      "pcc": 0.9456188162138446,
+      "spearman": null
+    },
+    {
+      "seed": 42,
+      "model": "inner_validation_blend",
+      "pairs": 37732,
+      "mae": 0.2869222892220793,
+      "mse": 0.1501590472616449,
+      "rmse": 0.3875036093530548,
+      "r2": 0.8963783621503796,
+      "pcc": 0.9468769484359708,
+      "spearman": null
+    }
+  ],
+  "released_holdout_metrics": {
+    "pairs": 7547,
+    "mae": 0.30971149188574404,
+    "mse": 0.17612513874655383,
+    "rmse": 0.41967265665820286,
+    "r2": 0.8800462595707603,
+    "pcc": 0.9385103239135332,
+    "spearman": 0.914430354410992
+  },
+  "paper_reference": {
+    "mae": 0.24,
+    "mse": null,
+    "rmse": 0.35,
+    "r2": 0.92,
+    "pcc": 0.96,
+    "spearman": null
+  },
+  "scope": "Experimental tenfold pair-CV; one repetition on historically reused GDSC data. Not serving-model scores or clinical validation.",
+  "missing_spearman_reason": "Experimental CV raw predictions ZIP is no longer present locally; a rank correlation cannot be reconstructed from summary metrics."
+}

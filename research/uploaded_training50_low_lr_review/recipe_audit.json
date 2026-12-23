@@ -1,0 +1,31 @@
+{
+  "author_source": "PathDSP-main/PathDSP/FNN.py and myModel.py",
+  "author_executable_recipe": {
+    "optimizer": "Adam",
+    "learning_rate": 0.0004,
+    "weight_decay": 1e-05,
+    "batch_size": 12,
+    "epoch_limit": 800,
+    "loss": "sqrt(batch MSE + 1e-6)",
+    "initialization": "Kaiming uniform, bias 0.01",
+    "input_preprocessing": "Prepared input table used directly in FNN.py",
+    "evaluation": "10-fold CV with an inner validation split"
+  },
+  "recent_colab_recipe": {
+    "optimizer": "Adam or AdamW",
+    "learning_rate": [
+      0.0004,
+      0.0001
+    ],
+    "weight_decay": 0.0001,
+    "batch_size": 256,
+    "epoch_limit": 50,
+    "loss": "batch MSE",
+    "initialization": "Xavier uniform, zero bias",
+    "input_preprocessing": "fitting-only median imputation and standardization",
+    "evaluation": "one-seed random pair holdout"
+  },
+  "interpretation": "Differences establish that recent controlled experiments are not exact reproductions. They do not establish which change causes the gap. The author source selects a saved fold model by test-fold RMSE; retain inner-validation selection rather than copy test selection.",
+  "prepared_feature_audit": "Existing author_input_audit.json identifies per-feature affine DGNet/EXP differences. Standardization can cancel affine rescaling (up to signs/precision); this alone is not proof of a performance cause.",
+  "quota": "CPU complementary-model diagnostic runs locally; no additional Colab GPU run requested before review."
+}

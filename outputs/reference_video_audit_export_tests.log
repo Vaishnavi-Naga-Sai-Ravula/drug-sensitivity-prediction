@@ -1,0 +1,81 @@
+2026-11-10 04:33:16.114 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-11-10 04:33:19.929 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-11-10 04:33:19.930 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+Exception in thread ScriptRunner.scriptThread:
+Traceback (most recent call last):
+  File "C:\Users\vaish\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 1043, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Users\vaish\AppData\Local\Programs\Python\Python313\Lib\threading.py", line 994, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\vaish\3-1_PS_Skilling\3-1_PS_Project(Drug_Sensitivity_Prediction)\.venv\Lib\site-packages\streamlit\testing\v1\local_script_runner.py", line 144, in _run_script_thread
+    super()._run_script_thread()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\vaish\3-1_PS_Skilling\3-1_PS_Project(Drug_Sensitivity_Prediction)\.venv\Lib\site-packages\streamlit\runtime\scriptrunner\script_runner.py", line 420, in _run_script_thread
+    gather_usage_stats=bool(config.get_option("browser.gatherUsageStats")),
+                            ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\vaish\3-1_PS_Skilling\3-1_PS_Project(Drug_Sensitivity_Prediction)\.venv\Lib\site-packages\streamlit\testing\v1\util.py", line 59, in mock_config_get_option
+    return orig_get_option(name)
+  File "C:\Users\vaish\3-1_PS_Skilling\3-1_PS_Project(Drug_Sensitivity_Prediction)\.venv\Lib\site-packages\streamlit\config.py", line 226, in get_option
+    config_options = get_config_options()
+  File "C:\Users\vaish\3-1_PS_Skilling\3-1_PS_Project(Drug_Sensitivity_Prediction)\.venv\Lib\site-packages\streamlit\config.py", line 3050, in get_config_options
+    config_files = get_config_files("config.toml")
+  File "C:\Users\vaish\3-1_PS_Skilling\3-1_PS_Project(Drug_Sensitivity_Prediction)\.venv\Lib\site-packages\streamlit\config.py", line 2986, in get_config_files
+    file_util.get_streamlit_file_path(file_name),
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\vaish\3-1_PS_Skilling\3-1_PS_Project(Drug_Sensitivity_Prediction)\.venv\Lib\site-packages\streamlit\file_util.py", line 144, in get_streamlit_file_path
+    home = Path.home()
+  File "C:\Users\vaish\AppData\Local\Programs\Python\Python313\Lib\pathlib\_abc.py", line 758, in home
+    return cls("~").expanduser()
+           ~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\vaish\AppData\Local\Programs\Python\Python313\Lib\pathlib\_local.py", line 808, in expanduser
+    raise RuntimeError("Could not determine home directory.")
+RuntimeError: Could not determine home directory.
+EC:\Users\vaish\3-1_PS_Skilling\3-1_PS_Project(Drug_Sensitivity_Prediction)\.venv\Lib\site-packages\shap\plots\colors\_colors.py:47: PendingDeprecationWarning: The set_bad function will be deprecated in a future version. Use cmap.with_extremes(bad=...) or Colormap(bad=...) instead.
+  red_blue.set_bad(gray_rgb.tolist(), 1.0)
+C:\Users\vaish\3-1_PS_Skilling\3-1_PS_Project(Drug_Sensitivity_Prediction)\.venv\Lib\site-packages\shap\plots\colors\_colors.py:48: PendingDeprecationWarning: The set_over function will be deprecated in a future version. Use cmap.with_extremes(over=...) or Colormap(over=...) instead.
+  red_blue.set_over(gray_rgb.tolist(), 1.0)
+C:\Users\vaish\3-1_PS_Skilling\3-1_PS_Project(Drug_Sensitivity_Prediction)\.venv\Lib\site-packages\shap\plots\colors\_colors.py:49: PendingDeprecationWarning: The set_under function will be deprecated in a future version. Use cmap.with_extremes(under=...) or Colormap(under=...) instead.
+  red_blue.set_under(gray_rgb.tolist(), 1.0)  # "under" is incorrectly used instead of "bad" in the scatter plot
+......
+======================================================================
+ERROR: test_serving_mode_does_not_allow_retraining (tests.test_interface.SearchTests.test_serving_mode_does_not_allow_retraining)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\vaish\3-1_PS_Skilling\3-1_PS_Project(Drug_Sensitivity_Prediction)\.venv\Lib\site-packages\streamlit\runtime\state\session_state.py", line 790, in __getitem__
+    base_value = self._getitem(widget_id, key)
+  File "C:\Users\vaish\3-1_PS_Skilling\3-1_PS_Project(Drug_Sensitivity_Prediction)\.venv\Lib\site-packages\streamlit\runtime\state\session_state.py", line 843, in _getitem
+    raise KeyError
+KeyError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\vaish\3-1_PS_Skilling\3-1_PS_Project(Drug_Sensitivity_Prediction)\tests\test_interface.py", line 85, in test_serving_mode_does_not_allow_retraining
+    app = workspace_app()
+  File "C:\Users\vaish\3-1_PS_Skilling\3-1_PS_Project(Drug_Sensitivity_Prediction)\tests\test_interface.py", line 13, in workspace_app
+    return app.run()
+           ~~~~~~~^^
+  File "C:\Users\vaish\3-1_PS_Skilling\3-1_PS_Project(Drug_Sensitivity_Prediction)\.venv\Lib\site-packages\streamlit\testing\v1\app_test.py", line 616, in run
+    return self._tree.run(timeout=timeout)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\vaish\3-1_PS_Skilling\3-1_PS_Project(Drug_Sensitivity_Prediction)\.venv\Lib\site-packages\streamlit\testing\v1\element_tree.py", line 2911, in run
+    result = self._runner._run(widget_states, timeout=timeout)
+  File "C:\Users\vaish\3-1_PS_Skilling\3-1_PS_Project(Drug_Sensitivity_Prediction)\.venv\Lib\site-packages\streamlit\testing\v1\app_test.py", line 542, in _run
+    or self.session_state[SCRIPT_RUN_WITHOUT_ERRORS_KEY]
+       ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\vaish\3-1_PS_Skilling\3-1_PS_Project(Drug_Sensitivity_Prediction)\.venv\Lib\site-packages\streamlit\testing\v1\app_test.py", line 179, in __getitem__
+    return self._state[key]
+           ~~~~~~~~~~~^^^^^
+  File "C:\Users\vaish\3-1_PS_Skilling\3-1_PS_Project(Drug_Sensitivity_Prediction)\.venv\Lib\site-packages\streamlit\runtime\state\safe_session_state.py", line 123, in __getitem__
+    return self._state[key]
+           ~~~~~~~~~~~^^^^^
+  File "C:\Users\vaish\3-1_PS_Skilling\3-1_PS_Project(Drug_Sensitivity_Prediction)\.venv\Lib\site-packages\streamlit\runtime\state\session_state.py", line 797, in __getitem__
+    raise KeyError(_missing_key_error_message(key))
+KeyError: 'st.session_state has no key "$$STREAMLIT_INTERNAL_KEY_SCRIPT_RUN_WITHOUT_ERRORS". Did you forget to initialize it? More info: https://docs.streamlit.io/develop/concepts/architecture/session-state#initialization'
+
+----------------------------------------------------------------------
+Ran 7 tests in 13.218s
+
+FAILED (errors=1)

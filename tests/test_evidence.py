@@ -2,9 +2,16 @@ import unittest
 from pathdsp.evidence import prediction_evidence
 
 class EvidenceTests(unittest.TestCase):
+    def test_candidate_shift_flag_survives_source_routing(self):
+        result=prediction_evidence('CCLE','x','y',True,drug_feature_source='GDSC',cell_feature_source='CCLE')
+        self.assertTrue(result['distribution_warning'])
+        self.assertFalse(result['patient_treatment_supported'])
+        self.assertIn('mixed-source',result['research_use_category'])
+        self.assertIn('distribution warning',result['applicability'])
     def test_scope_and_unavailable_uncertainty_cannot_be_mistaken_for_clinical_validation(self):
         evidence=prediction_evidence('CCLE','x','y')
-        self.assertEqual(evidence['applicability'],'unsupported cross-study transfer')
+        self.assertIn('source-calibrated',evidence['applicability'])
+        self.assertIn('held-out-cell-line',evidence['validation_scope'])
         self.assertIn('Unavailable',evidence['prediction_interval_status'])
         self.assertIn('not validated',evidence['clinical_use_status'])
         self.assertEqual(len(evidence['model_sha256']),64)

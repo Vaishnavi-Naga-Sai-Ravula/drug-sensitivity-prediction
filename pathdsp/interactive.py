@@ -83,32 +83,40 @@ def evaluation_charts(payload,dark=False):
     return {name:charts[name] for name in EVALUATION_CHART_NAMES}
 
 
-def _density(frame,source,title):
+def _density(frame,source,title,dark=False):
+    cscale=([[0,'#16445f'],[.25,'#1d7f96'],[.55,'#2ec9b6'],[.82,'#82f5d0'],[1,'#f5f489']] if dark
+            else [[0,'#9bd6dc'],[.25,'#42aeb8'],[.55,'#167d96'],[.82,'#144d82'],[1,'#09203f']])
+    diag_color='#ffb570' if dark else '#c94d24'
     fig=go.Figure(go.Scatter(x=frame['observed_bin_center'],y=frame['predicted_bin_center'],mode='markers',
-        showlegend=False,marker={'symbol':'hexagon','size':14,'color':frame['pair_count'],'colorscale':[[0,'#f7fcf0'],[.2,'#ccebc5'],[.5,'#7bccc4'],[.8,'#43a2ca'],[1,'#08589e']],'showscale':True,'colorbar':{'title':'Pairs per bin'}},
+        showlegend=False,marker={'symbol':'hexagon','size':14,'color':frame['pair_count'],'colorscale':cscale,'showscale':True,'colorbar':{'title':'Pairs per bin'}},
         customdata=frame['pair_count'],hovertemplate='Observed bin center: %{x:.6f}<br>Predicted bin center: %{y:.6f}<br>Pairs in bin: %{customdata}<extra></extra>'))
     low=float(min(source['actual_neglog10_ic50'].min(),source['predicted_neglog10_ic50'].min()))
     high=float(max(source['actual_neglog10_ic50'].max(),source['predicted_neglog10_ic50'].max()))
-    fig.add_trace(go.Scatter(x=[low,high],y=[low,high],mode='lines',name='Exact agreement',line={'color':'#bb7b61','dash':'dash'},hoverinfo='skip'))
+    fig.add_trace(go.Scatter(x=[low,high],y=[low,high],mode='lines',name='Exact agreement',line={'color':diag_color,'dash':'dash','width':2.2},hoverinfo='skip'))
     fig.update_layout(title=title,xaxis={'title':'Observed −log10(IC50)','fixedrange':True},yaxis={'title':'Predicted −log10(IC50)','fixedrange':True},meta={'hexbin_grid_size':38},legend={'x':.02,'y':.98,'xanchor':'left','yanchor':'top'})
     return fig
 
 def ic50_charts(response,drug,predicted_target,observed_target):
     charts={}
     predicted=10.**-float(predicted_target);actual=None if observed_target is None or pd.isna(observed_target) else 10.**-float(observed_target)
-    fig=go.Figure(go.Scatter(x=[predicted],y=['Predicted'],mode='markers',marker={'size':14,'color':'#398ca8'},name='Predicted',hovertemplate='Predicted IC50: %{x:.6g} μM*<extra></extra>'))
-    if pd.notna(actual):fig.add_trace(go.Scatter(x=[actual],y=['Observed'],mode='markers',marker={'size':14,'symbol':'diamond','color':'#bc7956'},name='Observed',hovertemplate='Observed IC50: %{x:.6g} μM*<extra></extra>'))
-    fig.update_layout(title='IC50 concentration ruler · no clinical threshold',xaxis={'type':'log','title':'IC50 (μM*, logarithmic axis)'},yaxis_title='Estimate / measurement')
-    values=[predicted]+([] if not pd.notna(actual) else [float(actual)])
-    fig.update_xaxes(range=[min(-3,float(np.floor(np.log10(min(values))))-1),max(3,float(np.ceil(np.log10(max(values))))+1)])
-    charts['ic50_concentration_scale']=fig
     same=response[response['drug']==drug]
-    fig=_histogram(-same['actual_neglog10_ic50'],'Same-drug assay distribution · not patient progress','log10(IC50 in μM*)',25)
+    fig=_histogram(-same['actual_neglog10_ic50'],'Same-drug assay distribution · not patient progress','log10(IC50 in μM)',25)
     fig.add_vline(x=-float(predicted_target),line_color='#398ca8',annotation_text='Predicted')
     if pd.notna(actual):fig.add_vline(x=-float(observed_target),line_color='#bc7956',annotation_text='Observed')
     charts['ic50_same_drug_distribution']=fig
     return charts
 
+
+def group_waterfall(groups,baseline,prediction):
+    names=list(groups);values=[float(groups[name]) for name in names]
+    fig=go.Figure(go.Waterfall(x=['Baseline']+names+['Model estimate'],
+        measure=['absolute']+['relative']*len(names)+['absolute'],
+        y=[float(baseline)]+values+[float(prediction)],
+        connector={'line':{'color':'#8b9eaa'}},increasing={'marker':{'color':'#168c85'}},
+        decreasing={'marker':{'color':'#bf7954'}},totals={'marker':{'color':'#497fa9'}}))
+    fig.update_layout(title='Exact five-group model decomposition · not causal biology',
+                      yaxis_title='−log10(IC50)',showlegend=False)
+    return fig
 
 def attribution_chart(frame,category,value,title):
     return _bars(frame,category,value,title,'Contribution / SHAP magnitude in model-response units')
@@ -116,6 +124,9 @@ def attribution_chart(frame,category,value,title):
 
 def build_charts(payload, dark=False):
     tables=payload['tables'];context=payload['context'];charts={}
+    if 'saved_holdout_predictions' in tables:
+        from .error_landscape import error_landscape
+        charts['saved_error_landscape_3d']=error_landscape(tables['saved_holdout_predictions'],dark)
     selected=tables['selected_pair'].iloc[0]
     for key,table,title in [('response_distribution','selected_dataset_responses',context['dataset']+' response distribution'),('saved_target_distribution','gdsc_responses','GDSC response distribution')]:
         charts[key]=_histogram(tables[table]['actual_neglog10_ic50'],title,'Measured −log10(IC50)',45 if key=='response_distribution' else 40)
@@ -151,19 +162,25 @@ def build_charts(payload, dark=False):
         view=context.get('interactive_holdout_filter','All drugs')
         frame=holdout if view=='All drugs' else holdout[holdout['drug']==view]
         charts['interactive_holdout_view']=_agreement(frame,'Current held-out view · '+view)
-        charts['interactive_holdout_view'].data[0].marker.update(color=frame['absolute_error'],colorscale='GnBu',showscale=True,colorbar={'title':'Absolute error'})
+        err_scale=([[0,'#3be8b8'],[.45,'#59b6ff'],[.75,'#f7b84b'],[1,'#ff5e6c']] if dark
+                   else [[0,'#0a8778'],[.45,'#2563ba'],[.75,'#d97706'],[1,'#c82333']])
+        charts['interactive_holdout_view'].data[0].marker.update(color=frame['absolute_error'],colorscale=err_scale,opacity=.72,showscale=True,colorbar={'title':'Absolute error'})
+        charts['interactive_holdout_view'].data[1].line.update(color='#ffb570' if dark else '#b83c18',width=2.2)
     for name,table,source,title in [('gdsc_agreement_density','gdsc_agreement_density_bins','saved_holdout_predictions','GDSC held-out evaluation · observed vs predicted'),('ccle_agreement_density','ccle_agreement_density_bins','saved_ccle_external_predictions','CCLE external evaluation · observed vs predicted')]:
-        if table in tables:charts[name]=_density(tables[table],tables[source],title)
+        if table in tables:charts[name]=_density(tables[table],tables[source],title,dark=dark)
     ranking=pd.concat([tables['cell_line_drug_rankings'].head(12),tables['selected_pair']]).drop_duplicates('drug').sort_values('research_rank',ascending=False)
-    fig=go.Figure(go.Bar(x=ranking['predicted_ic50_uM_assuming_source_unit'],y=ranking['drug'],orientation='h',name='Predicted IC50',marker_color=['#b96b4f' if v else '#218c86' for v in ranking['selected_drug']],hovertemplate='Drug: %{y}<br>Predicted IC50: %{x:.6g} μM*<extra></extra>'))
+    fig=go.Figure(go.Bar(x=ranking['predicted_ic50_uM_assuming_source_unit'],y=ranking['drug'],orientation='h',name='Predicted IC50',marker_color=['#b96b4f' if v else '#218c86' for v in ranking['selected_drug']],hovertemplate='Drug: %{y}<br>Predicted IC50: %{x:.6g} μM<extra></extra>'))
     observed=ranking.dropna(subset=['observed_ic50_uM_assuming_source_unit'])
-    fig.add_trace(go.Scatter(x=observed['observed_ic50_uM_assuming_source_unit'],y=observed['drug'],mode='markers',marker={'symbol':'diamond','color':'#879bc4','size':9},name='Observed IC50',hovertemplate='Drug: %{y}<br>Observed IC50: %{x:.6g} μM*<extra></extra>'))
-    fig.update_layout(title='Research candidates and reference drug · not treatment advice',xaxis={'type':'log','title':'IC50 (μM*, logarithmic axis)'},margin_l=170)
+    fig.add_trace(go.Scatter(x=observed['observed_ic50_uM_assuming_source_unit'],y=observed['drug'],mode='markers',marker={'symbol':'diamond','color':'#879bc4','size':9},name='Observed IC50',hovertemplate='Drug: %{y}<br>Observed IC50: %{x:.6g} μM<extra></extra>'))
+    fig.update_layout(title='Research candidates and reference drug · not treatment advice',xaxis={'type':'log','title':'IC50 (μM, logarithmic axis)'},margin_l=170)
     charts['candidate_comparison']=fig
     for key,title in [('local_group_shap','Selected pair · exact group SHAP'),('local_pathway_shap','Selected pair · approximate pathway SHAP'),('local_feature_shap','Selected pair · approximate feature SHAP')]:
         frame=tables[key];category='feature_group' if key=='local_group_shap' else 'feature'
         if not frame.empty:charts[key]=_bars(frame.head(15 if key=='local_pathway_shap' else 25),category,'shap_value',title,'Contribution to −log10(IC50)')
     history=tables.get('saved_training_history')
+    if 'group_baseline_neglog10_ic50' in context:
+        group=tables['local_group_shap']
+        charts['local_group_waterfall']=group_waterfall(dict(zip(group.feature_group,group.shap_value)),context['group_baseline_neglog10_ic50'],float(selected.predicted_neglog10_ic50))
     if history is not None:
         fig=go.Figure()
         for column,label in [('train_rmse','Training'),('valid_rmse','Validation')]:
@@ -182,15 +199,15 @@ def build_charts(payload, dark=False):
     for key,frame in tables.items():
         if key.startswith('workspace_') and key.endswith('_prediction') and 'predicted_ic50_uM' in frame:
             row=frame.iloc[0]
-            fig=go.Figure(go.Scatter(x=[row['predicted_ic50_uM']],y=['Predicted'],mode='markers',name='Predicted',marker={'size':14},hovertemplate='Predicted IC50: %{x:.6g} μM*<extra></extra>'))
+            fig=go.Figure(go.Scatter(x=[row['predicted_ic50_uM']],y=['Predicted'],mode='markers',name='Predicted',marker={'size':14},hovertemplate='Predicted IC50: %{x:.6g} μM<extra></extra>'))
             if pd.notna(row.get('actual_ic50_uM')):
-                fig.add_trace(go.Scatter(x=[row['actual_ic50_uM']],y=['Observed'],mode='markers',name='Observed',marker={'size':14,'symbol':'diamond'},hovertemplate='Observed IC50: %{x:.6g} μM*<extra></extra>'))
-            fig.update_layout(title='Predict snapshot · '+str(row['drug'])+' × '+str(row['cell']),xaxis={'type':'log','title':'IC50 (μM*, logarithmic axis)'},yaxis_title='Estimate / measurement')
+                fig.add_trace(go.Scatter(x=[row['actual_ic50_uM']],y=['Observed'],mode='markers',name='Observed',marker={'size':14,'symbol':'diamond'},hovertemplate='Observed IC50: %{x:.6g} μM<extra></extra>'))
+            fig.update_layout(title='Predict snapshot · '+str(row['drug'])+' × '+str(row['cell']),xaxis={'type':'log','title':'IC50 (μM, logarithmic axis)'},yaxis_title='Estimate / measurement')
             charts[key+'_ic50']=fig
             source=tables['gdsc_responses'] if row['dataset']=='GDSC' else tables.get('saved_ccle_external_predictions')
             if source is not None:
                 same=source[source['drug']==row['drug']]
-                charts[key+'_distribution']=_histogram(-same['actual_neglog10_ic50'],'Predict snapshot · same-drug assay distribution','log10(IC50 in μM*)',25)
+                charts[key+'_distribution']=_histogram(-same['actual_neglog10_ic50'],'Predict snapshot · same-drug assay distribution','log10(IC50 in μM)',25)
         if key.startswith('workspace_') and key.endswith('_drug_comparison'):
             from .comparison_ui import comparison_chart
             charts[key]=comparison_chart(frame)
@@ -212,7 +229,7 @@ def build_charts(payload, dark=False):
             if metric=='coverage_90':fig.add_hline(y=.9,line_dash='dash')
             charts['research_'+metric]=fig
     for fig in charts.values():
-        fig.update_layout(template='plotly_dark' if dark else 'plotly_white',hovermode='closest',height=fig.layout.height or 460,autosize=True,margin_t=65,margin_b=75,font_family='system-ui',paper_bgcolor='#102b3b' if dark else '#ffffff',uirevision='preserve')
+        fig.update_layout(template='plotly_dark' if dark else 'plotly_white',hovermode='closest',height=fig.layout.height or 460,autosize=True,margin_t=65,margin_b=75,font_family='system-ui',paper_bgcolor='#102b3b' if dark else '#ffffff',plot_bgcolor='#0c2230' if dark else '#f8fbfd',font_color='#e5f3fb' if dark else '#17394c',colorway=['#51d8c3','#80b8ff','#f2ba77','#d6a6ef'] if dark else ['#087e83','#356bb3','#a95f16','#8054a5'],uirevision='preserve')
         fig.update_xaxes(showspikes=True,spikemode='across',spikesnap='cursor');fig.update_yaxes(showspikes=True,spikemode='across',spikesnap='cursor')
     return charts
 
@@ -236,8 +253,75 @@ GALLERY_SCRIPT=r'''
    layout.legend={...layout.legend,orientation:'h',x:0,y:-.3};
   }
   const config={responsive:true,scrollZoom:false,displaylogo:false};
-  if(mobile)config.modeBarButtonsToRemove=['select2d','lasso2d','zoomIn2d','zoomOut2d','autoScale2d'];
+  config.displayModeBar=true;
+  config.doubleClick=false;
+  config.modeBarButtonsToRemove=['select2d','lasso2d','zoomIn2d','zoomOut2d','zoom2d'];
+  spec.figure.layout.dragmode=false;
   return Plotly.newPlot(graph,spec.figure.data,spec.figure.layout,config).then(async()=>{
+   if(spec.figure.frames?.length){await Plotly.addFrames(graph,spec.figure.frames)}
+   function zoom(factor){
+    const update={};
+    for(const [name,axis] of Object.entries(graph._fullLayout)){
+     if(/^[xy]axis\d*$/.test(name)&&axis.range){
+      const [start,end]=axis.range.map(value=>axis.r2l(value)), center=(start+end)/2;
+      update[name+'.range']=[center+(start-center)*factor,center+(end-center)*factor].map(value=>axis.l2r(value));
+     }
+     if(/^scene\d*$/.test(name)&&axis.camera){
+      const eye=axis.camera.eye;
+      update[name+'.camera.eye']={x:eye.x*factor,y:eye.y*factor,z:eye.z*factor};
+     }
+    }
+    return Plotly.relayout(graph,update);
+   }
+   shell.querySelector('[data-zoom-in]').onclick=()=>zoom(.8);
+   shell.querySelector('[data-zoom-out]').onclick=()=>zoom(1.25);
+   const orbitBtn=shell.querySelector('[data-orbit-3d]');
+   const resetBtn=shell.querySelector('[data-reset-3d]');
+   if(orbitBtn){
+    let orbiting=false,orbitRaf=0,lastTs=0;
+    const initEye=graph._fullLayout?.scene?.camera?.eye||{x:1.65,y:1.55,z:0.74};
+    const defaultEye={x:initEye.x,y:initEye.y,z:initEye.z};
+    let radius=Math.hypot(defaultEye.x,defaultEye.y)||1.95;
+    let theta=Math.atan2(defaultEye.y,defaultEye.x);
+    let baseZ=defaultEye.z||0.74;
+    function setOrbitUI(on){
+     orbiting=on;
+     orbitBtn.setAttribute('aria-pressed',String(on));
+     orbitBtn.textContent=on?'⏸ Pause Orbit':'▶ Orbit 3D';
+    }
+    function stopOrbit(){cancelAnimationFrame(orbitRaf);setOrbitUI(false);}
+    function stepOrbit(ts){
+     if(!orbiting)return;
+     if(!lastTs)lastTs=ts;
+     const dt=Math.min((ts-lastTs)/1000,0.06);
+     lastTs=ts;
+     theta+=dt*0.72;
+     const eye={x:radius*Math.cos(theta),y:radius*Math.sin(theta),z:baseZ+0.12*Math.sin(theta*2)};
+     Plotly.relayout(graph,{'scene.camera.eye':eye});
+     orbitRaf=requestAnimationFrame(stepOrbit);
+    }
+    orbitBtn.onclick=()=>{
+     if(orbiting){stopOrbit();return;}
+     const cur=graph._fullLayout?.scene?.camera?.eye||defaultEye;
+     radius=Math.max(0.8,Math.hypot(cur.x,cur.y));
+     theta=Math.atan2(cur.y,cur.x);
+     baseZ=cur.z;
+     lastTs=0;
+     setOrbitUI(true);
+     orbitRaf=requestAnimationFrame(stepOrbit);
+    };
+    if(resetBtn){
+     resetBtn.onclick=()=>{
+      stopOrbit();
+      radius=Math.hypot(defaultEye.x,defaultEye.y)||1.95;
+      theta=Math.atan2(defaultEye.y,defaultEye.x);
+      baseZ=defaultEye.z||0.74;
+      Plotly.relayout(graph,{'scene.camera.eye':{...defaultEye}});
+     };
+    }
+    graph.addEventListener('pointerdown',()=>{if(orbiting)stopOrbit();});
+    window.addEventListener('pagehide',stopOrbit);
+   }
    if(spec.figure.layout.meta?.hexbin_grid_size){await Plotly.restyle(graph,{'marker.size':Math.max(5,Math.min(32,graph._fullLayout.xaxis._length/39*1.15))},[0])}
    if(mobile){
     const update={};
@@ -252,7 +336,7 @@ GALLERY_SCRIPT=r'''
    function format(value){return typeof value==='number'?Number(value.toPrecision(8)).toString():String(value)}
    graph.addEventListener('pointermove',event=>{
     const box=graph.getBoundingClientRect(),layout=graph._fullLayout;
-    for(const subplot of (layout._subplots.cartesian||[])){
+    for(const subplot of (layout._subplots?.cartesian||[])){
      const match=/^(x\d*)(y\d*)$/.exec(subplot);if(!match)continue;
      const xaxis=layout['xaxis'+match[1].slice(1)],yaxis=layout['yaxis'+match[2].slice(1)];
      if(!xaxis||!yaxis)continue;
@@ -278,10 +362,14 @@ def gallery_html(charts, *, standalone=False, dark=False):
     """Bundle JS once; HTML works with no internet or external font/CDN requests."""
     sections=[];specs=[]
     for index,(name,fig) in enumerate(charts.items()):
-        sections.append(f'<section class="interactive-card" data-chart="{escape(name)}"><h3>{escape(fig.layout.title.text or name)}</h3><div class="plot-shell"><div class="plot-area" id="chart-{index}" tabindex="0"></div><div class="crosshair crosshair-v"></div><div class="crosshair crosshair-h"></div><output class="cursor-readout" aria-label="Cursor coordinates">Move over the plot for coordinates; hover a data mark for exact recorded values.</output></div></section>')
+        is_3d=any(getattr(t,'type',None) in {'scatter3d','surface','mesh3d'} for t in fig.data)
+        orbit_controls=('<button type="button" data-orbit-3d aria-pressed="false" aria-label="Toggle 3D orbit animation">▶ Orbit 3D</button>'
+                        '<button type="button" data-reset-3d aria-label="Reset 3D camera">⟳ Reset</button>') if is_3d else ''
+        sections.append(f'<section class="interactive-card" data-chart="{escape(name)}"><h3>{escape(fig.layout.title.text or name)}</h3><div class="plot-shell"><div class="plot-zoom">{orbit_controls}<button type="button" data-zoom-in aria-label="Zoom in">+</button><button type="button" data-zoom-out aria-label="Zoom out">−</button></div><div class="plot-area" id="chart-{index}" tabindex="0"></div><div class="crosshair crosshair-v"></div><div class="crosshair crosshair-h"></div><output class="cursor-readout" aria-label="Cursor coordinates">{"Drag to rotate in 3D or click ▶ Orbit 3D for smooth continuous rotation." if is_3d else "Move over the plot for coordinates; hover a data mark for exact recorded values."}</output></div></section>')
         specs.append({'name':name,'figure':json.loads(fig.to_json())})
     encoded=json.dumps(specs,ensure_ascii=True,allow_nan=False).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
-    content=GALLERY_STYLE+'<div class="interactive-gallery '+('dark' if dark else '')+'">'+''.join(sections)+'</div>'
+    zoom_styles='<style>.plot-area{touch-action:pan-y}.plot-zoom{display:flex;gap:6px;align-items:center;justify-content:flex-end;position:absolute;top:-34px;right:0;z-index:3}.plot-zoom button{font:600 13px Inter,system-ui,sans-serif;color:inherit;background:rgba(120,160,180,.10);border:1px solid #8ba9bd88;border-radius:8px;min-width:34px;min-height:32px;padding:4px 10px;cursor:pointer;transition:background .18s,border-color .18s,transform .15s}.plot-zoom button:hover{background:rgba(45,212,168,.18);border-color:#2dd4a8;transform:translateY(-1px)}.plot-zoom button[aria-pressed="true"]{background:rgba(45,212,168,.24);border-color:#2dd4a8;color:#0b7b73}.dark .plot-zoom button[aria-pressed="true"]{color:#67f3ca}.plot-zoom button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.interactive-card h3{padding-right:260px}@media(pointer:coarse){.plot-zoom button{min-width:44px;min-height:44px}.interactive-card h3{padding-right:106px}}</style>'
+    content=GALLERY_STYLE+zoom_styles+'<div class="interactive-gallery '+('dark' if dark else '')+'">'+''.join(sections)+'</div>'
     content+='<script>'+get_plotlyjs()+'</script><script type="application/json" id="chart-specifications">'+encoded+'</script>'+GALLERY_SCRIPT
     if standalone:
         return '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body style="margin:0;font-family:system-ui;background:'+('#102b3b;color:#deedf5' if dark else '#fff;color:#17394b')+'">'+content+'</body></html>'
@@ -291,9 +379,41 @@ def gallery_html(charts, *, standalone=False, dark=False):
 def show_gallery(charts, dark=False):
     import streamlit as st
     for fig in charts.values():
-        fig.update_layout(template='plotly_dark' if dark else 'plotly_white',height=fig.layout.height or 460,paper_bgcolor='#102b3b' if dark else '#fff')
+        fig.update_layout(template='plotly_dark' if dark else 'plotly_white',height=fig.layout.height or 460,paper_bgcolor='#0c1d2c' if dark else '#ffffff')
+        if dark:
+            fig.update_layout(plot_bgcolor='#091724',font_color='#edf6fb',
+                              hoverlabel=dict(bgcolor='#122b3d',font_color='#edf6fb',bordercolor='#4a7890'),
+                              legend=dict(bgcolor='rgba(12,29,44,0.85)',bordercolor='#264a5d',borderwidth=1,font_color='#edf6fb'))
+            for update_axis in (fig.update_xaxes,fig.update_yaxes):
+                update_axis(gridcolor='#1e3d52',zerolinecolor='#4a7890',automargin=True)
+        else:
+            fig.update_layout(plot_bgcolor='#f7fbfd',font_color='#0f2a3b',
+                              hoverlabel=dict(bgcolor='#ffffff',font_color='#0f2a3b',bordercolor='#9cbcd0'),
+                              legend=dict(bgcolor='rgba(255,255,255,0.92)',bordercolor='#c4d8e3',borderwidth=1,font_color='#0f2a3b'))
+            for update_axis in (fig.update_xaxes,fig.update_yaxes):
+                update_axis(gridcolor='#dbe8f0',zerolinecolor='#8daec0',automargin=True)
     html=gallery_html(charts,standalone=True,dark=dark)
     if hasattr(st,'iframe'):st.iframe(html,height='content',alt='Interactive scientific charts with cursor coordinates and data tooltips')
     else:
         import streamlit.components.v1 as components
         components.html(html,height=1100,scrolling=True)
+
+
+def show_chart(fig, *, key=None):
+    """Render a chart with explicit zoom controls and a matching palette."""
+    import streamlit as st
+    dark = st.session_state.get('dark_mode', False)
+    if any(trace.type in {'scatter3d', 'surface', 'mesh3d'} for trace in fig.data):
+        show_gallery({key or 'chart': fig}, dark=dark)
+        return
+    fig.update_layout(template='plotly_dark' if dark else 'plotly_white', dragmode=False,
+                      paper_bgcolor='#0c1d2c' if dark else '#ffffff',
+                      plot_bgcolor='#091724' if dark else '#f7fbfd',
+                      font_color='#edf6fb' if dark else '#0f2a3b')
+    for update_axis in (fig.update_xaxes, fig.update_yaxes):
+        update_axis(gridcolor='#1e3d52' if dark else '#dbe8f0', zerolinecolor='#4a7890' if dark else '#8daec0')
+    st.plotly_chart(fig, width='stretch', theme=None, key=key, config={
+        'scrollZoom': False, 'doubleClick': False, 'displayModeBar': True,
+        'displaylogo': False, 'modeBarButtonsToAdd': ['zoomIn2d', 'zoomOut2d'],
+        'modeBarButtonsToRemove': ['zoom2d', 'pan2d', 'select2d', 'lasso2d'],
+    })
