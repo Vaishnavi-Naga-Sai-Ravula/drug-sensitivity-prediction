@@ -1,6 +1,9 @@
 # Biovyra — Computational Oncology Studio
 ### Explainable Cancer Drug Sensitivity Prediction Through Multi-Omic Pathway Enrichment
 
+- **Live Deployed Web Platform:** [https://biovyra.streamlit.app](https://biovyra.streamlit.app)
+- **GitHub Repository:** [https://github.com/Vaishnavi-Naga-Sai-Ravula/drug-sensitivity-prediction](https://github.com/Vaishnavi-Naga-Sai-Ravula/drug-sensitivity-prediction)
+
 **Biovyra** is a full-stack, research-grade precision oncology platform built on **PathDSP** (Tang & Gottlieb, *Scientific Reports* 2021) and extended with the core biological methods and limitation resolutions of **four additional peer-reviewed papers**: **DeepCCDS** (Wu et al., *Adv. Sci.* 2025), **PASO** (Wu et al., *PLOS Comput. Biol.* 2025), **Precily** (Chawla et al., *Nature Comm.* 2022), and **Wang et al.** (*BMC Med. Genomics* 2019).
 
 > **Research Scope Notice:** Biovyra is a cell-line computational oncology decision-support tool for research and wet-lab hypothesis prioritization. It is **not** validated for clinical diagnosis, patient treatment selection, or dosing.
@@ -59,13 +62,13 @@ All headline metrics are computed **strictly on unseen test / out-of-fold data o
 - **Interactive 3D WebGL Studio & 60-FPS Orbit Visualizations:** 6 interactive 3D scenes (`ui/studio.html`), plus real-time 60-FPS `▶ Orbit 3D / ⏸ Pause / ⟳ Reset` across 3D Wet-Lab Candidate Landscapes, 3D Cancer-Tissue Cohorts, 3D Error Terrain, 3D Molecular Conformers, 3D SHAP & Drug–Gene Evidence Networks, and 3D Neural Architecture.
 - **Complete 7-Workspace Clinical-Reference UI (Dark & Light Modes):**
   1. `Overview` — Live Command Center, Telemetry Strip, Readiness Ribbon, and `Biovyra v8` Benchmark Showcase.
-  2. `Predict` — Highlighted **`Biovyra v8`** card + **Z-score & IC50/Q25–Q75 Gauge**, Live FNN + Wet-Lab Comparison, 30-pass MC Dropout Stability, Dual-Mode SHAP (`Impact Bars` & `Waterfall`), 1-Click PDF Brief, Multi-Drug & Multi-Cell Comparisons, and 144-Drug Wet-Lab Screening.
-  3. `Explorer` — Filterable 48,334-pair GDSC+CCLE browser with 1-click jump to Predict.
+  2. `Predict` — Smart **Cancer Tissue / Lineage / Disease & Keyword Filtering** (e.g., search `skin`, `melanoma`, `lung`, `MCF-7`), highlighted **`Biovyra v8`** card + **Z-score & IC50/Q25–Q75 Gauge**, Live FNN + Wet-Lab Comparison, 30-pass MC Dropout Stability, Dual-Mode SHAP (`Impact Bars` & `Waterfall`), 1-Click PDF Brief, Multi-Drug & Multi-Cell Comparisons, Tissue-Filtered Cell-Line Ranking, and 144-Drug Wet-Lab Screening.
+  3. `Explorer` — Filterable 48,334-pair GDSC+CCLE browser with Cancer Tissue/Lineage, Disease Type, and Keyword filtering plus 1-click jump to Predict.
   4. `Evaluation` — `Biovyra v8` Top Showcase, GDSC/CCLE Holdout & Unseen-Cell Audits, 3D Error Landscape, and downloadable HTML/PDF/ZIP evidence bundles.
   5. `Explainability` — Exact 5-Group SHAP, Gradient SHAP, DeepCCDS Integrated Gradients, IG-vs-SHAP audit, and 3D pathway networks.
   6. `History` — Persistent multi-user SQLite WAL history (`app_data/biovyra_studio.db`, auto-created on startup) with PBKDF2-HMAC-SHA256 passkey auth (`Member Access`, `Register Lab Profile`, and instant `Explore as Guest`).
   7. `Methods & deploy` — Executable 5-paper workflows (Precily ssGSEA, PASO G-test, 4-Method Wang+PASO Pathway Scoring, live Sanger metadata) + FastAPI/Docker deployment notes.
-- **Production REST API (`api.py`) & Docker Support (`Dockerfile`):** `/health/live`, `/health/ready`, `/v1/predict`, `/v1/model-card`, and **121 passing automated tests**.
+- **Production REST API (`api.py`) & Docker Support (`Dockerfile`):** `/health/live`, `/health/ready`, `/v1/predict`, `/v1/model-card`, and **122 passing automated tests**.
 
 ---
 
@@ -85,7 +88,7 @@ Optional FastAPI service:
 uvicorn api:app --host 0.0.0.0 --port 8000
 ```
 
-Run the full automated verification suite (`121` tests):
+Run the full automated verification suite (`122` tests):
 ```powershell
 python -m unittest discover -s tests -q
 ```
