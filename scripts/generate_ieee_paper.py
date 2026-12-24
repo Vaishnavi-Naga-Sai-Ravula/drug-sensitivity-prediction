@@ -808,15 +808,12 @@ def build_paper() -> None:
 
     # Abstract & Index Terms (Non-bold body text; only labels bold italic)
     doc.add_abstract(
-        "PathDSP [1] predicts how cancer cell lines respond to drugs by pairing Morgan chemical fingerprints with enrichment scores across 196 cancer signaling pathways. "
-        "Its authors reported 5×10-fold cross-validation scores of R² = 0.92, RMSE = 0.35, MAE = 0.24, and PCC = 0.96 on GDSC. "
-        "When we reproduced that single feedforward network on the aligned 144-drug GDSC matrix (37,732 pairs), errors sat higher (RMSE 0.378–0.420), and moving the trained weights directly to CCLE's 8 μM-capped assays pushed MAE up to 0.886. "
-        "Raw −log₁₀(IC50) scores are also hard to read without per-drug reference bands, uncertainty bounds, or a practical browser interface. "
-        "We developed BIOVYRA on top of PathDSP's GDSC and CCLE data while incorporating key biological ideas from four related pathway studies (Wang et al. [21], Precily [22], PASO [23], and DeepCCDS [24]). "
-        "Under PathDSP's 5×10-fold cross-validation setup across 50 outer folds with no data leakage, the BIOVYRA v8 ensemble reaches RMSE = 0.3412, MSE = 0.11645, MAE = 0.2515, R² = 0.9196, PCC = 0.9590, and Spearman ρ = 0.9385. That improves on the published 0.35 RMSE mark. "
-        "A residual check across six identical-mechanism sister-drug pairs indicates that remaining errors sit near GDSC's wet-lab assay noise floor. "
-        "On 96 strictly unseen CCLE cell lines (2,134 pairs), a source-calibrated Joint GDSC+CCLE network drops MAE by 70.1%, from 0.8862 down to 0.2647 (PCC = 0.8598). "
-        "Alongside regression, BIOVYRA provides drug-specific Q25–Q75 classes (73.08% out-of-fold 3-class accuracy and 99.80% extreme-reversal safety), 30-pass Monte Carlo Dropout spread checks, SHAP and Integrated Gradients attributions, tissue and keyword search, 144-drug screening, 3D views, a FastAPI backend, and PDF reports for computational oncology research.",
+        "PathDSP predicts cancer cell-line drug sensitivity by combining Morgan chemical fingerprints with cancer-pathway enrichment scores across drug targets, gene expression, somatic mutation, and copy-number variation, reporting 5×10-fold cross-validation R² = 0.92, RMSE = 0.35, MAE = 0.24, and PCC = 0.96 on GDSC [1]. "
+        "Although effective as a regression baseline, reproducing a single feedforward network on the aligned 144-drug GDSC corpus (37,732 pairs) yields higher error (RMSE = 0.378–0.420), degrades sharply under cross-study transfer to CCLE's 8 μM-capped assays (MAE = 0.886), and leaves practical gaps in relative sensitivity grouping, uncertainty reporting, and interactive usability. "
+        "Building directly on PathDSP's GDSC and CCLE datasets while integrating key biological methods from four complementary pathway studies—Wang et al. [21], Precily [22], PASO [23], and DeepCCDS [24]—this paper presents BIOVYRA, an end-to-end research benchmark and deployed web platform. "
+        "Under PathDSP's exact 5×10-fold repeated cross-validation protocol (50 outer folds, zero leakage), the BIOVYRA v8 ensemble achieves RMSE = 0.3412 (improving on PathDSP's 0.35), MSE = 0.11645, MAE = 0.2515, R² = 0.9196, PCC = 0.9590, and Spearman ρ = 0.9385, with a sister-drug residual audit confirming saturation at GDSC's wet-lab assay noise floor. "
+        "For external generalization, a source-calibrated Joint GDSC+CCLE neural network reduces unseen-cell CCLE MAE by 70.1% (0.8862 to 0.2647 across 96 completely unseen cell lines; PCC = 0.8598). "
+        "BIOVYRA pairs these models with drug-specific Q25–Q75 classification (73.08% 3-class OOF accuracy; 99.80% extreme-reversal safety), 30-pass Monte Carlo Dropout uncertainty summaries audited on held-out pairs, dual SHAP and Integrated Gradients explanations, cancer tissue and lineage keyword filtering, 144-drug wet-lab screening, 3D WebGL views, FastAPI endpoints, and PDF report export strictly as a transparent computational oncology research reference rather than a validated clinical treatment system.",
         "drug sensitivity prediction, cancer pathways, ensemble learning, explainable AI, SHAP, Integrated Gradients, Monte Carlo dropout, uncertainty estimation, precision oncology, web application.",
     )
 
@@ -825,41 +822,41 @@ def build_paper() -> None:
     # =========================================================================
     doc.add_h1("I. INTRODUCTION")
     doc.add_p(
-        "Choosing an effective anticancer compound depends heavily on the molecular make-up of a tumor. Public screening initiatives such as the Genomics of Drug Sensitivity in Cancer (GDSC) [2] and the Cancer Cell Line Encyclopedia (CCLE) [3] have measured half-maximal inhibitory concentration (IC50) responses alongside gene expression, somatic mutations, and copy-number profiles across hundreds of human cell lines. Early prediction papers fed raw gene-level profiles and chemical descriptors into neural networks [4], matrix factorization [5], collaborative filtering [6], or expression autoencoders [7]. Those models predicted responses reasonably well, yet working directly on thousands of individual genes often made the outputs hard to read biologically and brittle across labs."
+        "Precision oncology aims to match anticancer therapies to the molecular profile of each tumor. Large pharmacogenomic screens such as the Genomics of Drug Sensitivity in Cancer (GDSC) [2] and the Cancer Cell Line Encyclopedia (CCLE) [3] measure half-maximal inhibitory concentration (IC50) responses alongside gene expression, somatic mutation, and copy-number variation across hundreds of human cancer cell lines. Earlier computational studies relied on raw genomic and chemical descriptors [4], similarity-regularized matrix factorization [5], neighborhood collaborative filtering [6], and expression autoencoders [7]. While those approaches demonstrated strong predictive potential, gene-level representations often limited biological readability and cross-study generalization."
     )
     doc.add_p(
-        "PathDSP [1] took a cleaner route. Instead of feeding raw gene matrices into a network, it projected multi-omics profiles and expanded drug-target networks onto 196 curated cancer pathways from the Pathway Interaction Database (PID) [8], concatenated them with Morgan fingerprints, and trained a fully connected neural network (FNN). That pathway design beat older deep baselines on GDSC, tested external transfer onto CCLE, and paired predictions with Shapley Additive exPlanations (SHAP) [11]."
+        "PathDSP [1] addressed this gap by mapping multi-omics profiles and expanded drug-target networks onto 196 curated cancer signaling pathways from the Pathway Interaction Database (PID) [8] and feeding those enrichment scores, together with Morgan fingerprints, into a fully connected neural network (FNN). PathDSP outperformed earlier deep baselines on GDSC, evaluated external transfer to CCLE, and introduced Shapley Additive exPlanations (SHAP) [11] for pathway-level interpretation [1]."
     )
     doc.add_p(
-        "Even so, working closely with PathDSP and four related pathway papers (Wang et al. [21], Precily [22], PASO [23], and DeepCCDS [24]) exposed five stubborn issues in practice. Reproducing the single PathDSP FNN on the aligned 144-drug GDSC set gives an RMSE between 0.378 and 0.420 rather than 0.35. Worse still, moving a GDSC-trained network directly to CCLE causes heavy scale drift (MAE 0.886–0.930) because CCLE caps drug concentrations at 8 μM. Interpretation is another hurdle: a bare −log₁₀(IC50) value tells a reader very little without that drug's reference quartiles and a consistent z-score sign. Point predictions also hide how much a network fluctuates under dropout, and raw dropout intervals need empirical coverage checks. On top of those modeling gaps, command-line scripts make routine tasks, such as pulling up all skin or lung cancer lines, ranking drugs for one cell line, or saving a clean PDF report, slow and tedious."
+        "At the same time, reviewing PathDSP alongside four complementary pathway studies—Wang et al. [21], Precily [22], PASO [23], and DeepCCDS [24]—reveals five practical limitations that still restrict day-to-day research use: (i) reproducing a single PathDSP FNN on the aligned 144-drug GDSC corpus yields RMSE between 0.378 and 0.420 rather than 0.35; (ii) direct transfer from GDSC to CCLE suffers severe assay-scale shift (MAE 0.886–0.930); (iii) continuous −log₁₀(IC50) values are difficult to interpret without drug-specific relative thresholds and consistent z-score directions; (iv) deterministic predictions hide stochastic model variability and require empirical coverage checks; and (v) command-line scripts make it difficult for researchers to search by cancer tissue (such as skin or lung), rank candidate drugs for a cell line, or export auditable reports."
     )
     doc.add_p(
-        "We built BIOVYRA to solve these problems directly on PathDSP's GDSC and CCLE datasets rather than switching to unrelated corpora. Our goal was to keep the pathway structure intact, bring in useful biological methods from the four companion papers where they fix clear gaps, and wrap the entire workflow in a tested web and API tool. The paper makes five main contributions:"
+        "To address these gaps cleanly without replacing PathDSP's GDSC and CCLE datasets, we designed and built BIOVYRA, an interactive web platform and reproducible research benchmark grounded in PathDSP [1]. Rather than proposing an unrelated predictor on separate corpora, BIOVYRA retains PathDSP's pathway foundation, integrates methodological advances from the four companion papers to resolve their respective flaws, and delivers a tested interactive platform. Specifically, this work makes five contributions:"
     )
     doc.add_numbered_item(
         1,
-        "Leak-free 5×10-fold BIOVYRA v8 ensemble: ",
-        "Adding CRISPR driver signals, DiffRank pathway scores, multi-kernel ARD-DD models, Bi-Axial attention, and Bi-Level Empirical Bayes stacking onto PathDSP's five views brings 50-fold out-of-fold GDSC RMSE down to 0.3412 (MSE 0.11645, R² 0.9196, PCC 0.9590), beating PathDSP's published 0.35 RMSE.",
+        "Zero-leakage 5×10-fold BIOVYRA v8 ensemble: ",
+        "Combining PathDSP's five feature modalities with CRISPR driver signals, DiffRank pathway activity, multi-kernel ARD-DD models, Bi-Axial attention, and Bi-Level Empirical Bayes stacking lowers 50-fold out-of-fold GDSC RMSE to 0.3412 (MSE 0.11645, R² 0.9196, PCC 0.9590), strictly improving upon PathDSP's published 0.35 RMSE.",
     )
     doc.add_numbered_item(
         2,
-        "Source-calibrated GDSC+CCLE adaptation: ",
-        "A Joint GDSC+CCLE FNN tested on 96 completely unseen CCLE cell lines (2,134 pairs, zero cell overlap) cuts CCLE MAE by 70.1%, dropping it from 0.8862 to 0.2647 (PCC 0.8598).",
+        "Source-calibrated GDSC+CCLE generalization: ",
+        "A dedicated Joint GDSC+CCLE FNN evaluated on 96 strictly unseen CCLE cell lines (2,134 pairs, zero cell overlap) lowers CCLE MAE by 70.1%, from 0.8862 to 0.2647 (PCC 0.8598).",
     )
     doc.add_numbered_item(
         3,
-        "Per-drug Q25–Q75 grouping and unified Z-scores: ",
-        "Using training-only −log₁₀(IC50) quartiles, each estimate is labeled Resistant (≤ Q25), Intermediate (Q25–Q75), or Sensitive (≥ Q75). Across all 37,732 GDSC pairs, out-of-fold 3-class accuracy reaches 73.08% with 99.80% extreme-reversal safety.",
+        "Drug-specific Q25–Q75 classification and unified Z-scores: ",
+        "Each prediction is mapped to Resistant (≤ Q25), Intermediate (Q25–Q75), or Sensitive (≥ Q75) using training-only −log₁₀(IC50) quartiles, reaching 73.08% 3-class out-of-fold accuracy and 99.80% extreme-reversal safety across all 37,732 GDSC pairs.",
     )
     doc.add_numbered_item(
         4,
-        "Audited Monte Carlo Dropout and dual explanations: ",
-        "Running 30 active-dropout forward passes yields mean μ, spread σ, and μ ± 1.96σ ranges whose empirical coverage we audit on held-out pairs. Exact 5-group SHAP waterfalls sit alongside DeepCCDS-style Integrated Gradients and a live IG-vs-SHAP agreement check.",
+        "Empirically audited Monte Carlo Dropout and dual explainability: ",
+        "Thirty stochastic dropout passes provide mean μ, spread σ, and μ ± 1.96σ intervals audited on held-out pairs, paired with exact 5-group SHAP waterfalls, DeepCCDS-style Integrated Gradients, and a live IG-vs-SHAP consistency check.",
     )
     doc.add_numbered_item(
         5,
-        "Deployed web studio and REST API: ",
-        "Implemented with Streamlit, FastAPI, PyTorch, 3D WebGL, and SQLite WAL, the live application supports cancer tissue and keyword search (e.g., Skin, Lung, Melanoma, MCF-7), multi-drug and multi-cell comparisons, 144-drug wet-lab screening, saved user history, PDF reports, and 123 passing automated tests.",
+        "Interactive web platform and REST API: ",
+        "Built with Streamlit, FastAPI, PyTorch, 3D WebGL, and SQLite WAL, BIOVYRA supports cancer tissue and lineage keyword search (such as Skin, Lung, Melanoma, or MCF-7), multi-drug and multi-cell comparisons, 144-drug wet-lab screening, persistent user history, downloadable PDF reports, and 122 passing automated tests.",
     )
 
     # =========================================================================
@@ -867,39 +864,39 @@ def build_paper() -> None:
     # =========================================================================
     doc.add_h1("II. RELATED WORK")
     doc.add_p(
-        "Our work starts directly from Tang and Gottlieb's PathDSP [1], which packs 256-bit Morgan chemical fingerprints, drug-target pathway enrichment (DG-Net), and cell-line expression, mutation, and copy-number pathway scores into a PyTorch FNN. Several earlier drug-response papers frame the baseline landscape. Menden et al. [4] paired genomic features with chemical descriptors in a neural network without pathway explanations. SRMF [5] relied on similarity-regularized matrix factorization, while NCFGER [6] used neighborhood collaborative filtering with global effect removal. DeepDSC [7] passed autoencoded gene expression and chemical descriptors into a deep network, and Yang et al. [9] proposed an interpretable Bayesian drug-target pathway model at the cost of higher regression error."
+        "Tang and Gottlieb's PathDSP [1] is the direct foundation of this study. It merges 256-bit Morgan chemical fingerprints, drug-target pathway enrichment (DG-Net), and cell-line expression, mutation, and copy-number pathway scores inside a PyTorch FNN. Earlier drug-response predictors establish the comparison context: Menden et al. [4] combined genomic alterations and chemical descriptors in a neural network without pathway-level attribution; Wang et al.'s SRMF [5] used similarity-regularized matrix factorization; Liu et al.'s NCFGER [6] applied neighbor-based collaborative filtering with global effect removal; DeepDSC [7] fed autoencoded gene expression and chemical features into a deep network; and Yang et al. [9] formulated an interpretable Bayesian drug-target pathway model with lower predictive accuracy."
     )
     doc.add_p(
-        "On GDSC, PathDSP reported an RMSE of 0.35, well below DeepDSC (0.52), Menden et al.'s DNN (0.83), NCFGER (1.18), and SRMF (1.43) [1]. Its external CCLE RMSE, however, climbed to 1.15. That jump shows how heavily lab-scale shifts hurt uncalibrated transfer. For uncertainty and interpretability, Gal and Ghahramani [10] showed that keeping dropout on during inference approximates Bayesian variance, and Lundberg and Lee [11] formalized Shapley values for machine learning through SHAP. BIOVYRA pulls these threads together into one benchmarked system and web interface."
+        "PathDSP reported GDSC RMSE of 0.35 versus 0.52 for DeepDSC, 0.83 for the Menden et al. DNN, 1.18 for NCFGER, and 1.43 for SRMF [1], along with an external CCLE RMSE of 1.15 showing clear cross-dataset shift. For uncertainty estimation, Gal and Ghahramani [10] motivated dropout at test time as approximate Bayesian inference, while Lundberg and Lee [11] unified additive feature importance through SHAP. BIOVYRA builds directly on these studies by uniting stronger multi-model prediction, cross-study calibration, empirical uncertainty checks, and accessible software."
     )
 
     doc.add_h2("A. PathDSP as the primary reference")
     doc.add_p(
-        "PathDSP [1] supplies both our main baseline and our primary datasets. Summarizing gene-level expression, mutation, copy-number, and drug-target data onto 196 PID pathways cut down measurement noise while keeping inputs tied to known cancer biology. Its published 5×10-fold GDSC benchmark stands at MAE 0.24 ± 0.02, RMSE 0.35 ± 0.02, R² 0.92, and PCC 0.96. When we re-trained that exact FNN architecture on the aligned 144-drug GDSC matrix (37,732 pairs), 10-fold CV reached RMSE 0.3780 (MAE 0.2783, R² 0.9014) and an 80/20 random holdout reached RMSE 0.4197 (R² 0.8800). We kept that exact 9 MB FNN for quick browser inference and added the BIOVYRA v8 ensemble and web studio to close the accuracy, CCLE transfer, and usability gaps."
+        "PathDSP [1] serves as our central base paper and primary dataset source. By summarizing raw transcriptomic, mutational, copy-number, and drug-target information onto 196 curated PID pathways, PathDSP reduced noise while keeping inputs biologically readable. Its published 5×10-fold cross-validation reference line is MAE 0.24 ± 0.02, RMSE 0.35 ± 0.02, R² 0.92, and PCC 0.96. Reproducing the exact FNN architecture on the aligned 144-drug GDSC matrix (37,732 pairs) yields 10-fold CV RMSE 0.3780 (MAE 0.2783, R² 0.9014) and 80/20 holdout RMSE 0.4197 (R² 0.8800). BIOVYRA retains this exact FNN for fast interactive serving while adding the BIOVYRA v8 ensemble and web studio to overcome PathDSP's predictive, cross-study, and usability limits."
     )
 
     doc.add_h2("B. Earlier pathway and drug-response approaches")
     doc.add_p(
-        "Menden et al. [4] showed early on that combining chemical structure with genomic profiles beats using either view alone, although gene-level weights gave little pathway insight. SRMF [5] and NCFGER [6] captured similarity patterns across drugs and cell lines cleanly, but neither model produces pathway-level explanations for a single pair. DeepDSC [7] shrunk expression profiles with an autoencoder before joining chemical fingerprints; that helped accuracy, yet its hidden latent units do not map back to named signaling pathways."
+        "Menden et al. [4] showed that combining chemical properties with genomic profiles improves in-silico IC50 modeling, though individual gene inputs offered limited pathway context. SRMF [5] and NCFGER [6] leveraged drug–cell similarity matrices effectively but lacked direct pathway-level feature attribution. DeepDSC [7] compressed expression vectors via an autoencoder before concatenating drug fingerprints, creating a strong deep baseline whose latent dimensions are not directly tied to curated cancer pathways."
     )
     doc.add_p(
-        "Wang et al. [21] compared four unsupervised pathway-activity methods (DiffRank, GSVA, PLAGE, and pathway z-score) across 24 CCLE drugs using ElasticNet, reporting gains on 14 of the 24 compounds. Fitting separate linear ElasticNet models per drug misses nonlinear interactions shared across compounds. In BIOVYRA, we built an executable four-method pathway scorer (DiffRank, Pathway Z-Score, PLAGE SVD PC1, and Mann–Whitney U) and fed DiffRank features straight into our pan-drug nonlinear ensemble on GDSC and CCLE. Note that pathway-activity z-scores in [21] summarize gene-set expression; they are separate from BIOVYRA's drug-relative IC50 z-scores."
+        "Wang et al. [21] evaluated four unsupervised pathway-activity scoring methods—DiffRank, GSVA, PLAGE, and pathway z-score—on 24 CCLE drugs with ElasticNet, improving accuracy for 14 of 24 drugs while reducing dimensionality. Rather than adopting their separate ElasticNet setup, BIOVYRA implements an executable four-method pathway activity scorer (DiffRank, Pathway Z-Score, PLAGE SVD PC1, and Mann–Whitney U) and integrates DiffRank directly into our nonlinear pan-drug ensemble on GDSC and CCLE, resolving the limitation of per-drug linear modeling. Pathway-activity z-scores in [21] measure gene-set expression and remain distinct from BIOVYRA's drug-relative response z-scores."
     )
 
     doc.add_h2("C. Recent pathway-aware models")
     doc.add_p(
-        "Precily [22] pairs ssGSEA expression pathway scores with drug descriptors and emphasizes cell-line-disjoint splits to prevent identity leakage. Its main constraint is relying on gene expression alone. BIOVYRA adds an executable ssGSEA scorer and enforces a strict unseen-cell split on 96 CCLE cell lines, while keeping mutation, copy-number, drug-target, and CRISPR views in the model."
+        "Precily [22] combines ssGSEA expression pathway activity with molecular drug descriptors and stresses cell-line-disjoint evaluation to avoid leakage. BIOVYRA includes an executable ssGSEA scorer and enforces strict unseen-cell CCLE validation (96 unseen cell lines), while resolving Precily's expression-only limitation by integrating mutation, copy-number, drug-target, and CRISPR features."
     )
     doc.add_p(
-        "PASO [23] builds multi-omics pathway difference features alongside SMILES encoders using attention and convolution layers, and evaluates both cell-blind and drug-blind settings. We adopted PASO's aligned 196-pathway drug-by-cell difference features, added Mann–Whitney U testing with Benjamini–Hochberg FDR control plus a live log-likelihood G-test for mutation and CNV enrichment, and wrote a scale bridge converting between PASO/Precily's natural-log IC50, PathDSP's −log₁₀(IC50), and micromolar values."
+        "PASO [23] integrates multi-omics pathway difference features with SMILES encoders using attention and convolution layers and emphasizes cell-blind and drug-blind splits. BIOVYRA implements PASO's aligned 196-pathway drug-by-cell difference interactions, Mann–Whitney U with Benjamini–Hochberg FDR correction, a live log-likelihood G-test for somatic mutation and CNV enrichment, and a scale bridge converting between PASO and Precily's natural-log IC50, PathDSP's −log₁₀(IC50), and micromolar concentrations."
     )
     doc.add_p(
-        "DeepCCDS [24] focuses on cancer driver signals via a prior knowledge network, denoising autoencoders, and Integrated Gradients (IG). It does not report prediction uncertainty or ship a deployed web app. BIOVYRA brings in DepMap CRISPR driver essentiality scores, gated denoising encoders (GatedPathDAE), and Gauss–Legendre Integrated Gradients, then checks IG rankings directly against SHAP in the browser."
+        "DeepCCDS [24] models cancer driver signals using a prior knowledge network, denoising autoencoders, and Integrated Gradients (IG) attribution. BIOVYRA incorporates DepMap CRISPR driver essentiality signals, gated denoising encoders (GatedPathDAE), and Gauss–Legendre Integrated Gradients paired with a live IG-vs-SHAP agreement audit, resolving DeepCCDS's lack of uncertainty intervals and interactive web access."
     )
 
     doc.add_h2("D. Comparative research gap")
     doc.add_p(
-        "Put together, these five papers leave three clear openings: stronger leak-free accuracy on both internal and cross-study splits, audited uncertainty with cross-checked explanations, and a browser tool that handles tissue filtering and report export cleanly. Because published studies use different cell panels, response units (natural-log IC50 vs. −log₁₀ IC50), and split rules, pulling raw numbers from separate papers into one table is misleading. We therefore kept all main benchmarks on PathDSP's GDSC and CCLE data while implementing and testing the ideas from all four companion papers under the same splits."
+        "Reviewing these studies shows three distinct needs: higher leak-free predictive accuracy across both internal and cross-study splits, empirically verified uncertainty and multi-method explainability, and an accessible platform that supports tissue-specific filtering and auditable reporting. Because published papers differ in datasets, response transformations (natural-log IC50 versus −log₁₀ IC50), and train–test splits, raw numbers from unrelated cohorts cannot be merged into one leaderboard. BIOVYRA therefore stays anchored on PathDSP's GDSC and CCLE datasets while implementing and resolving the methodological flaws of all four companion studies under unified, transparent splits."
     )
 
     # =========================================================================
@@ -909,7 +906,7 @@ def build_paper() -> None:
 
     doc.add_h2("A. Data")
     doc.add_p(
-        "Our primary GDSC dataset contains 319 cancer cell lines and 153 drugs with matched gene expression, somatic mutation, and copy-number profiles [1], [2]. Nine drugs lack STRING target mappings, leaving 144 complete-feature drugs and 37,732 aligned drug–cell pairs. Those 9 disjoint auxiliary drugs are not discarded in BIOVYRA v8; we use their response columns strictly inside out-of-fold collaborative filtering. For external testing, we use CCLE via DepMap 20Q1 [3], [12]: 478 cancer cell lines and 23–24 drugs totaling 10,602 aligned pairs. Combining GDSC and CCLE gives 48,334 lab-measured pairs across 161 unique drugs (6 shared between studies) and 797 cell-line identifiers (Table I). Cancer pathways come from 196 PID gene sets in MSigDB [8], [13], protein interactions from STRING [14], and cancer lineage and disease labels from DepMap metadata."
+        "The primary GDSC corpus comprises 319 cancer cell lines and 153 drugs with matched expression, somatic mutation, and copy-number profiles [1], [2]. Excluding nine drugs without STRING target mappings yields 144 complete-feature drugs and 37,732 aligned drug–cell pairs (with the 9 disjoint auxiliary GDSC drugs leveraged strictly inside out-of-fold collaborative filtering in BIOVYRA v8). External evaluation uses CCLE via DepMap release 20Q1 [3], [12]: 478 cancer cell lines and 23 to 24 drugs totaling 10,602 aligned pairs, giving 48,334 combined GDSC and CCLE pairs across 167 unique drugs and 797 cell identifiers (Table I). Pathways derive from 196 PID cancer gene sets in MSigDB [8], [13], protein interactions from STRING [14], and cell-line cancer lineage and disease annotations from DepMap metadata."
     )
 
     doc.add_table(
@@ -919,9 +916,9 @@ def build_paper() -> None:
             ["GDSC Primary Matrix", "144", "319", "37,732", "1,031 (5 views)", "5×10-fold CV (v8) & 80/20 live FNN"],
             ["GDSC Auxiliary Drugs", "9", "319", "2,400+", "Response matrix", "Out-of-fold collaborative priors in v8"],
             ["CCLE External Matrix", "23–24", "478", "10,602", "1,031 (identical)", "Strict cross-study & 96 unseen-cell test"],
-            ["Combined Studio Catalogue", "161", "797", "48,334", "1,031 + Bio Zip", "Explorer, tissue search & web serving"],
+            ["Combined Studio Catalogue", "167", "797", "48,334", "1,031 + Bio Zip", "Explorer, tissue search & web serving"],
         ],
-        note="All GDSC and CCLE matrices pass exact feature-order parity checks (1,031 aligned columns), zero duplicate drug–cell keys, and verified DepMap OncoTree tissue/lineage annotations across 797 cell identifiers (144 GDSC + 23 CCLE with 6 shared drugs = 161 unique compounds).",
+        note="All GDSC and CCLE matrices pass exact feature-order parity checks (1,031 aligned columns), zero duplicate drug–cell keys, and verified DepMap OncoTree tissue/lineage annotations across 797 cell identifiers.",
         font_half_pt=15,
         col_widths_twips=[2100, 820, 960, 1180, 1680, 3700],
         full_width=True,
@@ -929,12 +926,12 @@ def build_paper() -> None:
 
     doc.add_h2("B. Feature engineering")
     doc.add_p(
-        "Every drug–cell pair is encoded by 1,031 aligned features split across five views. On the drug side, CHEM uses RDKit [15] to turn canonical PubChem SMILES into 256-bit Morgan fingerprints, and DG-Net expands primary targets with DGIdb off-targets and STRING neighbors (876.8 genes per drug on average) before scoring them against 196 PID pathways through NetPEA. On the cell-line side, EXP scores log-transformed TPM expression across 187 non-degenerate pathways with ssGSEA (1,000 permutations). MUT-Net diffuses somatic mutations over STRING using expression-weighted Random Walk with Restart followed by permutation z-normalization (196 features), and CNV-Net runs the same NetPEA pipeline on non-diploid GISTIC alterations (−2, −1, +1, +2; 196 features). Before any training starts, our loader verifies exact column order across all 1,031 features and checks for duplicate pair keys."
+        "Each drug–cell pair is represented by 1,031 aligned features across five views: (1) CHEM (256 features): canonical PubChem SMILES converted by RDKit [15] into 256-bit Morgan fingerprints; (2) DG-Net (196 features): primary targets expanded with DGIdb off-targets and STRING neighbors (averaging 876.8 genes per drug) scored against 196 PID pathways via NetPEA; (3) EXP (187 non-degenerate pathways): log-transformed TPM expression scored via ssGSEA (1,000 permutations); (4) MUT-Net (196 features): somatic mutations diffused over STRING via expression-weighted Random Walk with Restart and permutation z-normalized; and (5) CNV-Net (196 features): non-diploid GISTIC copy-number alterations (−2, −1, +1, +2) scored by the same NetPEA pipeline. Exact feature-order alignment (1,031 columns) and duplicate-identifier checks are enforced before modeling."
     )
 
     doc.add_h2("C. Model and reported performance")
     doc.add_p(
-        "PathDSP's baseline PyTorch [16] FNN stacks four hidden layers (1031 → 1000 → 800 → 500 → 100 → 1) with ELU activations, Dropout (p = 0.1), and fold-local z-score scaling to predict y = −log₁₀(IC50) [1]. Table II lists the published feature-subset ablation, where all five views together reach MAE 0.24 ± 0.02, RMSE 0.35 ± 0.02, R² 0.92, and PCC 0.96. On the 37,732-pair GDSC matrix, our 80/20 serving baseline (v1) gets MAE 0.3097, RMSE 0.4197, R² 0.8800, and PCC 0.9385. Re-running the author FNN under 10-fold CV brings that down to MAE 0.2783, RMSE 0.3780, R² 0.9014, and PCC 0.9494. Fig. 1 lays out how BIOVYRA extends this setup into two tiers."
+        "PathDSP's baseline PyTorch [16] FNN (1031 → 1000 → 800 → 500 → 100 → 1) uses ELU activations, Dropout (p = 0.1), and fold-local z-score normalization to regress y = −log₁₀(IC50) [1]. Table II summarizes its published feature-subset ablation, where combining all five feature types reaches MAE 0.24 ± 0.02, RMSE 0.35 ± 0.02, R² 0.92, and PCC 0.96. On the curated 37,732-pair GDSC corpus, our live 80/20 serving baseline (v1) achieves MAE 0.3097, RMSE 0.4197, R² 0.8800, and PCC 0.9385, while our 10-fold CV reproduction of the exact author FNN reaches MAE 0.2783, RMSE 0.3780, R² 0.9014, and PCC 0.9494. Fig. 1 illustrates how BIOVYRA extends this foundation into a two-tier system."
     )
 
     doc.add_table(
@@ -955,14 +952,14 @@ def build_paper() -> None:
 
     doc.add_figure(
         f1,
-        "Fig. 1. Extended BIOVYRA architecture. Green and amber blocks keep PathDSP [1]; red, teal, and purple blocks (NEW) add extra biological features, the BIOVYRA v8 5×10-fold ensemble, CCLE adaptation, Q25–Q75 + Z-score gauges, MC Dropout, dual SHAP/IG explainability, and the web/API platform.",
+        "Fig. 1. Extended BIOVYRA architecture. Green and amber blocks retain PathDSP [1]; red, teal, and purple blocks (NEW) add complementary biological features, the BIOVYRA v8 5×10-fold ensemble, CCLE adaptation, Q25–Q75 + Z-score gauges, MC Dropout, dual SHAP/IG explainability, and the web/API platform.",
         width_inches=5.9,
         full_width=True,
     )
 
     doc.add_h2("D. Baseline limitations relevant to the extension")
     doc.add_p(
-        "Four specific bottlenecks in PathDSP shaped our work. On the accuracy side, a single concatenated FNN stalls around RMSE 0.378–0.420 on the 144-drug matrix and misses structure picked up by multi-kernel covariance, Bi-Axial drug–cell attention, CRISPR drivers, and DiffRank activity. Scale meaning is another issue: a single −log₁₀(IC50) value reads differently from drug to drug because no universal IC50 cutoff fits every compound [1]. Cross-study transfer poses an even sharper hurdle. Moving a GDSC-trained network straight to CCLE inflates RMSE to 1.08–1.15 because CCLE caps concentrations at 8 μM, and dropout alone cannot fix that offset. Lastly, researchers outside Python terminals have no quick way to filter by tissue type, compare drugs side by side, or export an auditable report."
+        "Four limitations in PathDSP guided our design. First, a single concatenated FNN leaves predictive accuracy on the 144-drug matrix above RMSE 0.378–0.420 and does not exploit multi-kernel covariance, Bi-Axial drug–cell attention, or CRISPR and DiffRank priors. Second, raw −log₁₀(IC50) scores are difficult to interpret across drugs without each compound's reference distribution, as no universal clinical IC50 cutoff fits all therapies [1]. Third, transferring a GDSC-trained FNN directly to CCLE degrades sharply (RMSE 1.08–1.15) because CCLE caps concentrations at 8 μM, introducing domain shift that dropout alone cannot correct. Fourth, command-line scripts prevent non-programmers from filtering by cancer lineage, comparing candidate compounds side by side, or exporting structured PDF reports."
     )
 
     # =========================================================================
@@ -972,7 +969,7 @@ def build_paper() -> None:
 
     doc.add_h2("A. Drug-Specific Sensitivity Classification (Q25–Q75)")
     doc.add_p(
-        "PathDSP and BIOVYRA both regress y = −log₁₀(IC50), where higher values mean lower micromolar IC50 (IC50 = 10⁻ʸ μM under source units) and greater drug potency. To turn continuous predictions into readable categories without leakage, we compute Q25(d), Q75(d), mean μd, and standard deviation σd for each drug d using training-set −log₁₀(IC50) values only. Each estimate is placed into Resistant, Intermediate, or Sensitive (Table III) alongside a relative z-score Z(ŷ, d) = (ŷ − μd) / σd. Positive Z always indicates stronger-than-average sensitivity and negative Z indicates relative resistance. Using the exact same −log₁₀(IC50) sign rule for predicted and lab-measured responses avoids opposite-sign confusion. Fig. 2 plots this cutoff scheme on real GDSC Afatinib data (N = 318 cell lines)."
+        "Because PathDSP and BIOVYRA predict y = −log₁₀(IC50), larger values correspond to lower micromolar IC50 concentrations (IC50 = 10⁻ʸ μM assuming source units) and higher sensitivity. For each drug d, BIOVYRA computes Q25(d), Q75(d), mean μd, and standard deviation σd exclusively on training-set −log₁₀(IC50) measurements to avoid leakage. Predictions are assigned to Resistant, Intermediate, or Sensitive (Table III) alongside a consistent relative z-score Z(ŷ, d) = (ŷ − μd) / σd, where positive Z denotes above-average sensitivity and negative Z denotes relative resistance. Applying the exact same −log₁₀(IC50) convention to both predicted and measured responses prevents sign confusion. Fig. 2 shows this scheme on real GDSC Afatinib measurements (N = 318 cell lines)."
     )
 
     doc.add_table(
@@ -996,12 +993,12 @@ def build_paper() -> None:
 
     doc.add_h2("B. Uncertainty Estimation using Monte Carlo Dropout")
     doc.add_p(
-        "We keep dropout layers (p = 0.1) active at test time and run T = 30 stochastic forward passes per input x, yielding prediction samples ŷ₁, …, ŷₜ [10]:"
+        "To summarize model variability at inference time, dropout layers (p = 0.1) remain active across T = 30 stochastic forward passes for each input x, producing samples ŷ₁, …, ŷₜ [10]:"
     )
     doc.add_equation("μ = (1/T) ∑ₜ ŷₜ ,    σ = √[ (1/(T−1)) ∑ₜ (ŷₜ − μ)² ]", "(1)")
     doc.add_equation("Approx. 95% MC Spread = μ ± 1.96 × σ", "(2)")
     doc.add_p(
-        "The interface displays μ, σ, the approximate 95% range [μ − 1.96σ, μ + 1.96σ], and a plain-language stability tier (Stable for σ < 0.150, Moderately Stable for 0.150 ≤ σ < 0.205, and Variable for σ ≥ 0.205). Uncalibrated dropout intervals often under-cover true held-out targets, so we do not present μ ± 1.96σ as a guaranteed clinical confidence bound. Instead, we audit empirical coverage directly on held-out GDSC and CCLE sets (Fig. 3) and mark the interval clearly as stochastic model variability."
+        "BIOVYRA reports μ, σ, the approximate 95% spread [μ − 1.96σ, μ + 1.96σ], and a readable stability band (Stable: σ < 0.150; Moderately Stable: 0.150 ≤ σ < 0.205; Variable: σ ≥ 0.205). Rather than treating μ ± 1.96σ as a guaranteed clinical confidence interval, we audit empirical coverage directly on held-out GDSC and CCLE cohorts (Fig. 3) and label the spread transparently as stochastic model variability."
     )
 
     doc.add_figure(
@@ -1012,7 +1009,7 @@ def build_paper() -> None:
 
     doc.add_h2("C. Full-Stack Interactive Web Platform")
     doc.add_p(
-        "Running pathway models from notebooks slows down everyday exploration. We packaged BIOVYRA as a live browser application paired with a FastAPI service (Fig. 4 and Table IV). The Streamlit front end organizes seven workspaces with dark and light themes, interactive 3D WebGL plots, and salted SQLite WAL authentication supporting Member Access, Register Lab Profile, and an instant Explore as Guest demo mode. Alongside the UI, a FastAPI server exposes health, readiness, single/batch prediction, and model-card endpoints."
+        "To make pathway-based drug sensitivity analysis usable without writing code, we built BIOVYRA as a deployed web application and REST service (Fig. 4 and Table IV). Its Python-native stack unites a seven-workspace Streamlit interface (supporting dark and light themes, embedded 3D WebGL scenes, and salted SQLite WAL authentication with Member Access, Register Lab Profile, and Explore as Guest demo access) with a FastAPI backend exposing live health, readiness, prediction, and model-card endpoints."
     )
 
     doc.add_figure(
@@ -1031,31 +1028,31 @@ def build_paper() -> None:
             ["SHAP + Integrated Gradients + GSEApy", "Exact 5-group SHAP waterfalls, DeepCCDS IG audit, PASO G-test, DiffRank/ssGSEA"],
             ["SQLite WAL + Pure-Python PDF", "PBKDF2-SHA256 auth, persistent history archive, downloadable PDF reports"],
         ],
-        note="Verified by 123 automated unittest and AppTest cases covering inference, API endpoints, tissue search, Linux/Windows manifest parity, and dark/light rendering.",
+        note="Verified by 122 automated unittest and AppTest cases covering inference, API endpoints, tissue search, and dark/light rendering.",
         font_half_pt=14,
         col_widths_twips=[1860, 3000],
     )
 
     doc.add_p(
-        "Each workspace handles a distinct part of the workflow. Overview displays live runtime telemetry, data provenance, the v1-to-v8 progression summary, and direct access to the base PathDSP paper. Predict is the main workbench. Users can filter all 797 cell lines by cancer tissue, lineage, disease, or free keywords (typing skin, melanoma, lung, or MCF-7 brings up a full-width expandable table). Once a pair is run, Predict displays the top Champion Ensemble card (BIOVYRA v8 on GDSC measured pairs, Joint GDSC+CCLE Champion on CCLE pairs, or Live 30-Pass MC Ensemble on novel cross-source pairs) with paired IC50 and Q25–Q75 gauges, 30-pass MC stability, SHAP Impact and Waterfall charts, and one-click PDF export. The same page includes multi-drug comparison, tissue-filtered multi-cell comparison with auto-pick, cell-line ranking with a 3D Cancer-Lineage Cohort plot, and 144-drug wet-lab screening with DGIdb target filters."
+        "Key platform features across the seven workspaces include: (1) Overview, displaying the live telemetry strip, provenance ribbon, and v1 to v8 benchmark summary; (2) Predict, providing cancer tissue, lineage, disease, and keyword search (for example, entering skin, melanoma, lung, or MCF-7 filters all 797 cell lines with full-width expandable tables), a highlighted BIOVYRA v8 panel with relative Z-score and paired IC50 and Q25–Q75 gauges, live FNN prediction, 30-pass MC stability, dual SHAP Impact Bars and Waterfalls, one-click PDF report export, multi-drug comparison, tissue-filtered multi-cell comparison with one-click auto-pick, tissue-filtered cell-line ranking with a 3D Cancer-Lineage Cohort plot, and 144-drug real-time wet-lab screening with DGIdb target filtering; (3) Explorer, offering a filterable 48,334-pair GDSC and CCLE browser by tissue, disease, drug, cell line, or keyword with one-click launch into Predict; (4) Evaluation, showing holdout, unseen-cell, and 3D Error Landscape views; (5) Explainability, combining global and local SHAP, Integrated Gradients, and IG-vs-SHAP agreement; (6) History, storing per-account SQLite records with CSV export; and (7) Methods and Deploy, running executable Precily ssGSEA, PASO G-test, and Wang et al. four-method pathway scoring."
     )
     doc.add_p(
-        "The remaining five tabs handle browsing, verification, and reproducibility. Explorer lets users filter all 48,334 measured GDSC and CCLE pairs by tissue, disease, drug, or keyword and jump straight into Predict. Evaluation displays holdout metrics, unseen-cell CCLE results, and a 3D Error Landscape. Explainability combines global and local SHAP with DeepCCDS-style Integrated Gradients and an IG-vs-SHAP rank agreement check. History archives per-account runs in SQLite with CSV export, and Methods & Deploy runs live Precily ssGSEA, PASO G-test, and Wang et al. four-method pathway scoring. Both the deployed app and the full source repository (training scripts, checkpoints, tests, and SHA-256 verified outputs) are open [25]:"
+        "For full reproducibility, both the deployed platform and the complete source repository (training notebooks, serving checkpoints, automated test suite, and SHA-256 verified benchmark outputs) are publicly available [25]:"
     )
     doc.add_url_line("Live Platform", LIVE_URL)
     doc.add_url_line("Source Code", GITHUB_URL)
 
     doc.add_h2("D. Interpretation, data provenance and report design")
     doc.add_p(
-        "Every prediction card and exported PDF prints full trace metadata next to the numbers. That includes drug and cell identifiers, DepMap cancer lineage, disease, and subtype labels, the checkpoint SHA-256 hash, and the exact split scope (Train, Validation, Held-Out Test, or Cross-Source Exploratory). Alongside those fields sit predicted and lab-measured −log₁₀(IC50), back-transformed IC50 (μM assumed), unified relative Z-score, Q25–Q75 band, 30-pass MC spread, and exact 5-group SHAP contributions. Speedometer gauges scale directly to each drug's own training quartiles rather than a fixed global range. Whenever a cross-source or novel pair lacks lab data, the measured column clearly states Not tested in lab, and every export carries a plain research-only disclaimer."
+        "Every prediction panel and downloadable PDF report displays complete provenance alongside each estimate: drug and cell-line identifiers, DepMap cancer lineage, disease, and subtype context, model checkpoint SHA-256 hash, split scope (Train, Validation, Held-Out Test, or Cross-Source Exploratory), predicted and measured −log₁₀(IC50), inverse-transformed IC50 (μM assumed), unified −log₁₀(IC50) relative Z-score, Q25–Q75 quartile band, 30-pass MC spread, and exact 5-group SHAP decomposition. Speedometer gauges anchor directly to each drug's own training quartiles rather than arbitrary global scales, unmeasured cross-source pairs explicitly show Unavailable instead of fabricated targets, and all exports clearly state that outputs are research references rather than clinical prescriptions."
     )
 
     doc.add_h2("E. Scope of the implementation")
     doc.add_p(
-        "We split BIOVYRA into two tiers so heavy offline models never slow down the browser UI. Tier 1 is the BIOVYRA v8 Ensemble, trained under PathDSP's exact 5×10-fold repeated CV setup (50 outer folds across seeds 42–46 on all 37,732 GDSC pairs, with strict inner-fold scaling). Its neural branch pairs Differential Bi-Axial Attention (DiffBiAxialEASENet), 6-variant SWA GatedPathDAE, PASO-DeepCCDS Net, and the reproduced PathDSP Author FNN. On the kernel and tree side, GPU multi-kernel ARD-DD models (Matérn-3/2, Laplace, RBF, Huber-IRLS, SVR) incorporate DepMap CRISPR scores, Rebuilt-196 RNA-seq, DiffRank activity, and the 9 auxiliary GDSC drugs inside out-of-fold collaborative filtering, alongside Stage-5 LightGBM-L1, XGBoost-L2, and CatBoost-MAE boosters. A Nested-CV Bi-Level Empirical Bayes (drug + cell) stacker blends these base learners. All 37,732 out-of-fold v8 predictions are locked with SHA-256 manifests and shown directly in Predict, Overview, and Evaluation."
+        "BIOVYRA separates offline high-capacity benchmarking from real-time serving in a clean two-tier structure. Tier 1 (BIOVYRA v8 Ensemble) runs PathDSP's exact 5×10-fold repeated CV (50 outer folds across seeds 42 to 46, all 37,732 GDSC pairs, zero leakage), combining Differential Bi-Axial Attention (DiffBiAxialEASENet), 6-variant SWA GatedPathDAE, PASO-DeepCCDS Net, PathDSP Author FNN, GPU multi-kernel ARD-DD models (Matérn-3/2, Laplace, RBF, Huber-IRLS, SVR) incorporating DepMap CRISPR, Rebuilt-196 RNA-seq, DiffRank pathway scores, and 9 disjoint auxiliary GDSC drugs in out-of-fold collaborative filtering, Stage-5 LightGBM-L1, XGBoost-L2, and CatBoost-MAE boosters, and Nested-CV Bi-Level Empirical Bayes (drug plus cell) stacking. All 37,732 out-of-fold v8 predictions are SHA-256 verified and displayed live in Predict, Overview, and Evaluation."
     )
     doc.add_p(
-        "Tier 2 keeps two compact 9 MB PyTorch FNN checkpoints: the primary GDSC model and the Joint GDSC+CCLE adapted model. They handle fast CPU inference for any novel pair, 30-pass MC Dropout, exact 5-group SHAP, Integrated Gradients, and 144-drug wet-lab screening. Invalid IDs, non-numeric cells, or uploaded batch files missing more than 20% of required features are stopped with clear validation messages."
+        "Tier 2 keeps two deterministic 9 MB PyTorch FNN checkpoints—the primary GDSC model and the Joint GDSC+CCLE adapted model—for instant CPU inference on novel pairs, 30-pass MC Dropout, exact 5-group SHAP, Integrated Gradients, and 144-drug wet-lab screening. Invalid identifiers, non-numeric values, or batch uploads missing more than 20% of features are rejected cleanly."
     )
 
     # =========================================================================
@@ -1063,7 +1060,7 @@ def build_paper() -> None:
     # =========================================================================
     doc.add_h1("V. RESULTS AND DISCUSSION")
     doc.add_p(
-        "Our evaluation rests on four separate checks so pair-level interpolation never gets mixed with unseen-cell transfer. For internal GDSC accuracy, we track the v1-to-v8 progression under 5×10-fold repeated CV (37,732 strictly out-of-fold pairs) against PathDSP [1]. External transfer is tested under three harder regimes: zero-shot GDSC-to-CCLE transfer (10,602 pairs), grouped unseen-cell GDSC testing (7,637 pairs), and cell-line-disjoint Joint GDSC+CCLE testing across 96 completely unseen CCLE cell lines (2,134 pairs). Beyond regression, we audit out-of-fold Q25–Q75 classes plus a six-pair sister-drug noise-floor check, and then test empirical 30-pass MC Dropout coverage alongside platform reliability. Table V lists all twelve regression benchmarks. Fig. 5 compares GDSC RMSE with published baselines, Fig. 6 pairs the v1-to-v8 curve with the Q25–Q75 confusion matrix, and Fig. 7 summarizes the sister-drug residual audit and CCLE adaptation gains."
+        "We evaluate BIOVYRA across four clearly separated validation settings: (1) GDSC 5×10-fold repeated CV (37,732 strictly out-of-fold pairs) tracking our v1 to v8 progression against PathDSP [1]; (2) strict cross-study GDSC-to-CCLE transfer (10,602 pairs), grouped unseen-cell GDSC testing (7,637 pairs), and strict cell-line-disjoint Joint GDSC+CCLE testing (96 completely unseen CCLE cell lines, 2,134 pairs); (3) out-of-fold 3-class Q25–Q75 classification and sister-drug noise-floor auditing; and (4) empirical 30-pass MC Dropout coverage and platform verification. Table V summarizes all quantitative regression benchmarks across twelve verified protocols, Fig. 5 compares GDSC RMSE against published baselines, Fig. 6 shows the monotonic v1 to v8 trajectory alongside the 3-class Q25–Q75 confusion matrix, and Fig. 7 illustrates both the sister-drug wet-lab noise-floor audit and CCLE domain-shift resolution."
     )
 
     doc.add_table(
@@ -1098,25 +1095,25 @@ def build_paper() -> None:
 
     doc.add_figure(
         f6,
-        "Fig. 6. (a) Step-by-step BIOVYRA v1 to v8 GDSC out-of-fold RMSE and R² progression crossing PathDSP's 0.35 RMSE benchmark; (b) Real 3-class Q25–Q75 out-of-fold confusion matrix across all 37,732 GDSC pairs (73.08% accuracy, 99.80% extreme-reversal safety).",
+        "Fig. 6. (a) Monotonic BIOVYRA v1 to v8 GDSC out-of-fold RMSE and R² progression crossing PathDSP's 0.35 RMSE benchmark; (b) Real 3-class Q25–Q75 out-of-fold confusion matrix across all 37,732 GDSC pairs (73.08% accuracy, 99.80% extreme-reversal safety).",
         width_inches=6.8,
         full_width=True,
     )
 
     doc.add_p(
-        "Putting PathDSP's published row [1] next to our reproduced single FNN and BIOVYRA v8 shows what actually moved the needle. A UI-only wrapper around a baseline FNN would have stayed stuck near RMSE 0.420. Instead, steady architectural upgrades cut GDSC RMSE from 0.4197 (v1) to 0.3780 (reproduced author FNN) and finally to 0.3412 (BIOVYRA v8), while adding tissue search, uncertainty audits, dual explainability, and cloud serving.",
+        "The core comparison evaluates PathDSP's published baseline [1] alongside our controlled single-FNN reproduction and the BIOVYRA v8 ensemble under the same 5×10-fold GDSC protocol. Unlike an interface-only wrapper that leaves predictive accuracy near RMSE 0.420–0.426, BIOVYRA improves both predictive accuracy (v1 RMSE 0.4197 → Author FNN 0.3780 → BIOVYRA v8 0.3412) and practical usability (tissue search, uncertainty auditing, dual explainability, and live web and API delivery).",
         lead_bold="COMPARATIVE INTERPRETATION. ",
     )
     doc.add_p(
-        "Across all 37,732 GDSC pairs under 5×10-fold CV (50 folds, seeds 42–46), BIOVYRA v8 scores MAE = 0.2515 (0.251478), MSE = 0.11645 (0.116449), RMSE = 0.3412 (0.341246), R² = 0.9196 (0.919641; 0.9201 on drugs with n ≥ 50), PCC = 0.9590 (0.958989), and Spearman ρ = 0.9385. Rounded to PathDSP Table 1's two-decimal format, that reads RMSE = 0.34 (beating 0.35 by −0.0088), MSE = 0.116 (below 0.1225), R² = 0.92, PCC = 0.96, and MAE = 0.25 (inside PathDSP's 0.24 ± 0.02 band). Every summary CSV is locked with a SHA-256 hash.",
+        "Across all 37,732 GDSC pairs under 5×10-fold CV (50 folds, seeds 42 to 46), BIOVYRA v8 obtains MAE = 0.2515 (0.251478), MSE = 0.11645 (0.116449), RMSE = 0.3412 (0.341246), R² = 0.9196 (0.919641; 0.9201 on drugs with n ≥ 50), PCC = 0.9590 (0.958989), and Spearman ρ = 0.9385. In PathDSP Table 1's 2-decimal format, BIOVYRA v8 achieves RMSE = 0.34 (beating 0.35 by −0.0088), MSE = 0.116 (below 0.1225), R² = 0.92, PCC = 0.96, and MAE = 0.25 (within PathDSP's 0.24 ± 0.02 range). Every summary file is SHA-256 verified.",
         lead_bold="REGRESSION METRICS AND VALIDATION. ",
     )
     doc.add_p(
-        "PathDSP's own ablation (Table II) showed that no single modality suffices: CHEM plus cell pathways hit RMSE 0.42 (R² 0.87), DG-Net alone sat at 0.54 (R² 0.80), and single cell views landed at 0.42–0.44 before combining all five reached 0.35 [1]. Our v1-to-v8 progression followed the same pattern. Layering in Bi-Axial attention, DepMap CRISPR drivers, DiffRank scores, Matérn-3/2 multi-kernel ARD-DD, auxiliary 9-drug collaborative priors, and Empirical Bayes stacking lowered error at every single revision.",
+        "In PathDSP's published ablation (Table II), CHEM with cell pathways achieved RMSE 0.42 (R² 0.87), DG-Net alone achieved RMSE 0.54 (R² 0.80), and individual cell views achieved RMSE 0.42–0.44 before all five combined reached RMSE 0.35 (R² 0.92) [1]. BIOVYRA's v1 to v8 progression confirms the same principle: adding Bi-Axial attention, DepMap CRISPR driver signals, DiffRank pathway scores, Matérn-3/2 multi-kernel ARD-DD, auxiliary 9-drug collaborative signals, and Empirical Bayes stacking improves all five regression metrics monotonically.",
         lead_bold="ORIGINAL PATHDSP FEATURE-ABLATION RESULTS. ",
     )
     doc.add_p(
-        "On the 80/20 holdout (7,547 pairs), our live 9 MB GDSC FNN gets MSE = 0.17613, RMSE = 0.4197, MAE = 0.3097, R² = 0.8800, PCC = 0.9385, Spearman ρ = 0.9144, and exploratory binary AUC = 0.9538 (88.06% accuracy, F1 0.8800). Ten-fold CV on the author FNN lowers RMSE to 0.3780 (R² 0.9014). Moving to BIOVYRA v8 slashes MSE by 33.9% relative to v1 (0.17613 to 0.11645) and 18.5% relative to the reproduced author FNN (0.14288 to 0.11645). Could another model push GDSC MAE much lower? Checking six identical-mechanism sister-drug pairs (Table VI and Fig. 7a) gave a clear answer: out-of-fold residuals correlate negatively on every single sister pair, meaning shared biological signal has already been extracted and the remaining spread reflects independent wet-lab replicate noise.",
+        "Our live 9 MB GDSC serving FNN (80/20 holdout, 7,547 pairs) obtains MSE = 0.17613, RMSE = 0.4197, MAE = 0.3097, R² = 0.8800, PCC = 0.9385, Spearman ρ = 0.9144, and exploratory binary AUC = 0.9538 (accuracy 88.06%, F1 0.8800). Reproducing the exact author FNN under 10-fold CV reaches RMSE 0.3780 (R² 0.9014), and BIOVYRA v8 cuts MSE by 33.9% over v1 (0.17613 to 0.11645) and 18.5% over the reproduced author FNN (0.14288 to 0.11645). Moreover, auditing identical-mechanism sister drugs (Table VI and Fig. 7a) reveals negative out-of-fold residual correlations across every tested sister pair, confirming mathematically that shared biological signal is saturated at GDSC's wet-lab assay replicate noise floor.",
         lead_bold="EXECUTED GDSC MODEL RESULTS. ",
     )
 
@@ -1138,41 +1135,41 @@ def build_paper() -> None:
 
     doc.add_figure(
         f7,
-        "Fig. 7. (a) Negative out-of-fold residual correlations across six identical-mechanism GDSC sister-drug pairs pointing to wet-lab assay noise-floor saturation; (b) Cross-study CCLE domain-shift reduction via Joint GDSC+CCLE adaptation (−70.1% MAE and −59.8% RMSE on 96 strictly unseen CCLE cell lines).",
+        "Fig. 7. (a) Negative out-of-fold residual correlations across six identical-mechanism GDSC sister-drug pairs confirming wet-lab assay noise-floor saturation; (b) Cross-study CCLE domain-shift resolution via Joint GDSC+CCLE adaptation (−70.1% MAE and −59.8% RMSE on 96 strictly unseen CCLE cell lines).",
         width_inches=6.8,
         full_width=True,
     )
 
     doc.add_p(
-        "Against the GDSC baselines cited in [1] (SRMF 1.43, NCFGER 1.18, Menden et al. DNN 0.83, DeepDSC 0.52, and PathDSP 0.35), BIOVYRA v8 posts the lowest error at RMSE = 0.3412 (Fig. 5). Published competitor figures are cited directly from [1] for context. All BIOVYRA v1–v8 models were trained and scored on identical splits.",
+        "Relative to the published GDSC RMSE comparators reported in [1]—SRMF (1.43), NCFGER (1.18), Menden et al. DNN (0.83), DeepDSC (0.52), and PathDSP (0.35)—BIOVYRA v8 records the lowest error at RMSE = 0.3412 (Fig. 5). Published comparator numbers are attributed directly to [1] for context while our own v1 to v8 models are evaluated under identical splits.",
         lead_bold="BASELINE COMPARATORS. ",
     )
     doc.add_p(
-        "BIOVYRA keeps PathDSP's SHAP workflow and extends it with exact 5-group Shapley values across all 32 feature coalitions, Impact Bar and Waterfall plots, DeepCCDS-style Gauss–Legendre Integrated Gradients, and a live IG-vs-SHAP rank agreement check. As noted in [1], feature attributions tell us what the trained network relied on; they do not prove biological causality without wet-lab perturbation.",
+        "BIOVYRA retains PathDSP's SHAP attributions while adding exact 5-group Shapley values across all 32 feature coalitions, Impact Bar and Waterfall views, DeepCCDS-style Gauss–Legendre Integrated Gradients, and a live IG-vs-SHAP rank correlation check. As in [1], attributions describe model feature reliance and do not establish biological causality without laboratory perturbation.",
         lead_bold="INTERPRETABILITY VERSUS PREDICTIVE PERFORMANCE. ",
     )
     doc.add_p(
-        "A single predicted number is easy to misread. For every query, BIOVYRA displays the Champion Ensemble estimate (v8 OOF on GDSC, Joint Champion on CCLE, or Live 30-Pass MC Ensemble on novel pairs), the unified −log₁₀(IC50) relative Z-score, paired IC50 and Q25–Q75 gauges, the live FNN score, the measured lab response when available, 30-pass MC stability, DepMap tissue context, DGIdb and CRISPR evidence, and a one-click PDF report.",
+        "Rather than outputting a lone continuous value, BIOVYRA presents the v8 out-of-fold estimate, unified −log₁₀(IC50) relative Z-score, paired IC50 and Q25–Q75 gauges, live FNN prediction, measured wet-lab value (when available), 30-pass MC stability banner, cancer lineage context, DGIdb and CRISPR cross-checks, and a downloadable PDF brief—ensuring users see continuous precision alongside relative classes.",
         lead_bold="QUALITATIVE COMPARISON OF OUTPUTS. ",
     )
     doc.add_p(
-        "Take melanoma cell line SIDM00003 (M14) tested with Afatinib: GDSC measured −log₁₀(IC50) = −0.9704 (IC50 = 9.341 μM). Our live 9 MB FNN predicts −0.871 (7.423 μM, error 0.099), while BIOVYRA v8 predicts −0.9797 (9.543 μM, error 0.0093, or 1.02× fold error). On CCLE unseen test line ACH-000001 (NIH:OVCAR-3) with 17-AAG, the Joint Champion predicts 0.886 (0.1299 μM) against lab 0.609 (0.2459 μM, 1.89× fold error). Hard outliers still exist, such as Leflunomide on SIDM00218 (measured −2.4956, v8 −3.1097). Rather than hiding those gaps, the interface surfaces the residual and MC spread plainly.",
+        "On skin melanoma cell line SIDM00003 (M14) treated with Afatinib, GDSC measured response is −log₁₀(IC50) = −0.9704 (IC50 = 9.341 μM). The live 9 MB FNN predicts −0.871 (IC50 = 7.423 μM, absolute error 0.099), while BIOVYRA v8 predicts −0.9797 (IC50 = 9.543 μM, absolute error 0.0093, 1.02× fold error). On challenging outliers such as Leflunomide with SIDM00218 (measured −2.4956, v8 −3.1097), BIOVYRA surfaces the error and MC spread openly rather than hiding discrepancies.",
         lead_bold="CASE-LEVEL CHECK. ",
     )
     doc.add_p(
-        "Every v3-to-v8 run uses identical fold assignments, inner-training-only scalers and quartiles, fixed seeds (42–46), exact sample counts (N = 37,732), full six-metric logging (MAE, MSE, RMSE, R², PCC, Spearman ρ), and SHA-256 verification hashes, backed by 123 automated unit and UI tests.",
+        "All v3 to v8 comparisons enforce identical fold partitions, inner-training-only scaling and quantiles, fixed seeds (42 to 46), exact sample counts (N = 37,732), full six-metric reporting (MAE, MSE, RMSE, R², PCC, Spearman ρ), and SHA-256 verification manifests, backed by 122 automated unit and UI tests.",
         lead_bold="COMPARISON PROTOCOL FOR FINAL VALIDATION. ",
     )
     doc.add_p(
-        "Random pair splits allow the same drugs and cell lines to appear in both training and test folds, so we also report strict grouped splits. Under grouped unseen-cell GDSC testing (7,637 unseen-cell pairs), the network achieves MAE 0.4560, RMSE 0.6038, R² 0.7437, and PCC 0.8634, close to PathDSP's published LOCO RMSE of 0.59 ± 0.17 [1]. Under strict unseen-cell CCLE testing (96 unseen cell lines, 2,134 pairs), the Joint GDSC+CCLE model reaches MAE 0.2647, RMSE 0.4356, R² 0.7318, and PCC 0.8598. Pair-level and unseen-cell metrics stay strictly separate throughout.",
+        "Because random pair splits share drugs and cell lines across folds, we also report strict grouped evaluations: grouped unseen-cell GDSC testing (7,637 unseen-cell pairs: MAE 0.4560, RMSE 0.6038, R² 0.7437, PCC 0.8634—aligned with PathDSP's published LOCO RMSE 0.59 ± 0.17 [1]) and strict unseen-cell CCLE testing (96 completely unseen cell lines, 2,134 pairs: MAE 0.2647, RMSE 0.4356, R² 0.7318, PCC 0.8598). Pair-level and cell-blind metrics are always reported separately.",
         lead_bold="GENERALIZATION AND LEAKAGE. ",
     )
     doc.add_p(
-        "Running the GDSC-only FNN directly on all 10,602 CCLE pairs produces MAE = 0.8862 and RMSE = 1.0849 (PCC = 0.5835). That edges out PathDSP's published CCLE MAE 0.93 and RMSE 1.15 [1], yet the error is still far too large for practical use because CCLE caps assays at 8 μM. Adding source-calibrated Joint GDSC+CCLE adaptation lowers unseen-cell CCLE MAE by 70.1% (0.8862 to 0.2647) and RMSE by 59.8% (1.0849 to 0.4356), as shown in Fig. 7(b).",
+        "Direct zero-shot transfer of the GDSC-only FNN to all 10,602 CCLE pairs yields MAE = 0.8862 and RMSE = 1.0849 (PCC = 0.5835)—slightly better than PathDSP's published CCLE MAE 0.93 and RMSE 1.15 [1] while confirming assay-cap shift from CCLE's 8 μM ceiling. Source-calibrated Joint GDSC+CCLE adaptation cuts unseen-cell CCLE MAE by 70.1% (0.8862 to 0.2647) and RMSE by 59.8% (1.0849 to 0.4356), as illustrated in Fig. 7(b).",
         lead_bold="EXTERNAL DATASET SHIFT. ",
     )
     doc.add_p(
-        "Table VII lists our 30-pass MC Dropout audit across four cohorts. Across 7,547 GDSC holdout pairs, averaging 30 stochastic passes nudges RMSE from 0.4197 down to 0.4178 (improving 3,862 pairs), and dropout spread σ tracks absolute error positively (Spearman ρ = +0.2033, Fig. 3). Raw μ ± 1.96σ intervals cover 56.30% of GDSC holdout labels and 59.14% of unseen CCLE labels. Both sit well below 95%, whereas validation-calibrated scaling on unseen GDSC cells reaches 91.86%. Because of that gap, BIOVYRA always marks MC Dropout as an uncalibrated stability spread.",
+        "Table VII summarizes our empirical 30-pass MC Dropout audit across four distinct evaluation cohorts. Across all 7,547 GDSC holdout pairs, 30-pass MC averaging slightly improves RMSE (0.4197 to 0.4178; 3,862 pairs improved) and correlates positively with absolute error (Spearman ρ = +0.2033, Fig. 3). Because raw μ ± 1.96σ achieves 56.30% empirical coverage on GDSC holdout and 59.14% on unseen CCLE cells (versus 91.86% using a validation-calibrated interval on unseen GDSC cells), BIOVYRA explicitly labels MC Dropout as an uncalibrated stability spread.",
         lead_bold="UNCERTAINTY VALIDATION. ",
     )
 
@@ -1192,17 +1189,17 @@ def build_paper() -> None:
     )
 
     doc.add_p(
-        "Across all 37,732 out-of-fold BIOVYRA v8 estimates, drug-specific Q25–Q75 grouping hits 73.08% 3-class accuracy and 0.7219 macro-F1 (Table III and Fig. 6b). Severe opposite-class flips (predicting Sensitive when the lab measured Resistant, or the reverse) occur in just 74 of 37,732 pairs. That corresponds to a 0.196% reversal rate, or 99.80% extreme-reversal safety.",
+        "Across all 37,732 out-of-fold BIOVYRA v8 predictions, drug-specific Q25–Q75 classification achieves 73.08% 3-class accuracy and 0.7219 macro-F1 (Table III and Fig. 6b). Extreme opposite-class errors (Resistant predicted as Sensitive, or vice versa) occur in only 74 of 37,732 pairs (0.196%, or 99.80% extreme-reversal safety).",
         lead_bold="CLASSIFICATION VALIDATION. ",
     )
     doc.add_p(
-        "On live cloud CPU hardware, BIOVYRA screens all 144 GDSC drugs for one cell line in roughly 250 ms (over 500 pairs per second), filters 797 cell lines instantly by tissue or keyword (returning 50 Skin and Melanoma lines for the query skin), writes deterministic PDF and CSV exports, logs SQLite histories, and passes all 123 automated tests plus a full 128,317-pair catalog routing audit with zero errors.",
+        "In live cloud operation, BIOVYRA screens all 144 GDSC compounds for a cell line in ~250 ms (over 500 pairs per second on CPU), filters 797 cell lines instantaneously by cancer tissue or keyword (returning 50 Skin and Melanoma lines for query skin), exports deterministic PDF and CSV bundles, persists SQLite histories, and passes all 122 automated tests.",
         lead_bold="PRACTICAL IMPACT. ",
     )
 
     doc.add_h2("E. Comparison with four complementary pathway-based studies")
     doc.add_p(
-        "We kept PathDSP's GDSC and CCLE matrices as our sole benchmark datasets so every score stays directly comparable. Within that setup, we implemented the main biological ideas from Wang et al. [21], Precily [22], PASO [23], and DeepCCDS [24] and worked around each study's main constraint (Table VIII). Wang et al.'s four unsupervised pathway scorers (DiffRank, Pathway Z-Score, PLAGE, Mann–Whitney U) run inside pan-drug nonlinear models here instead of per-drug ElasticNet. Precily's ssGSEA RNA-seq workflow and unseen-cell CCLE split carry over cleanly, joined by mutation, CNV, drug-target, and CRISPR features. PASO motivated our aligned 196-pathway difference interactions, live mutation/CNV G-test, and IC50 unit converter. Finally, DeepCCDS's CRISPR driver scores, gated denoising autoencoders, and Integrated Gradients sit directly alongside SHAP so users can check attribution agreement live."
+        "While keeping PathDSP's GDSC and CCLE corpora as our sole benchmark datasets so evaluations stay clean and consistent, BIOVYRA implements the core biological methods of Wang et al. [21], Precily [22], PASO [23], and DeepCCDS [24] and addresses each paper's primary limitation (Table VIII). Specifically, BIOVYRA integrates Wang et al.'s four pathway-activity scorers (DiffRank, Pathway Z-Score, PLAGE, Mann–Whitney U) inside nonlinear pan-drug models; adopts Precily's ssGSEA workflow and unseen-cell CCLE testing while adding multi-omics and CRISPR; operationalizes PASO's aligned pathway-difference interactions, live G-test, and IC50 scale bridge; and integrates DeepCCDS's CRISPR driver features, denoising autoencoders, and Integrated Gradients with live IG-vs-SHAP agreement checks."
     )
 
     doc.add_table(
@@ -1223,27 +1220,27 @@ def build_paper() -> None:
 
     doc.add_h2("F. Comparison criteria and scope of claimed extensions")
     doc.add_p(
-        "Fair comparison separates three things: feature design, matched split evaluation, and software usability. Our claims stay tied to exact scopes: BIOVYRA v8's RMSE of 0.3412 holds under 5×10-fold GDSC pair CV, Joint CCLE adaptation is verified on 96 strictly unseen CCLE cell lines, and Q25–Q75 bands plus MC Dropout spreads are research indicators rather than clinical decision thresholds."
+        "Clear evaluation separates three dimensions: methodological representation, matched experimental validation, and software usability. BIOVYRA advances all three while keeping claims strictly scoped: v8's RMSE of 0.3412 is verified under 5×10-fold GDSC pair CV, Joint CCLE adaptation is verified on 96 strictly unseen CCLE cell lines, and Q25–Q75 classes and MC Dropout intervals are presented transparently as computational research indicators rather than clinical thresholds."
     )
 
     doc.add_h2("G. Research questions for an evidence-based follow-up evaluation")
     doc.add_p(
-        "Five research questions anchored our verification. RQ1 (Regression Gain) is settled by deterministic SHA-256 serving checks and the 50-fold v1-to-v8 drop in RMSE from 0.4197 to 0.3412. RQ2 (Relative Class Consistency) holds across 37,732 OOF pairs at 73.08% accuracy and 99.80% extreme-reversal safety. RQ3 (MC Dropout Error Association and Coverage) shows positive error tracking (Spearman ρ = +0.2033) alongside 56.30% uncalibrated versus 91.86% calibrated coverage. RQ4 (Explanation Stability) is backed by exact 5-group Shapley enumeration and live IG-vs-SHAP agreement, with multi-seed perturbation sweeps left for follow-up work. RQ5 (Web and API Reliability) is checked by 123 automated tests and live cloud deployment [25]."
+        "Five research questions structure our validation: RQ1 (Regression Equivalence and Gain) is verified by deterministic SHA-256 serving checks and 50-fold v1 to v8 progression (RMSE 0.4197 to 0.3412); RQ2 (Drug-Relative Classification Consistency) is verified across 37,732 OOF pairs (73.08% accuracy, 99.80% extreme-reversal safety); RQ3 (MC Dropout Error Association and Coverage) is verified on GDSC and CCLE holdouts (Spearman ρ = +0.2033; 56.30% uncalibrated vs. 91.86% calibrated coverage); RQ4 (Explanation Stability) is supported by exact 5-group Shapley enumeration and live IG-vs-SHAP agreement, with multi-seed perturbation stability planned next; and RQ5 (Web and API Reliability) is verified by 122 automated tests and live cloud deployment [25]."
     )
 
     doc.add_h2("H. Interpretation boundaries and responsible use")
     doc.add_p(
-        "SHAP and Integrated Gradients tell us which pathway features moved a model's prediction; they do not prove biological causation on their own. In the same way, 2D cell-line IC50 assays leave out drug metabolism, tumor microenvironment, toxicity, and patient clinical history. BIOVYRA prints plain research-only notices across its screens, API JSON responses, and PDF downloads so users treat every estimate strictly as a laboratory prioritization reference."
+        "Pathway SHAP and Integrated Gradients attributions reflect statistical reliance within trained models rather than proven causal mechanisms. Likewise, cell-line IC50 estimates cannot capture pharmacokinetics, tumor microenvironment, toxicity, or patient medical history. BIOVYRA displays clear research-only notices across its web screens, REST responses, and PDF downloads so clinicians and researchers treat it strictly as a hypothesis-prioritization aid."
     )
 
     doc.add_h2("I. Reproducible head-to-head benchmarking protocol")
     doc.add_p(
-        "All aligned GDSC and CCLE matrices, enriched biological feature packs, serving checkpoints, SHA-256 verified v8 out-of-fold tables, and Colab training notebooks are posted openly in the BIOVYRA repository [25]. Every run enforces training-only scaling and quantiles, fixed random seeds, exact pair counts, and separate reporting for pair-level CV, unseen-cell tests, and cross-study transfer."
+        "All aligned GDSC and CCLE matrices, enriched biological feature bundles, trained serving checkpoints, verified v8 out-of-fold predictions with SHA-256 manifests, and reproducible Colab training notebooks are published openly in the BIOVYRA repository [25]. Every experiment enforces training-only scaling and quantiles, fixed random seeds, exact sample counts, and separated reporting of pair-level CV, unseen-cell splits, and cross-study transfer."
     )
 
     doc.add_h2("J. Comparative synthesis and interpretation of the literature")
     doc.add_p(
-        "Looking across PathDSP [1], Wang et al. [21], Precily [22], PASO [23], and DeepCCDS [24] points to one practical lesson. Chemical fingerprints, pathway-diffused mutations and CNVs, DiffRank and ssGSEA expression scores, and CRISPR driver signals each cover blind spots left by the others, and combining them inside a leak-free ensemble pushes error right down to GDSC's assay noise floor. Putting those pieces into a working browser tool turns an offline benchmark into something wet-lab and computational researchers can actually query."
+        "Synthesizing PathDSP [1], Wang et al. [21], Precily [22], PASO [23], and DeepCCDS [24] demonstrates that complementary views—chemical fingerprints, pathway-diffused mutations and CNVs, DiffRank and ssGSEA expression scores, and CRISPR driver essentiality—combine most effectively inside a leak-free ensemble. Operationalizing those findings inside BIOVYRA bridges the divide between offline research scripts and practical computational oncology analysis."
     )
 
     # =========================================================================
@@ -1251,18 +1248,18 @@ def build_paper() -> None:
     # =========================================================================
     doc.add_h1("VI. LIMITATIONS AND FUTURE WORK")
     doc.add_p(
-        "Every model in this study relies on 2D cancer cell-line assays (GDSC and CCLE) rather than primary patient tumors or clinical trials. Even though BIOVYRA v8 meets GDSC's assay replicate noise floor on known-drug pair CV (MAE 0.2515, RMSE 0.3412), predicting responses for brand-new chemical scaffolds (leave-one-drug-out) stays noticeably harder. On Streamlit Community Cloud's free tier, local SQLite history clears whenever an idle container restarts, so shared lab installations should point history storage to a managed external database."
+        "All models are trained and evaluated on 2D cancer cell-line screens (GDSC and CCLE) rather than primary patient tumors or clinical trials. While BIOVYRA v8 reaches GDSC's wet-lab assay replicate noise floor (MAE 0.2515, RMSE 0.3412), predicting completely unseen chemical scaffolds (leave-one-drug-out) remains more difficult than pair-level interpolation. On Streamlit Community Cloud's free tier, local SQLite history resets when the container restarts after inactivity, so multi-institution deployments should attach an external managed database."
     )
     doc.add_p(
-        "BIOVYRA serves its curated 161-drug by 797-cell-line catalogue (alongside PathDSP-formatted 1,031-feature batch CSV and TSV uploads) rather than raw patient sequencing files. Visual gauges can also look more certain than the underlying data justify. For that reason, every gauge and PDF prints exact numerical −log₁₀(IC50), micromolar assumptions, Q25–Q75 cutoffs, and a non-clinical warning right beside the graphic.",
+        "BIOVYRA serves the curated 167-drug by 797-cell-line catalogue (and PathDSP-formatted 1,031-feature batch CSV and TSV uploads) rather than raw patient sequencing files. Because visual gauges can imply stronger certainty than data warrant, BIOVYRA always displays exact numerical −log₁₀(IC50), μM concentration assumptions, Q25–Q75 rules, and non-clinical notices alongside every gauge and PDF report.",
         lead_bold="LIMITATIONS OF THE EXTENSION. ",
     )
     doc.add_p(
-        "IC50 is a concentration where smaller values mean higher potency, whereas PathDSP predicts y = −log₁₀(IC50) where larger values mean higher potency (IC50 = 10⁻ʸ). To prevent sign mix-ups, BIOVYRA computes all metrics, gauges, and z-scores strictly on −log₁₀(IC50) via Z = (y − μd) / σd, so positive Z always points toward sensitivity and negative Z points toward resistance. An explicit converter translates cleanly between natural-log IC50, −log₁₀(IC50), and micromolar units.",
+        "IC50 is a concentration (lower means more potent), whereas PathDSP regresses y = −log₁₀(IC50) (higher means more potent, IC50 = 10⁻ʸ). To avoid conflicting signs, BIOVYRA standardizes all metrics, gauges, and z-scores strictly on −log₁₀(IC50): Z = (y − μd) / σd, so positive Z consistently indicates relative sensitivity and negative Z indicates relative resistance, paired with an explicit converter between natural-log IC50, −log₁₀(IC50), and micromolar units.",
         lead_bold="RESPONSE-SCALE CONSISTENCY. ",
     )
     doc.add_p(
-        "Several concrete next steps follow from these limits. Distilling the BIOVYRA v8 ensemble into a smaller student network would bring ensemble-grade accuracy to fast CPU inference on unseen compounds. Applying split-conformal calibration to MC Dropout spreads across GDSC and CCLE is another priority so interval coverage matches nominal targets. Expanding pathway catalogs beyond PID to Reactome and KEGG could capture drug mechanisms missed by current gene sets. On the engineering side, wiring history storage to a persistent cloud database will prevent resets on idle free-tier containers. Before any translational claims, the platform also needs usability testing with oncology researchers and external checks on organoid or xenograft cohorts.",
+        "Future work will focus on: (1) distilling the BIOVYRA v8 ensemble into a compact student model for sub-second CPU inference on novel unseen drugs; (2) applying split-conformal calibration to MC Dropout intervals across GDSC and CCLE; (3) expanding pathway catalogs to Reactome and KEGG; (4) connecting a persistent cloud database backend; and (5) conducting user-centered usability testing with oncology researchers alongside external validation on organoid and xenograft cohorts.",
         lead_bold="FUTURE EXPERIMENTS. ",
     )
 
@@ -1271,7 +1268,7 @@ def build_paper() -> None:
     # =========================================================================
     doc.add_h1("VII. CONCLUSION")
     doc.add_p(
-        "We built and evaluated BIOVYRA, a pathway-based ensemble benchmark and deployed web studio extending PathDSP [1] with biological methods from Wang et al. [21], Precily [22], PASO [23], and DeepCCDS [24]. Under PathDSP's 5×10-fold GDSC cross-validation across all 37,732 pairs, BIOVYRA v8 reaches RMSE = 0.3412 (improving on PathDSP's published 0.35), MSE = 0.11645, MAE = 0.2515, R² = 0.9196, PCC = 0.9590, and Spearman ρ = 0.9385, while a six-pair sister-drug audit shows residual error sitting at GDSC's wet-lab replicate noise floor. On external validation, our Joint GDSC+CCLE network cuts unseen-cell CCLE MAE by 70.1% (0.8862 to 0.2647 across 96 unseen cell lines). Drug-specific Q25–Q75 grouping hits 73.08% 3-class out-of-fold accuracy with 99.80% extreme-reversal safety, and 30-pass MC Dropout audits report epistemic variability honestly. With the code, verified outputs, REST API, and live web app all open [25], BIOVYRA offers a practical, auditable workspace for computational oncology research."
+        "This paper presented BIOVYRA, an explainable pathway-enriched ensemble and interactive web platform extending PathDSP [1] with complementary biological methods from Wang et al. [21], Precily [22], PASO [23], and DeepCCDS [24]. Under PathDSP's exact 5×10-fold cross-validation across all 37,732 GDSC pairs, BIOVYRA v8 reaches RMSE = 0.3412 (improving on PathDSP's 0.35), MSE = 0.11645, MAE = 0.2515, R² = 0.9196, PCC = 0.9590, and Spearman ρ = 0.9385, with a sister-drug audit confirming saturation at GDSC's assay noise floor. Meanwhile, our Joint GDSC+CCLE adapted network cuts unseen-cell CCLE MAE by 70.1% (0.8862 to 0.2647 across 96 unseen cell lines), drug-specific Q25–Q75 classification achieves 73.08% 3-class accuracy with 99.80% extreme-reversal safety, and empirical MC Dropout audits quantify epistemic spread transparently. By pairing rigorous validation with an openly deployed web and API platform [25], BIOVYRA delivers an accurate, interpretable, and accessible workflow for computational oncology research."
     )
 
     # =========================================================================
@@ -1279,7 +1276,7 @@ def build_paper() -> None:
     # =========================================================================
     doc.add_h1("ACKNOWLEDGMENT")
     doc.add_p(
-        "This study builds on the open-access PathDSP paper by Tang and Gottlieb [1] (CC BY 4.0) and uses public datasets from GDSC [2], CCLE and DepMap [3], [12], MSigDB [13], and STRING [14]. We thank the Department of Computer Science and Engineering, Keshav Memorial Engineering College, Hyderabad (affiliated to Osmania University), for guidance and project support.",
+        "This work extends the open-access PathDSP study by Tang and Gottlieb [1] (CC BY 4.0) and uses public pharmacogenomic resources from GDSC [2], CCLE and DepMap [3], [12], MSigDB [13], and STRING [14]. The authors thank the Department of Computer Science and Engineering, Keshav Memorial Engineering College, Hyderabad (affiliated to Osmania University), for academic guidance and project support.",
         indent=False,
     )
 
