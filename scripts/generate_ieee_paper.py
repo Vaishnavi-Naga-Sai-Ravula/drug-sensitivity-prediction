@@ -487,7 +487,7 @@ class IeeeDocxBuilder:
             f'{self._run(title, size_half_pt=42, bold=True)}</w:p>'
         )
         total_w = 10440
-        col_w = total_w // len(authors)
+        col_w = min(3600, total_w // len(authors))
         grid = "".join(f'<w:gridCol w:w="{col_w}"/>' for _ in authors)
         cells = []
         for name, dept in authors:
@@ -793,15 +793,12 @@ def build_paper() -> None:
 
     doc = IeeeDocxBuilder()
 
-    # Title & 5-Author Block (Exact IDENTRA header layout — zero URLs at top)
+    # Title & 2-Author Block (Exact IDENTRA header layout — zero URLs at top)
     doc.add_title_block(
         title="BIOVYRA: An Explainable Pathway-Enriched Ensemble Platform for Cancer Drug Sensitivity Prediction",
         authors=[
             ("R. Vaishnavi Naga Sai", "Dept. of CSE"),
             ("A.V.S. Sharvani", "Dept. of CSE"),
-            ("A. Sreeja", "Dept. of CSE"),
-            ("S. Sahasra", "Dept. of CSE"),
-            ("S.P. Sanjana", "Dept. of CSE"),
         ],
         affiliation_lines=[
             "Keshav Memorial Engineering College, Uppal, Hyderabad, Telangana, India",
@@ -1312,7 +1309,7 @@ def build_paper() -> None:
         ("S. Chawla et al., “Gene expression based inference of cancer drug sensitivity (Precily),” Nature Commun., vol. 13, art. 5680, 2022.", ["https://doi.org/10.1038/s41467-022-33291-z"]),
         ("Y. Wu, M. Chen, and Y. Qin, “Anticancer drug response prediction integrating multi-omics pathway-based difference features and multiple deep learning techniques (PASO),” PLOS Comput. Biol., vol. 21, e1012905, 2025.", ["https://doi.org/10.1371/journal.pcbi.1012905"]),
         ("J. Wu et al., “DeepCCDS: Interpretable Deep Learning Framework for Predicting Cancer Cell Drug Sensitivity through Characterizing Cancer Driver Signals,” Adv. Sci., vol. 12, art. 2416958, 2025.", ["https://doi.org/10.1002/advs.202416958"]),
-        ("R. Vaishnavi Naga Sai, A.V.S. Sharvani, A. Sreeja, S. Sahasra, and S.P. Sanjana, “BIOVYRA: Computational Oncology Studio — Live Platform, Source Code, and Reproducible Benchmarks,” Streamlit Cloud & GitHub, 2026. Live:", [LIVE_URL, GITHUB_URL]),
+        ("R. Vaishnavi Naga Sai and A.V.S. Sharvani, “BIOVYRA: Computational Oncology Studio — Live Platform, Source Code, and Reproducible Benchmarks,” Streamlit Cloud & GitHub, 2026. Live:", [LIVE_URL, GITHUB_URL]),
     ]
     for idx, (txt, urls) in enumerate(refs, start=1):
         doc.add_reference(idx, txt, urls)
