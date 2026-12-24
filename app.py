@@ -396,9 +396,17 @@ elif page == "Predict":
                 )
             else:
                 st.warning(zscore_summary['relative_direction_agreement'])
-        if source == "GDSC":
-            from pathdsp.screening_ui import render_v8_pair_panel
-            render_v8_pair_panel(bundle, drug, cell, predicted, actual if comparable else None)
+        from pathdsp.screening_ui import render_v8_pair_panel
+        render_v8_pair_panel(
+            bundle,
+            drug,
+            cell,
+            predicted,
+            actual if comparable else None,
+            source=source,
+            cross_source=cross_source_pair,
+            mc_summary=saved_prediction.get("mc"),
+        )
         for panel, heading, target, score_key in zip(
             st.columns(2), ("Model estimate (AI Prediction)", "Measured response (Wet-Lab Dataset)"), (predicted, actual),
             ("predicted_neglog10_ic50_zscore", "observed_neglog10_ic50_zscore"),

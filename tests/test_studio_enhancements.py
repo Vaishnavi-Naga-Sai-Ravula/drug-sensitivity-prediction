@@ -291,13 +291,21 @@ class StudioEnhancementTests(unittest.TestCase):
         predict_submit = next(b for b in app.button if b.label == "Predict response")
         predict_submit.click().run()
         self.assertFalse(app.exception, f"Exception on GDSC measured Predict: {app.exception}")
+        self.assertTrue(
+            any("Biovyra v8 Champion Super-Ensemble" in str(m.value) for m in app.markdown),
+            "Expected Biovyra v8 Champion Super-Ensemble panel on GDSC measured pair",
+        )
 
-        # 2. Click Predict response on CCLE pair (exercises Joint GDSC+CCLE adapted model)
+        # 2. Click Predict response on CCLE pair (exercises Joint GDSC+CCLE adapted model + Champion card)
         app.selectbox(key="predict_catalogue_drug").set_value("17-AAG")
         app.selectbox(key="predict_catalogue_cell").set_value("ACH-000001")
         predict_submit = next(b for b in app.button if b.label == "Predict response")
         predict_submit.click().run()
         self.assertFalse(app.exception, f"Exception on CCLE Predict: {app.exception}")
+        self.assertTrue(
+            any("Biovyra Joint GDSC+CCLE Champion Ensemble" in str(m.value) for m in app.markdown),
+            "Expected Biovyra Joint GDSC+CCLE Champion Ensemble panel on CCLE pair",
+        )
 
         # 3. Click Predict response on novel / unmeasured GDSC×CCLE cross-source pair
         app.selectbox(key="predict_catalogue_drug").set_value("Afatinib")
@@ -305,6 +313,10 @@ class StudioEnhancementTests(unittest.TestCase):
         predict_submit = next(b for b in app.button if b.label == "Predict response")
         predict_submit.click().run()
         self.assertFalse(app.exception, f"Exception on unmeasured Predict: {app.exception}")
+        self.assertTrue(
+            any("Biovyra Live 30-Pass MC Ensemble" in str(m.value) for m in app.markdown),
+            "Expected Biovyra Live 30-Pass MC Ensemble panel on cross-source novel pair",
+        )
 
         # 4. Run full wet-lab drug screening
         screen_btn = next(b for b in app.button if b.label == "Screen all supported drugs for this cell line")

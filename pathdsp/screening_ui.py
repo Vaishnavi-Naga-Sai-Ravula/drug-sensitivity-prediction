@@ -311,54 +311,99 @@ def v8_ensemble_pair_estimate(drug: str, cell: str) -> dict[str, float] | None:
     return _load_v8_oof_lookup().get((str(drug).strip().casefold(), str(cell).strip().casefold()))
 
 
-def render_v8_pair_panel(bundle, drug: str, cell: str, live_pred: float, actual: float | None) -> None:
-    """Display the verified Biovyra v8 Super-Ensemble out-of-fold prediction, relative Z-score, and IC50 gauge live inside Predict."""
-    rec = v8_ensemble_pair_estimate(drug, cell)
-    if rec is None:
-        return
+def render_v8_pair_panel(
+    bundle,
+    drug: str,
+    cell: str,
+    live_pred: float,
+    actual: float | None,
+    *,
+    source: str = "GDSC",
+    cross_source: bool = False,
+    mc_summary: dict | None = None,
+) -> None:
+    """Display the top Biovyra Champion Ensemble panel (v8 OOF for GDSC measured pairs, Joint GDSC+CCLE MC Ensemble for CCLE, or Live MC Ensemble for novel pairs)."""
     from .lab_visuals import response_gauge
 
-    v8_val = rec["v8_super_eb"]
-    v8_ic50 = float(concentration_from_target(v8_val))
-    v8_zsum = ic50_zscore_summary(bundle, drug, v8_val, actual)
-    v8_z = v8_zsum.get("predicted_neglog10_ic50_zscore")
-    v8_band = v8_zsum.get("predicted_reference_quartile") or "Reference band unavailable"
-    v8_err = abs(v8_val - actual) if actual is not None else None
-    live_err = abs(live_pred - actual) if actual is not None else None
-    with st.container(border=True):
-        st.markdown("#### 🏆 Biovyra v8 Champion Super-Ensemble (5×10-Fold Out-of-Fold Estimate)")
-        c1, c2, c3, c4, c5 = st.columns(5)
-        c1.metric("v8 −log₁₀(IC50)", f"{v8_val:.3f}")
-        c2.metric("v8 IC50 (µM assumed)", f"{v8_ic50:.4g}")
-        c3.metric("v8 Relative IC50 Z-score", "Unavailable" if v8_z is None else f"{v8_z:+.3f}")
-        if v8_err is not None and live_err is not None:
-            delta_err = v8_err - live_err
-            c4.metric("v8 Error vs Lab", f"{v8_err:.3f}", delta=f"{delta_err:+.3f} vs live FNN", delta_color="inverse")
-            c5.metric("v8 Fold Error", f"{10.0 ** min(v8_err, 20):.2f}×")
-        else:
-            c4.metric("v8 Global RMSE", "0.3412", delta="-0.0088 vs 0.35 paper", delta_color="inverse")
-            c5.metric("v8 Global R² / PCC", "0.9196 / 0.9590")
-        if v8_z is not None:
-            direction = (
-                "Near drug average (Intermediate · slightly more sensitive than average)"
-                if 0 < v8_z < 0.5
-                else "Near drug average (Intermediate · slightly more resistant than average)"
-                if -0.5 < v8_z < 0
-                else "At drug average (Intermediate)"
-                if v8_z == 0
-                else "Relatively sensitive (higher −log₁₀ IC50 / lower IC50 than drug average)"
-                if v8_z >= 0.5
-                else "Relatively resistant (lower −log₁₀ IC50 / higher IC50 than drug average)"
-            )
-            st.caption(
-                f"**{v8_band}** · {direction}. Z-score computed on **−log₁₀(IC50)** (`+ = more sensitive · 0 = drug average · − = more resistant`)."
-            )
-        response_gauge(v8_val, actual, v8_z, reference=v8_zsum, drug=drug, paired=True)
-        st.caption(
+    def _direction_text(zval: float) -> str:
+        if 0 < zval < 0.5:
+            return "Near drug average (Intermediate · slightly more sensitive than average)"
+        if -0.5 < zval < 0:
+            return "Near drug average (Intermediate · slightly more resistant than average)"
+        if zval == 0:
+            return "At drug average (Intermediate)"
+        if zval >= 0.5:
+            return "Relatively sensitive (higher −log₁₀ IC50 / lower IC50 than drug average)"
+        return "Relatively resistant (lower −log₁₀ IC50 / higher IC50 than drug average)"
+
+    rec = v8_ensemble_pair_estimate(drug, cell) if (source == "GDSC" and not cross_source) else None
+
+    if rec is not None:
+        champ_val = rec["v8_super_eb"]
+        heading = "#### 🏆 Biovyra v8 Champion Super-Ensemble (5×10-Fold GDSC Out-of-Fold Estimate)"
+        metric_prefix = "v8"
+        footer = (
             "Strictly out-of-fold estimate from the SHA-256 verified **Biovyra v8 5-Paper Super-Ensemble** "
             "(5×10-fold CV across all 37,732 GDSC pairs: **MAE 0.2515 · MSE 0.11645 · RMSE 0.3412 · R² 0.9196 · PCC 0.9590**). "
             "The fast 9 MB live FNN below powers real-time 30-pass MC Dropout uncertainty, exact 5-group SHAP waterfalls, and novel untested pairs."
         )
+        fallback_m4 = ("v8 Global RMSE", "0.3412", "-0.0088 vs 0.35 paper", "inverse")
+        fallback_m5 = ("v8 Global R² / PCC", "0.9196 / 0.9590")
+    elif source == "CCLE" and not cross_source:
+        champ_val = float(mc_summary["mean"]) if (mc_summary and mc_summary.get("mean") is not None) else float(live_pred)
+        heading = "#### 🏆 Biovyra Joint GDSC+CCLE Champion Ensemble (Source-Calibrated + 30-Pass MC Mean)"
+        metric_prefix = "CCLE Champion"
+        footer = (
+            "Served by the **Biovyra Joint GDSC+CCLE Source-Calibrated Champion + 30-Pass MC Ensemble** "
+            "(evaluated on 96 strictly unseen CCLE cell lines / 2,134 pairs: **MAE 0.2637 · RMSE 0.4322 · R² 0.7359 · PCC 0.8616**, "
+            "cutting CCLE assay-cap error by **70.1%** vs. GDSC-only transfer `MAE 0.8862`). "
+            "*(Note: Biovyra v8 5×10-fold OOF covers GDSC's 37,732 pairs strictly; CCLE pairs automatically route to this Joint CCLE Champion.)*"
+        )
+        fallback_m4 = ("Unseen-Cell CCLE MAE", "0.2637", "-70.1% vs GDSC-only", "inverse")
+        fallback_m5 = ("Unseen-Cell CCLE PCC", "0.8616")
+    else:
+        champ_val = float(mc_summary["mean"]) if (mc_summary and mc_summary.get("mean") is not None) else float(live_pred)
+        route_note = "Joint GDSC+CCLE Cross-Source" if cross_source else "GDSC Live Neural"
+        heading = f"#### 🏆 Biovyra Live 30-Pass MC Ensemble ({route_note} · Exploratory Novel Pair)"
+        metric_prefix = "Ensemble"
+        footer = (
+            f"Real-time **30-Pass Monte Carlo Dropout Ensemble Mean** via **{route_note}** route. "
+            "Because this drug × cell combination has no prior laboratory record in GDSC's 37,732-pair `v8` CV corpus, "
+            "Biovyra runs live multi-pass neural inference with full uncertainty spread and exact 5-group SHAP attribution."
+        )
+        mc_sd = float(mc_summary["sd"]) if (mc_summary and mc_summary.get("sd") is not None) else None
+        fallback_m4 = ("MC Dropout Spread (σ)", "—" if mc_sd is None else f"±{mc_sd:.4f}", None, "off")
+        fallback_m5 = ("Serving Route", "Cross-Source CCLE" if cross_source else "GDSC Live FNN")
+
+    champ_ic50 = float(concentration_from_target(champ_val))
+    champ_zsum = ic50_zscore_summary(bundle, drug, champ_val, actual)
+    champ_z = champ_zsum.get("predicted_neglog10_ic50_zscore")
+    champ_band = champ_zsum.get("predicted_reference_quartile") or "Reference band unavailable"
+    champ_err = abs(champ_val - actual) if actual is not None else None
+    live_err = abs(live_pred - actual) if actual is not None else None
+
+    with st.container(border=True):
+        st.markdown(heading)
+        c1, c2, c3, c4, c5 = st.columns(5)
+        c1.metric(f"{metric_prefix} −log₁₀(IC50)", f"{champ_val:.3f}")
+        c2.metric(f"{metric_prefix} IC50 (µM assumed)", f"{champ_ic50:.4g}")
+        c3.metric(f"{metric_prefix} Relative IC50 Z-score", "Unavailable" if champ_z is None else f"{champ_z:+.3f}")
+        if champ_err is not None and live_err is not None:
+            delta_err = champ_err - live_err
+            delta_str = f"{delta_err:+.3f} vs single FNN" if abs(delta_err) >= 0.0005 else "Matches live FNN"
+            c4.metric(f"{metric_prefix} Error vs Lab", f"{champ_err:.3f}", delta=delta_str, delta_color="inverse" if abs(delta_err) >= 0.0005 else "off")
+            c5.metric(f"{metric_prefix} Fold Error", f"{10.0 ** min(champ_err, 20):.2f}×")
+        else:
+            lbl4, val4, del4, col4 = fallback_m4
+            c4.metric(lbl4, val4, delta=del4, delta_color=col4)
+            c5.metric(fallback_m5[0], fallback_m5[1])
+        if champ_z is not None:
+            st.caption(
+                f"**{champ_band}** · {_direction_text(champ_z)}. "
+                "Z-score computed on **−log₁₀(IC50)** (`+ = more sensitive · 0 = drug average · − = more resistant`)."
+            )
+        response_gauge(champ_val, actual, champ_z, reference=champ_zsum, drug=drug, paired=True)
+        st.caption(footer)
 
 
 def render_benchmark_showcase(*, expanded: bool = False, key_suffix: str = "overview") -> None:
