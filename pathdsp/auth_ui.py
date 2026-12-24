@@ -255,6 +255,8 @@ def render_telemetry_bar() -> None:
           <span class="tele-chip tele-ok"><span class="status-dot"></span>{escape(db_text)}</span>
           <span class="tele-chip tele-info">GDSC + CCLE · 1,031 Features</span>
           <span class="tele-chip tele-user">👤 {escape(user['full_name'])}{escape(member_tag)} · {escape(user['role'])}</span>
+          <a class="tele-chip tele-link" href="https://github.com/Vaishnavi-Naga-Sai-Ravula/drug-sensitivity-prediction" target="_blank" rel="noopener noreferrer">↗ GitHub Repo</a>
+          <a class="tele-chip tele-link" href="https://www.nature.com/articles/s41598-021-82612-7" target="_blank" rel="noopener noreferrer">📄 Base Paper (PathDSP)</a>
         </div>
         """,
         unsafe_allow_html=True,

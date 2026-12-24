@@ -21,6 +21,26 @@ def model_resource():
     return model, metadata, hashlib.sha256((ROOT / 'artifacts/model.pt').read_bytes()).hexdigest()[:16]
 
 
+_TEXT_ARTIFACT_SUFFIXES = {'.json', '.csv', '.tsv', '.txt'}
+
+
+def verify_artifact_digest(file_path: Path, expected: str | None) -> bool:
+    """Verify SHA-256 digest while tolerating Git Windows CRLF <-> Linux LF line endings on text artifacts only."""
+    if not expected:
+        return False
+    raw = file_path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() == expected:
+        return True
+    if file_path.suffix.lower() in _TEXT_ARTIFACT_SUFFIXES:
+        lf_bytes = raw.replace(b'\r\n', b'\n')
+        if hashlib.sha256(lf_bytes).hexdigest() == expected:
+            return True
+        crlf_bytes = lf_bytes.replace(b'\n', b'\r\n')
+        if hashlib.sha256(crlf_bytes).hexdigest() == expected:
+            return True
+    return False
+
+
 @lru_cache(maxsize=1)
 def candidate_model_resource():
     """Load and integrity-check the separately trained GDSC+CCLE candidate."""
@@ -38,8 +58,7 @@ def candidate_model_resource():
         file_path = path / filename
         if not file_path.is_file():
             raise ValueError(f'The CCLE candidate package is missing {filename}.')
-        digest = hashlib.sha256(file_path.read_bytes()).hexdigest()
-        if digest != manifest.get(filename):
+        if not verify_artifact_digest(file_path, manifest.get(filename)):
             raise ValueError(f'CCLE candidate integrity check failed for {filename}.')
     metadata = json.loads((path / 'candidate_metadata.json').read_text(encoding='utf-8'))
     feature_names = metadata.get('feature_names')

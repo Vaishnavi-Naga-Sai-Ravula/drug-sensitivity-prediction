@@ -90,6 +90,8 @@ button:disabled{opacity:.5!important;transform:none!important}
 .tele-ok{border-color:color-mix(in srgb,var(--lab-accent) 55%,var(--lab-line));background:color-mix(in srgb,var(--lab-accent) 11%,var(--lab-surface));color:var(--lab-ink)}
 .tele-info{border-color:color-mix(in srgb,var(--lab-accent2) 45%,var(--lab-line));color:var(--lab-muted)}
 .tele-user{background:var(--lab-raised);color:var(--lab-ink)}
+.tele-link{text-decoration:none!important;border-color:color-mix(in srgb,var(--lab-accent) 45%,var(--lab-line));color:var(--lab-accent)!important;transition:transform .18s ease,border-color .18s ease,background .18s ease}
+.tele-link:hover{background:color-mix(in srgb,var(--lab-accent) 14%,var(--lab-surface));border-color:var(--lab-accent);transform:translateY(-1px)}
 .auth-hero{padding:30px 30px 26px;margin:12px 0;border-radius:26px;border:1px solid color-mix(in srgb,var(--lab-accent) 42%,var(--lab-line));background:radial-gradient(ellipse at 92% 8%,var(--lab-glow),transparent 55%),radial-gradient(ellipse at 8% 92%,var(--lab-glow2),transparent 55%),linear-gradient(150deg,var(--lab-surface),var(--lab-raised));box-shadow:0 24px 60px var(--lab-shadow)}
 .auth-brand-row{display:flex;align-items:center;gap:16px;margin-bottom:16px}
 .auth-brand-row h2{margin:2px 0 0!important;font-size:32px!important;letter-spacing:2.4px!important}

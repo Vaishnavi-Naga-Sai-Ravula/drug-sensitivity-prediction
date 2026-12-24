@@ -34,15 +34,29 @@ def merge_crosscheck(annotations,effects,probabilities):
             'dependency_probability':probability if math.isfinite(probability) else None})
     return pd.DataFrame(rows,columns=COLUMNS)
 
+def _sha256_matches_text_safe(file_path: Path, expected: str | None) -> bool:
+    if not expected:
+        return False
+    raw = file_path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() == expected:
+        return True
+    if file_path.suffix.lower() in {'.csv', '.tsv', '.json', '.txt'}:
+        lf = raw.replace(b'\r\n', b'\n')
+        if hashlib.sha256(lf).hexdigest() == expected:
+            return True
+        if hashlib.sha256(lf.replace(b'\n', b'\r\n')).hexdigest() == expected:
+            return True
+    return False
+
 @lru_cache(maxsize=1)
 def _packaged():
     folder=ROOT/'app_data/biology'
     provenance=json.loads((folder/'provenance.json').read_text(encoding='utf-8'))
     for name,expected in provenance['packaged_sha256'].items():
-        if hashlib.sha256((folder/name).read_bytes()).hexdigest()!=expected:
+        if not _sha256_matches_text_safe(folder/name,expected):
             raise ValueError('Biological evidence package integrity check failed')
     annotations_path=ROOT/'app_data/drug_gene_evidence.csv'
-    if hashlib.sha256(annotations_path.read_bytes()).hexdigest()!=provenance['source_sha256']['drug_gene_evidence.csv']:
+    if not _sha256_matches_text_safe(annotations_path,provenance['source_sha256']['drug_gene_evidence.csv']):
         raise ValueError('Drug–gene annotations differ from the packaged cross-check source')
     return (pd.read_csv(folder/'cell_model_mapping.csv').fillna('').set_index('cell_id').crispr_model_id.to_dict(),
             pd.read_csv(folder/'gene_effect.csv.gz',index_col=0),

@@ -395,6 +395,47 @@ class StudioEnhancementTests(unittest.TestCase):
         app.text_input(key="exp_keyword").set_value("melanoma").run()
         self.assertFalse(app.exception)
 
+    def test_cross_platform_lf_integrity_parity_for_ccle_and_biology(self):
+        """Simulate Linux LF git checkout of CCLE & biology text files and ensure SHA-256 verification passes while rejecting tampering."""
+        import json
+        from pathdsp.biology import _sha256_matches_text_safe
+        from pathdsp.inference import candidate_model_resource, verify_artifact_digest
+
+        ccle_dir = ROOT / "artifacts" / "ccle_adapted"
+        manifest = json.loads((ccle_dir / "manifest.json").read_text(encoding="utf-8"))
+        bio_dir = ROOT / "app_data" / "biology"
+        prov = json.loads((bio_dir / "provenance.json").read_text(encoding="utf-8"))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            # 1. Verify CCLE text files pass under Linux LF checkout and fail if tampered by 1 byte
+            for fname in ("candidate_metadata.json", "candidate_results.json", "ccle_heldout_predictions.csv", "split_membership.csv"):
+                lf_copy = tmp_path / fname
+                lf_bytes = (ccle_dir / fname).read_bytes().replace(b"\r\n", b"\n")
+                lf_copy.write_bytes(lf_bytes)
+                self.assertTrue(verify_artifact_digest(lf_copy, manifest[fname]), f"LF parity failed for {fname}")
+                tampered = tmp_path / f"bad_{fname}"
+                tampered.write_bytes(lf_bytes + b" ")
+                self.assertFalse(verify_artifact_digest(tampered, manifest[fname]), f"Tampering not caught for {fname}")
+
+            # 2. Verify biology CSV files pass under Linux LF checkout and fail if tampered
+            for src_path, expected in (
+                (bio_dir / "cell_model_mapping.csv", prov["packaged_sha256"]["cell_model_mapping.csv"]),
+                (ROOT / "app_data" / "drug_gene_evidence.csv", prov["source_sha256"]["drug_gene_evidence.csv"]),
+            ):
+                lf_copy = tmp_path / src_path.name
+                lf_bytes = src_path.read_bytes().replace(b"\r\n", b"\n")
+                lf_copy.write_bytes(lf_bytes)
+                self.assertTrue(_sha256_matches_text_safe(lf_copy, expected), f"Biology LF parity failed for {src_path.name}")
+                tampered = tmp_path / f"bad_{src_path.name}"
+                tampered.write_bytes(lf_bytes + b"x")
+                self.assertFalse(_sha256_matches_text_safe(tampered, expected))
+
+        # 3. Verify live candidate_model_resource() loads cleanly and Base Paper PDF exists
+        model, meta, prep, sha = candidate_model_resource()
+        self.assertTrue(meta.get("candidate_only"))
+        self.assertTrue((ROOT / "docs" / "papers" / "PathDSP_Base_Paper_Tang_Gottlieb_2021.pdf").is_file())
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -194,11 +194,12 @@ if page == "Overview":
     st.subheader("🏠 Research overview")
     from pathdsp.auth_ui import render_command_center
     render_command_center()
-    from pathdsp.screening_ui import render_readiness_ribbon, render_benchmark_showcase
+    from pathdsp.screening_ui import render_readiness_ribbon, render_benchmark_showcase, render_research_papers_and_repo_card
     render_readiness_ribbon()
     from pathdsp.demo_evidence import render_demo_evidence
     render_demo_evidence()
     render_benchmark_showcase(expanded=True, key_suffix="overview")
+    render_research_papers_and_repo_card(key_suffix="overview")
     from pathdsp.project_brief import PROJECT_BRIEF
     with st.expander('ℹ️ What this project does and how to interpret it'):
         st.markdown(PROJECT_BRIEF)
@@ -904,6 +905,8 @@ elif page == "Methods & deploy":
     st.markdown("### Deploy")
     st.markdown("1. Push the app files, `app_data/pathdsp_core.zip` and the trained `artifacts/` folder to a GitHub repository. Keep raw omics files and the full PPI bundle out of the deployment repo.\n2. In Streamlit Community Cloud, create an app from that repo and set the entry point to `app.py`.\n3. For a container deployment, build with the included `Dockerfile`; the app listens on port 8501.\n4. Share the published URL after checking it with the included sample drug and cell line.")
     st.markdown("### Research paper and upstream code")
+    from pathdsp.screening_ui import render_research_papers_and_repo_card
+    render_research_papers_and_repo_card(key_suffix="methods")
     st.markdown("Tang & Gottlieb, *Explainable drug sensitivity prediction through cancer pathway enrichment*, Scientific Reports (2021). The upstream code and MIT license are in `PathDSP-main/`.")
     st.markdown("This dashboard is a research prototype. Cell-line results do not establish patient benefit, causation or treatment choice. Patient data should not be uploaded.")
 

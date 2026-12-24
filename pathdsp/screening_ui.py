@@ -401,3 +401,68 @@ def render_benchmark_showcase(*, expanded: bool = False, key_suffix: str = "over
             "leak-free 10-fold CV (all 37,732 GDSC pairs); Biovyra v7 & v8 used PathDSP's exact 5×10-fold repeated CV (50 folds, seeds 42–46). "
             "Separately, the Joint GDSC+CCLE adapted checkpoint (`artifacts/ccle_adapted/`) evaluates 96 strictly unseen CCLE cell lines (2,134 pairs: MAE 0.2647, PCC 0.8598)."
         )
+
+
+def render_research_papers_and_repo_card(*, key_suffix: str = "overview") -> None:
+    """Display the Base Research Paper (PathDSP PDF + DOI), 4 companion studies, and Biovyra GitHub & Live URLs."""
+    base_pdf = ROOT / "docs" / "papers" / "PathDSP_Base_Paper_Tang_Gottlieb_2021.pdf"
+    with st.expander("📚 Base Research Paper (PathDSP), Companion Studies & GitHub Repository", expanded=(key_suffix == "methods")):
+        left, right = st.columns([1.35, 1.0])
+        with left:
+            st.markdown("#### 📄 Base Research Paper — PathDSP (2021)")
+            st.markdown(
+                "**Y.-C. Tang & A. Gottlieb**, *\"Explainable drug sensitivity prediction through cancer pathway enrichment,\"* "
+                "**Scientific Reports**, vol. 11, 3128 (2021) · Open Access (CC BY 4.0)."
+            )
+            st.caption(
+                "Primary baseline methodology and GDSC/CCLE pathway-enriched benchmark datasets extended by BIOVYRA "
+                "with our 5×10-fold v8 ensemble, Joint CCLE adaptation, Q25–Q75 gauges, 30-pass MC Dropout, and 3D Web/API Studio."
+            )
+            b1, b2 = st.columns(2)
+            b1.link_button(
+                "🌐 Read Published Paper (Nature DOI)",
+                "https://doi.org/10.1038/s41598-021-82612-7",
+                use_container_width=True,
+            )
+            if base_pdf.is_file():
+                b2.download_button(
+                    "📥 Download Base Paper (PDF)",
+                    base_pdf.read_bytes(),
+                    "PathDSP_Tang_Gottlieb_2021_Scientific_Reports.pdf",
+                    "application/pdf",
+                    key=f"dl_base_paper_pdf_{key_suffix}",
+                    use_container_width=True,
+                )
+            else:
+                b2.link_button(
+                    "💻 Upstream PathDSP Code",
+                    "https://github.com/TangYiChing/PathDSP",
+                    use_container_width=True,
+                )
+
+        with right:
+            st.markdown("#### 💻 BIOVYRA Open-Source & Publication Hub")
+            st.markdown(
+                "Inspect the full reproducible codebase, Colab GPU notebooks (`v3`–`v7`), local `v8` fusion script, "
+                "SHA-256 verification manifests, FastAPI backend, Docker setup, and 123 automated tests."
+            )
+            st.link_button(
+                "🔗 Open BIOVYRA GitHub Repository",
+                "https://github.com/Vaishnavi-Naga-Sai-Ravula/drug-sensitivity-prediction",
+                use_container_width=True,
+            )
+            st.link_button(
+                "🚀 Live Deployed App (biovyra.streamlit.app)",
+                "https://biovyra.streamlit.app",
+                use_container_width=True,
+            )
+            st.info(
+                "📝 **BIOVYRA Research Paper:** Manuscript prepared in IEEE format — will be linked directly here upon publication."
+            )
+
+        st.markdown("##### 🔗 Four Complementary Pathway Studies Integrated in BIOVYRA")
+        c1, c2, c3, c4 = st.columns(4)
+        c1.link_button("DeepCCDS (Adv. Sci. 2025)", "https://doi.org/10.1002/advs.202416958", use_container_width=True)
+        c2.link_button("PASO (PLOS Comput. Biol. 2025)", "https://doi.org/10.1371/journal.pcbi.1012905", use_container_width=True)
+        c3.link_button("Precily (Nat. Commun. 2022)", "https://doi.org/10.1038/s41467-022-33291-z", use_container_width=True)
+        c4.link_button("Wang et al. (BMC Med. Gen. 2019)", "https://doi.org/10.1186/s12920-018-0449-4", use_container_width=True)
