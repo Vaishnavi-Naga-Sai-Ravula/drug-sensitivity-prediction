@@ -68,7 +68,7 @@ All headline metrics are computed **strictly on unseen test / out-of-fold data o
   5. `Explainability` — Exact 5-Group SHAP, Gradient SHAP, DeepCCDS Integrated Gradients, IG-vs-SHAP audit, and 3D pathway networks.
   6. `History` — Persistent multi-user SQLite WAL history (`app_data/biovyra_studio.db`, auto-created on startup) with PBKDF2-HMAC-SHA256 passkey auth (`Member Access`, `Register Lab Profile`, and instant `Explore as Guest`).
   7. `Methods & deploy` — Executable 5-paper workflows (Precily ssGSEA, PASO G-test, 4-Method Wang+PASO Pathway Scoring, live Sanger metadata) + FastAPI/Docker deployment notes.
-- **Production REST API (`api.py`) & Docker Support (`Dockerfile`):** `/health/live`, `/health/ready`, `/v1/predict`, `/v1/model-card`, and **122 passing automated tests**.
+- **Production REST API (`api.py`) & Docker Support (`Dockerfile`):** `/health/live`, `/health/ready`, `/v1/intended-use`, `/v1/predict`, `/v1/model-card`, **123 passing automated tests**, and a verified **128,317-pair catalog routing audit** (`0` errors).
 
 ---
 
@@ -88,16 +88,29 @@ Optional FastAPI service:
 uvicorn api:app --host 0.0.0.0 --port 8000
 ```
 
-Run the full automated verification suite (`122` tests):
+Run the full automated verification suite (`123` tests):
 ```powershell
 python -m unittest discover -s tests -q
 ```
 
+Reproduce all six journal-validation tasks (per-drug mean baseline, FastAPI exact equivalence `4.77×10⁻⁷`, Q25–Q75 confusion matrices with specificity & balanced accuracy, `T = 10/30/50/100` MC Dropout sweep, functional test matrix & CPU latencies, and 6 held-out case studies):
+```powershell
+python scripts/run_paper_validation_suite.py
+```
+
+Regenerate the complete IEEE two-column manuscript (`docs/Biovyra_IEEE_Research_Paper.docx`, 10 tables, 8 empirical 300-DPI figures):
+```powershell
+python scripts/generate_ieee_paper.py
+```
+
 ---
 
-## Repository Data Packaging & Raw Source Archives
+## Repository Data Packaging, Paper Artifacts & Raw Source Archives
 
-All processed datasets, trained serving checkpoints, biological bundles, and verified `v8` predictions required to run **100% of Biovyra, the API, all 121 tests, and Colab training notebooks** are included directly in this repository:
+All processed datasets, trained serving checkpoints, biological bundles, paper validation evidence, and verified `v8` predictions required to run **100% of Biovyra, the API, all 123 tests, the 6-task validation audit, and Colab training notebooks** are included directly in this repository:
+- `docs/Biovyra_IEEE_Research_Paper.docx` & `docs/paper_figures/fig1..fig8.png` — Complete IEEE manuscript & 8 empirical 300-DPI figures.
+- `docs/papers/PathDSP_Base_Paper_Tang_Gottlieb_2021.pdf` — Open-access (CC BY 4.0) PathDSP base research paper.
+- `scripts/run_paper_validation_suite.py` & `outputs/reviewer_validation_audit.json` — Reproducible 6-task empirical validation audit (regression CIs, per-drug baseline, Q25–Q75 specificity & balanced accuracy, `T = 10/30/50/100` MC sweep, API/PDF parity & latency, 6 held-out case studies).
 - `app_data/pathdsp_core.zip` (`5.25 MB`) — All 12 aligned GDSC & CCLE response + feature matrices (`48,334` pairs).
 - `app_data/pathdsp_v7_bio_bundle.zip` (`17.50 MB`) — Enriched 4-paper biological features (DepMap CRISPR, Rebuilt-196 RNA-seq, cancer lineage, drug–gene evidence).
 - `artifacts/` (`model.pt`, `ccle_adapted/model.pt`, manifests & metadata).
