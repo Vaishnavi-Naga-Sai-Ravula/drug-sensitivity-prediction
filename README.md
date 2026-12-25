@@ -98,7 +98,7 @@ Reproduce all six journal-validation tasks (per-drug mean baseline, FastAPI exac
 python scripts/run_paper_validation_suite.py
 ```
 
-Regenerate the complete IEEE two-column manuscript (`docs/Biovyra_IEEE_Research_Paper.docx`, 10 tables, 8 empirical 300-DPI figures):
+Regenerate the complete IEEE two-column manuscript (`docs/Biovyra_IEEE_Research_Paper.docx`, 10 tables, 9 empirical 300-DPI figures including live cloud UI evidence):
 ```powershell
 python scripts/generate_ieee_paper.py
 ```
@@ -107,10 +107,11 @@ python scripts/generate_ieee_paper.py
 
 ## Repository Data Packaging, Paper Artifacts & Raw Source Archives
 
-All processed datasets, trained serving checkpoints, biological bundles, paper validation evidence, and verified `v8` predictions required to run **100% of Biovyra, the API, all 123 tests, the 6-task validation audit, and Colab training notebooks** are included directly in this repository:
-- `docs/Biovyra_IEEE_Research_Paper.docx` & `docs/paper_figures/fig1..fig8.png` — Complete IEEE manuscript & 8 empirical 300-DPI figures.
+All processed datasets, trained serving checkpoints, biological bundles, paper validation evidence, supplementary UI/PDF/API artifacts, and verified `v8` predictions required to run **100% of Biovyra, the API, all 123 tests, the 6-task + drug-blind validation audit, and Colab training notebooks** are included directly in this repository:
+- `docs/Biovyra_IEEE_Research_Paper.docx` & `docs/paper_figures/fig1..fig9.png` — Complete IEEE manuscript & 9 empirical 300-DPI figures.
+- `docs/supplementary_evidence/` — Task 4 evidence pack: live `https://biovyra.streamlit.app` UI screenshots (`ui_01..ui_03.jpg`), real exported PDF reports (`BIOVYRA_Sample_Report_Afatinib_SIDM00003.pdf`, `BIOVYRA_HeldOut_Report_Bortezomib_SIDM00406.pdf`), and real FastAPI `/v1/predict` & `/v1/model-card` JSON payloads.
 - `docs/papers/PathDSP_Base_Paper_Tang_Gottlieb_2021.pdf` — Open-access (CC BY 4.0) PathDSP base research paper.
-- `scripts/run_paper_validation_suite.py` & `outputs/reviewer_validation_audit.json` — Reproducible 6-task empirical validation audit (regression CIs, per-drug baseline, Q25–Q75 specificity & balanced accuracy, `T = 10/30/50/100` MC sweep, API/PDF parity & latency, 6 held-out case studies).
+- `scripts/run_paper_validation_suite.py`, `scripts/run_drug_blind_and_evidence_pack.py`, & `outputs/reviewer_validation_audit.json` — Reproducible empirical validation audit (regression CIs, per-drug baseline, drug-blind 29-unseen-drug split, Q25–Q75 specificity & balanced accuracy, `T = 10/30/50/100` MC sweep, API/PDF parity & latency, 6 held-out case studies).
 - `app_data/pathdsp_core.zip` (`5.25 MB`) — All 12 aligned GDSC & CCLE response + feature matrices (`48,334` pairs).
 - `app_data/pathdsp_v7_bio_bundle.zip` (`17.50 MB`) — Enriched 4-paper biological features (DepMap CRISPR, Rebuilt-196 RNA-seq, cancer lineage, drug–gene evidence).
 - `artifacts/` (`model.pt`, `ccle_adapted/model.pt`, manifests & metadata).

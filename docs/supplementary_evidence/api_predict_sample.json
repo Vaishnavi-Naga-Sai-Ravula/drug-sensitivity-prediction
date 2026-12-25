@@ -1,0 +1,221 @@
+{
+  "gdsc_request": {
+    "dataset": "GDSC",
+    "pairs": [
+      {
+        "drug": "Bortezomib",
+        "cell": "SIDM00406"
+      }
+    ]
+  },
+  "gdsc_response": {
+    "dataset": "GDSC",
+    "model_version": "d8c46e8341ea56a7",
+    "model_versions": {
+      "GDSC": "d8c46e8341ea56a7"
+    },
+    "results": [
+      {
+        "model_route": "GDSC",
+        "drug": "Bortezomib",
+        "cell": "SIDM00406",
+        "predicted_neglog10_ic50": 2.7271158695220947,
+        "predicted_ic50_uM_assuming_source_unit": 0.0018744943663477898,
+        "observed_neglog10_ic50": 2.7280724691186227,
+        "observed_response_source": "GDSC",
+        "absolute_log_error": 0.0009565995965279406,
+        "model_split": "holdout",
+        "drug_feature_source": "GDSC",
+        "cell_feature_source": "GDSC",
+        "cross_source_features": false,
+        "observed_response_status": "measured in a supplied response matrix",
+        "concentration_fold_error": 1.0022050795908553,
+        "predicted_reference_quartile": "Lower quartile \u00b7 relative sensitivity direction",
+        "observed_reference_quartile": "Lower quartile \u00b7 relative sensitivity direction",
+        "reference_q25_log10_ic50": -2.401004135608673,
+        "reference_q75_log10_ic50": -1.9150424599647522,
+        "reference_q25_zscore": -0.7092020768715105,
+        "reference_q75_zscore": 0.46549175344245364,
+        "reference_q25_ic50_uM_assuming_source_unit": 0.003971877671948219,
+        "reference_q75_ic50_uM_assuming_source_unit": 0.012160671027726203,
+        "reference_q25_neglog10_ic50": 1.9150424599647522,
+        "reference_q75_neglog10_ic50": 2.401004135608673,
+        "quartile_scale_basis": "Classification uses same-drug Z of log10(IC50) when available; otherwise log10(IC50). Negative-log quantiles reverse order. IC50 cutoffs are back-transformed log quantiles, not separately interpolated raw-concentration quantiles.",
+        "quartile_interpretation": "Same-drug fitting rows only; log10(IC50) linear quantiles. Descriptive relative groups, not validated sensitive/intermediate/resistant clinical classes. Ties can prevent 25/50/25 proportions.",
+        "relative_direction_agreement": "Same relative direction; this does not establish accurate magnitude or clinical response.",
+        "ic50_zscore_reference_source": "GDSC fitting measurements; population SD (ddof=0)",
+        "predicted_ic50_zscore": -1.4974976586444673,
+        "observed_ic50_zscore": -1.4998100048652536,
+        "predicted_neglog10_ic50_zscore": 1.4974976586444673,
+        "observed_neglog10_ic50_zscore": 1.4998100048652536,
+        "predicted_sensitivity_position": "Below same-drug training mean; sensitivity direction",
+        "observed_sensitivity_position": "Below same-drug training mean; sensitivity direction",
+        "ic50_zscore_reference_fit_pairs": 214,
+        "ic50_zscore_reference_mean_log10": -2.1076127677877374,
+        "ic50_zscore_reference_sd_log10": 0.4136922005575158,
+        "cell_line_name": "SU-DHL-5",
+        "cancer_lineage": "Lymphoid",
+        "cancer_type": "Mature B-Cell Neoplasms",
+        "cancer_subtype": "Diffuse Large B-Cell Lymphoma, NOS",
+        "oncotree_code": "DLBCLNOS",
+        "annotation_status": "Exact supplied identifier match",
+        "annotation_source": "Supplied DepMap Model.csv; SangerModelID",
+        "research_use_category": "GDSC research estimate",
+        "distribution_warning": false,
+        "applicability_flags": "No additional heuristic flag; individual accuracy is not established",
+        "patient_treatment_supported": false,
+        "prediction_origin": "Biologically informed statistical model estimate from chemistry and precomputed pathway/omics features; not an experimental measurement.",
+        "measurement_evidence": "Exact drug\u2013cell assay response present in supplied data; development/evaluation scope must still be checked.",
+        "biological_crosscheck_status": "Supporting drug-associated-gene/CRISPR overlap; not a validation of the drug prediction.",
+        "biological_crosscheck_genes": 80,
+        "biological_validation_status": "Not established: target annotations and CRISPR scores do not confirm this drug response or mechanism.",
+        "biological_crosscheck_limit": "Gene knockout is not drug inhibition. These scores do not validate predicted IC50, drug efficacy or patient benefit.",
+        "crispr_model_id": "ACH-000660",
+        "evidence": {
+          "research_use_category": "GDSC research estimate",
+          "distribution_warning": false,
+          "applicability_flags": "No additional heuristic flag; individual accuracy is not established",
+          "patient_treatment_supported": false,
+          "dataset": "GDSC",
+          "drug": "Bortezomib",
+          "cell": "SIDM00406",
+          "model_split": "holdout",
+          "model_family": "GDSC deployment FNN",
+          "drug_feature_source": "GDSC",
+          "cell_feature_source": "GDSC",
+          "observed_response_source": "GDSC",
+          "model_sha256": "d8c46e8341ea56a78f23f05191c78491d489592d3a91bda42642045fa2287cf3",
+          "data_archive_sha256": "4446efe2966a92089684f9b423d1c2cde7c99f3a2fe04d860682af0ac40b2129",
+          "target_definition": "Supplied \u2212log10(IC50); source unit requires assay verification",
+          "concentration_unit_status": "\u03bcM conversion conditional; original assay metadata not bundled",
+          "validation_scope": "Historical GDSC pair holdout reused during development; independent final certification is not available",
+          "cross_source_identity_limit": "Existing joint candidate split has known cross-source biological-cell overlap (6 CCLE test cells and 3 GDSC test cells mapped to other-source train/validation); 16 CCLE test identities unresolved. See outputs/readiness_identity/summary.json. This limits globally unseen-cell claims; does not alter source-specific split labels.",
+          "applicability": "repository feature catalogue; individual accuracy not guaranteed",
+          "prediction_interval_status": "Unavailable for serving checkpoint: no untouched independent calibration set",
+          "patient_health_status": "Unavailable: cell-line data contain no patient records",
+          "clinical_use_status": "Research only; not validated for diagnosis, drug selection, dose or duration",
+          "pathway_evidence": "Numeric enrichment and SHAP associations; no verified drug-to-pathway prescription map",
+          "ranking_scope": "Within-dataset cell-line research comparison; no toxicity or exposure adjustment"
+        }
+      }
+    ],
+    "warnings": [
+      "Research-use model; predictions are not clinical recommendations."
+    ]
+  },
+  "ccle_request": {
+    "dataset": "CCLE",
+    "pairs": [
+      {
+        "drug": "17-AAG",
+        "cell": "ACH-000001"
+      }
+    ]
+  },
+  "ccle_response": {
+    "dataset": "CCLE",
+    "model_version": "e6db541207a38660",
+    "model_versions": {
+      "CCLE": "e6db541207a38660"
+    },
+    "results": [
+      {
+        "model_route": "CCLE",
+        "drug": "17-AAG",
+        "cell": "ACH-000001",
+        "predicted_neglog10_ic50": 0.9355616569519043,
+        "predicted_ic50_uM_assuming_source_unit": 0.11599475145339966,
+        "observed_neglog10_ic50": 0.609185198537193,
+        "observed_response_source": "CCLE",
+        "absolute_log_error": 0.3263764584147113,
+        "model_split": "CCLE held-out test cell line; not used for candidate fitting",
+        "drug_feature_source": "CCLE",
+        "cell_feature_source": "CCLE",
+        "cross_source_features": false,
+        "observed_response_status": "measured in a supplied response matrix",
+        "concentration_fold_error": 2.120198185094831,
+        "predicted_reference_quartile": "Middle reference range \u00b7 Q25\u2013Q75",
+        "observed_reference_quartile": "Middle reference range \u00b7 Q25\u2013Q75",
+        "reference_q25_log10_ic50": -1.2096473503186373,
+        "reference_q75_log10_ic50": -0.4616707278687607,
+        "reference_q25_zscore": -0.6706148483162238,
+        "reference_q75_zscore": 0.5115630706954847,
+        "reference_q25_ic50_uM_assuming_source_unit": 0.061709588397259936,
+        "reference_q75_ic50_uM_assuming_source_unit": 0.3454055186405473,
+        "reference_q25_neglog10_ic50": 0.4616707278687607,
+        "reference_q75_neglog10_ic50": 1.2096473503186373,
+        "quartile_scale_basis": "Classification uses same-drug Z of log10(IC50) when available; otherwise log10(IC50). Negative-log quantiles reverse order. IC50 cutoffs are back-transformed log quantiles, not separately interpolated raw-concentration quantiles.",
+        "quartile_interpretation": "Same-drug fitting rows only; log10(IC50) linear quantiles. Descriptive relative groups, not validated sensitive/intermediate/resistant clinical classes. Ties can prevent 25/50/25 proportions.",
+        "relative_direction_agreement": "Disagreement: model estimate and measurement lie on opposite sides of the same-drug reference mean. Neither sign establishes clinical sensitivity or resistance.",
+        "ic50_zscore_reference_source": "CCLE candidate training-cell measurements; population SD (ddof=0)",
+        "predicted_ic50_zscore": -0.23742209216577495,
+        "observed_ic50_zscore": 0.27841627877070485,
+        "predicted_neglog10_ic50_zscore": 0.23742209216577495,
+        "observed_neglog10_ic50_zscore": -0.27841627877070485,
+        "predicted_sensitivity_position": "Below same-drug training mean; sensitivity direction",
+        "observed_sensitivity_position": "Above same-drug training mean; resistance direction",
+        "ic50_zscore_reference_fit_pairs": 334,
+        "ic50_zscore_reference_mean_log10": -0.7853421580615847,
+        "ic50_zscore_reference_sd_log10": 0.6327107032037778,
+        "cell_line_name": "NIH:OVCAR-3",
+        "cancer_lineage": "Ovary/Fallopian Tube",
+        "cancer_type": "Ovarian Epithelial Tumor",
+        "cancer_subtype": "High-Grade Serous Ovarian Cancer",
+        "oncotree_code": "HGSOC",
+        "annotation_status": "Exact supplied identifier match",
+        "annotation_source": "Supplied DepMap Model.csv; ModelID",
+        "research_use_category": "CCLE adaptation research estimate",
+        "distribution_warning": false,
+        "applicability_flags": "No additional heuristic flag; individual accuracy is not established",
+        "patient_treatment_supported": false,
+        "prediction_origin": "Biologically informed statistical model estimate from chemistry and precomputed pathway/omics features; not an experimental measurement.",
+        "measurement_evidence": "Exact drug\u2013cell assay response present in supplied data; development/evaluation scope must still be checked.",
+        "biological_crosscheck_status": "Supporting drug-associated-gene/CRISPR overlap; not a validation of the drug prediction.",
+        "biological_crosscheck_genes": 4,
+        "biological_validation_status": "Not established: target annotations and CRISPR scores do not confirm this drug response or mechanism.",
+        "biological_crosscheck_limit": "Gene knockout is not drug inhibition. These scores do not validate predicted IC50, drug efficacy or patient benefit.",
+        "crispr_model_id": "ACH-000001",
+        "evidence": {
+          "research_use_category": "CCLE adaptation research estimate",
+          "distribution_warning": false,
+          "applicability_flags": "No additional heuristic flag; individual accuracy is not established",
+          "patient_treatment_supported": false,
+          "dataset": "CCLE",
+          "drug": "17-AAG",
+          "cell": "ACH-000001",
+          "model_split": "CCLE held-out test cell line; not used for candidate fitting",
+          "model_family": "Joint GDSC+CCLE candidate FNN",
+          "drug_feature_source": "CCLE",
+          "cell_feature_source": "CCLE",
+          "observed_response_source": "CCLE",
+          "model_sha256": "e6db541207a38660e6368e696ab6e6186e4a4bd4567becd870108f0d04249d29",
+          "data_archive_sha256": "4446efe2966a92089684f9b423d1c2cde7c99f3a2fe04d860682af0ac40b2129",
+          "target_definition": "Supplied \u2212log10(IC50); source unit requires assay verification",
+          "concentration_unit_status": "\u03bcM conversion conditional; original assay metadata not bundled",
+          "validation_scope": "Joint GDSC+CCLE candidate; CCLE score is a held-out-cell-line evaluation using training responses from other CCLE cell lines",
+          "cross_source_identity_limit": "Existing joint candidate split has known cross-source biological-cell overlap (6 CCLE test cells and 3 GDSC test cells mapped to other-source train/validation); 16 CCLE test identities unresolved. See outputs/readiness_identity/summary.json. This limits globally unseen-cell claims; does not alter source-specific split labels.",
+          "applicability": "CCLE source-calibrated research estimate; individual accuracy is not guaranteed",
+          "prediction_interval_status": "Unavailable for serving checkpoint: no untouched independent calibration set",
+          "patient_health_status": "Unavailable: cell-line data contain no patient records",
+          "clinical_use_status": "Research only; not validated for diagnosis, drug selection, dose or duration",
+          "pathway_evidence": "Numeric enrichment and SHAP associations; no verified drug-to-pathway prescription map",
+          "ranking_scope": "Within-dataset cell-line research comparison; no toxicity or exposure adjustment"
+        }
+      }
+    ],
+    "warnings": [
+      "Research-use model; predictions are not clinical recommendations.",
+      "CCLE candidate results are within-source, held-out-cell-line research estimates; CCLE responses from other cell lines were used during training, so this is not independent GDSC-only transfer validation."
+    ]
+  },
+  "invalid_drug_request": {
+    "dataset": "GDSC",
+    "pairs": [
+      {
+        "drug": "NONEXISTENT_DRUG",
+        "cell": "SIDM00003"
+      }
+    ]
+  },
+  "invalid_drug_status": 422
+}

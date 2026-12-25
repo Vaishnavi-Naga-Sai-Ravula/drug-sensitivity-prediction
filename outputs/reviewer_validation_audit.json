@@ -467,5 +467,20 @@
     "split": "holdout",
     "observed": -2.495576826882054,
     "v8_oof": -3.10973
+  },
+  "task7_drug_blind_generalization": {
+    "split_mode": "drug_blind_grouped_80_20",
+    "seed": 42,
+    "unseen_drugs_count": 29,
+    "train_drugs_count": 115,
+    "drug_overlap_count": 0,
+    "test_pairs": 6923,
+    "mae": 0.9036067257573376,
+    "mse": 1.6627332529937766,
+    "rmse": 1.2894701442816645,
+    "r2": 0.059601656093332456,
+    "pcc": 0.3600206329400503,
+    "spearman": 0.45238925724583773,
+    "classification_status": "Unavailable by design for unseen drugs (no training-only Q25/Q75 reference distribution; thresholds are never derived from test data)."
   }
 }

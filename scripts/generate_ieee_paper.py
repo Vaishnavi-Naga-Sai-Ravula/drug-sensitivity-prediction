@@ -485,6 +485,94 @@ def make_fig8_parity_and_mc_sweep(out_path: Path) -> None:
     plt.close(fig)
 
 
+def make_fig9_live_platform_evidence(out_path: Path) -> None:
+    """4-panel Task 4 live platform evidence: real web UI screenshots + held-out SHAP + 144-drug screening."""
+    import sys
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from PIL import Image
+    from pathdsp.data import build_dataset
+    from pathdsp.explain import exact_group_shap
+    from pathdsp.inference import infer_features
+    from pathdsp.model import load_model_bundle
+    from pathdsp.screening_ui import screen_cell_line_drugs
+
+    _set_ieee_rc()
+    fig = plt.figure(figsize=(7.6, 4.35))
+    gs = fig.add_gridspec(2, 2, height_ratios=[0.56, 1.0], hspace=0.30, wspace=0.34)
+
+    supp = ROOT / "docs" / "supplementary_evidence"
+
+    # (a) Real live web screenshot: GDSC v8 Champion + Q25/Q75 gauges (cropped cleanly)
+    ax_a = fig.add_subplot(gs[0, 0])
+    img_a = Image.open(supp / "ui_01_gdsc_v8_champion_gauges.jpg")
+    w_a, h_a = img_a.size
+    crop_a = img_a.crop((0, int(h_a * 0.11), w_a, int(h_a * 0.56)))
+    ax_a.imshow(crop_a)
+    ax_a.axis("off")
+    ax_a.set_title("(a) Live Cloud UI: BIOVYRA v8 Card & Gauges", fontsize=8.0, fontweight="bold", pad=4)
+
+    # (b) Real live web screenshot: CCLE Unseen Cell (17-AAG x ACH-000001) Joint Champion (cropped cleanly)
+    ax_b = fig.add_subplot(gs[0, 1])
+    img_b = Image.open(supp / "ui_02_ccle_unseen_joint_champion_gauges.jpg")
+    w_b, h_b = img_b.size
+    crop_b = img_b.crop((0, int(h_b * 0.17), w_b, int(h_b * 0.61)))
+    ax_b.imshow(crop_b)
+    ax_b.axis("off")
+    ax_b.set_title("(b) Live Cloud UI: CCLE Unseen-Cell Champion", fontsize=8.0, fontweight="bold", pad=4)
+
+    # (c) Real Exact 5-Group SHAP on held-out Sensitive pair (Bortezomib x SIDM00406)
+    ax_c = fig.add_subplot(gs[1, 0])
+    gdsc_b = build_dataset("GDSC")
+    mdl, mta = load_model_bundle(ROOT / "artifacts")
+    rx = gdsc_b.pair_features("Bortezomib", "SIDM00406").reshape(1, -1)
+    _, xs, _ = infer_features(rx, mdl, mta)
+    gv = exact_group_shap(mdl, xs[0], mta["feature_groups"])
+    items = sorted(gv.items(), key=lambda kv: abs(kv[1]), reverse=True)
+    g_names = [k for k, _ in items]
+    g_vals = [float(v) for _, v in items]
+    g_cols = ["#0f766e" if v >= 0 else "#dc2626" for v in g_vals]
+    y_pos = np.arange(len(g_names))
+    bars = ax_c.barh(y_pos, g_vals, color=g_cols, edgecolor="#0f172a", linewidth=0.55, height=0.58)
+    ax_c.axvline(0.0, color="#334155", linewidth=0.8)
+    ax_c.set_yticks(y_pos)
+    ax_c.set_yticklabels(g_names, fontsize=7.2)
+    ax_c.invert_yaxis()
+    lim = max(abs(min(g_vals)), abs(max(g_vals))) * 1.28
+    ax_c.set_xlim(-lim * 0.45, lim)
+    for b, v in zip(bars, g_vals):
+        ha = "left" if v >= 0 else "right"
+        off = 0.04 if v >= 0 else -0.04
+        ax_c.text(v + off, b.get_y() + b.get_height() / 2, f"{v:+.3f}", va="center", ha=ha, fontsize=6.7, fontweight="bold")
+    ax_c.set_xlabel("Exact 5-Group SHAP Contribution (−log₁₀ IC50)", fontsize=7.4)
+    ax_c.set_title("(c) Exact SHAP (Bortezomib × SIDM00406)", fontsize=8.0, fontweight="bold")
+    ax_c.grid(axis="x", linestyle=":", alpha=0.4)
+
+    # (d) Real 144-Drug Wet-Lab Screening Rank Curve on SIDM00003 (M14 Melanoma)
+    ax_d = fig.add_subplot(gs[1, 1])
+    _, screen_df, _ = screen_cell_line_drugs("SIDM00003", "GDSC")
+    ranks = np.arange(1, len(screen_df) + 1)
+    preds_s = screen_df["predicted_neglog10_ic50"].to_numpy(dtype=float)
+    ax_d.plot(ranks, preds_s, color="#0f766e", linewidth=1.7, label="Predicted −log₁₀(IC50)")
+    ax_d.fill_between(ranks[:15], preds_s[:15], preds_s.min(), color="#0f766e", alpha=0.16, label="Top-15 Priority Candidates")
+    top1 = screen_df.iloc[0]
+    ax_d.scatter([1], [preds_s[0]], color="#b91c1c", s=26, zorder=5)
+    ax_d.annotate(
+        f"#1 {top1['drug']} ({preds_s[0]:+.2f})",
+        xy=(1, preds_s[0]), xytext=(26, preds_s[0] - 0.15),
+        arrowprops=dict(arrowstyle="->", color="#b91c1c", lw=0.8),
+        fontsize=6.8, fontweight="bold", color="#b91c1c",
+    )
+    ax_d.set_xlabel("Compound Rank (144 GDSC Drugs on SIDM00003)", fontsize=7.4)
+    ax_d.set_ylabel("Predicted −log₁₀(IC50)", fontsize=7.4)
+    ax_d.set_title("(d) 144-Drug Wet-Lab Screening (M14)", fontsize=8.0, fontweight="bold")
+    ax_d.legend(loc="lower left", fontsize=6.5, frameon=True, facecolor="white")
+    ax_d.grid(True, linestyle=":", alpha=0.4)
+
+    fig.savefig(out_path, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+
+
 # ---------------------------------------------------------------------------
 # Pure-Stdlib IEEE Two-Column OpenXML (.docx) Builder (IDENTRA Full-Width + 2-Col)
 # ---------------------------------------------------------------------------
@@ -853,6 +941,7 @@ def build_paper() -> None:
     f6 = FIG_DIR / "fig6_progression_and_confusion.png"
     f7 = FIG_DIR / "fig7_noisefloor_and_ccle.png"
     f8 = FIG_DIR / "fig8_parity_and_mc_sweep.png"
+    f9 = FIG_DIR / "fig9_live_platform_evidence.png"
 
     make_fig1_architecture(f1)
     make_fig2_q25_q75(f2)
@@ -862,6 +951,7 @@ def build_paper() -> None:
     make_fig6_progression_and_cm(f6)
     make_fig7_noisefloor_and_ccle(f7)
     make_fig8_parity_and_mc_sweep(f8)
+    make_fig9_live_platform_evidence(f9)
 
     doc = IeeeDocxBuilder()
 
@@ -1143,7 +1233,8 @@ def build_paper() -> None:
             ["BIOVYRA v5 Ensemble", "GDSC 10-Fold CV (+ BiAxial + GP-ARD)", "37,732", "0.2580", "0.12264", "0.3502", "0.9154", "0.9568", "0.9356"],
             ["BIOVYRA v7 Fusion", "GDSC 5×10-Fold CV (50 Folds, 5 Papers)", "37,732", "0.2521", "0.11717", "0.3423", "0.9191", "0.9587", "0.9384"],
             ["BIOVYRA v8 Champion", "GDSC 5×10-Fold CV (+ Aux9 + Matérn)", "37,732", "0.2515", "0.11645", "0.3412", "0.9196", "0.9590", "0.9385"],
-            ["Grouped GDSC FNN", "Strict Unseen-Cell Split (GDSC Cells)", "7,637", "0.4560", "0.36463", "0.6038", "0.7437", "0.8634", "0.8032"],
+            ["Grouped GDSC FNN (Cell-Blind)", "Strict Unseen-Cell Split (GDSC Cells)", "7,637", "0.4560", "0.36463", "0.6038", "0.7437", "0.8634", "0.8032"],
+            ["Grouped GDSC FNN (Drug-Blind)", "Strict Unseen-Drug Split (29 Drugs)", "6,923", "0.9036", "1.66281", "1.2895", "0.0596", "0.3600", "0.4524"],
             ["GDSC FNN → CCLE", "Strict Zero-Shot Transfer (0 CCLE)", "10,602", "0.8862", "1.17696", "1.0849", "−0.5235", "0.5835", "0.4341"],
             ["Joint GDSC+CCLE FNN", "Strict Unseen-Cell Split (96 CCLE)", "2,134", "0.2647", "0.18973", "0.4356", "0.7318", "0.8598", "0.6775"],
         ],
@@ -1270,7 +1361,7 @@ def build_paper() -> None:
         "TABLE VIII. END-TO-END SOFTWARE FUNCTIONAL VALIDATION MATRIX & MEASURED CPU LATENCIES",
         ["Validation Scenario / Benchmark", "Expected Behavior", "Observed Outcome (Verified)", "Status"],
         [
-            ["Valid GDSC + API/Backend/PDF Parity", "HTTP 200; Δ<10⁻⁶; valid PDF", "HTTP 200; |API−BE|=0.00; PDF 53,206 B", "PASS"],
+            ["Valid GDSC + API/Backend/PDF Parity", "HTTP 200; Δ<10⁻⁶; valid PDF", "HTTP 200; |API−BE|=0.00; PDF 53,235 B", "PASS"],
             ["50-Pair Held-Out API Equivalence", "Exact float32 parity", "max |API − Backend| = 4.77×10⁻⁷", "PASS"],
             ["Valid CCLE & Cross-Source Routing", "HTTP 200; provenance flagged", "17-AAG×ACH-000001 pred=0.9356; cross flagged", "PASS"],
             ["Unknown Drug / Unknown Cell ID", "HTTP 422 rejected cleanly", "HTTP 422 with descriptive error message", "PASS"],
@@ -1281,9 +1372,16 @@ def build_paper() -> None:
             ["Full /v1/predict API Round-Trip", "Full evidence JSON payload", "Mean 290.7 ms · Med 287.5 ms · p95 335.0 ms (n=50)", "PASS"],
             ["Full 144-Drug Wet-Lab Screening", "Batch screen + DGIdb sort", "Mean 2.00 s · Med 2.72 s · p95 2.79 s (n=5 cells)", "PASS"],
         ],
-        note="Executed on Windows 11 Intel x64 CPU (Python 3.13.7, PyTorch 2.14.1+cpu, FastAPI 0.162.0) and verified with Linux LF manifest-parity tests for Streamlit Community Cloud.",
+        note="Executed on Windows 11 Intel x64 CPU (Python 3.13.7, PyTorch 2.14.1+cpu, FastAPI 0.162.0) and verified with Linux LF manifest-parity tests for Streamlit Cloud. Sample exported PDFs, API JSON payloads, and live UI screenshots are archived in docs/supplementary_evidence/ (Fig. 9).",
         font_half_pt=13,
         col_widths_twips=[2640, 2100, 4800, 900],
+        full_width=True,
+    )
+
+    doc.add_figure(
+        f9,
+        "Fig. 9. Live BIOVYRA platform evidence (Task 4): (a) Deployed cloud UI showing the BIOVYRA v8 Champion panel and paired IC50/Q25–Q75 gauges; (b) Live CCLE unseen-cell Joint Champion prediction (17-AAG × ACH-000001); (c) Real exact 5-group SHAP decomposition on held-out pair Bortezomib × SIDM00406; (d) Real-time 144-drug wet-lab screening curve on melanoma line SIDM00003.",
+        width_inches=6.8,
         full_width=True,
     )
 
@@ -1309,7 +1407,7 @@ def build_paper() -> None:
         lead_bold="COMPARISON PROTOCOL FOR FINAL VALIDATION. ",
     )
     doc.add_p(
-        "Because random pair splits share drugs and cell lines across folds, we also report strict grouped evaluations: grouped unseen-cell GDSC testing (7,637 unseen-cell pairs: MAE 0.4560, RMSE 0.6038, R² 0.7437, PCC 0.8634—aligned with PathDSP's published LOCO RMSE 0.59 ± 0.17 [1]) and strict unseen-cell CCLE testing (96 completely unseen cell lines, 2,134 pairs: MAE 0.2647, RMSE 0.4356, R² 0.7318, PCC 0.8598). We also disclose cross-source identity audit findings explicitly: six CCLE test cells and three GDSC test cells map biologically across study identifiers, while 16 CCLE test identities remain unresolved, so globally unseen-cell transfer is not overstated. Pair-level and cell-blind metrics remain strictly separated.",
+        "Because random pair splits share drugs and cell lines across folds, we report all three stricter generalization regimes separately (Table IV): (1) cell-line-blind GDSC testing (7,637 unseen-cell pairs: MAE 0.4560, RMSE 0.6038, R² 0.7437, PCC 0.8634—aligned with PathDSP's published LOCO RMSE 0.59 ± 0.17 [1]); (2) drug-blind GDSC testing across 29 completely unseen drugs (6,923 pairs, zero drug overlap: MAE 0.9036, RMSE 1.2895, R² 0.0596, PCC 0.3600, Spearman ρ 0.4524—consistent with PathDSP's published LODO RMSE 0.98 ± 0.62 [1] and confirming why Q25/Q75 classification is intentionally withheld for unseen drugs lacking training references); and (3) strict unseen-cell CCLE testing (96 CCLE cell lines, 2,134 pairs: MAE 0.2647, RMSE 0.4356, R² 0.7318, PCC 0.8598). We also disclose cross-source identity audit findings explicitly: six CCLE test cells and three GDSC test cells map biologically across study identifiers, while 16 CCLE test identities remain unresolved, so globally unseen-cell transfer is never overstated.",
         lead_bold="GENERALIZATION AND LEAKAGE. ",
     )
     doc.add_p(
@@ -1417,7 +1515,7 @@ def build_paper() -> None:
         indent=False,
     )
     doc.add_p(
-        "All source code, evaluation and validation scripts (including scripts/run_paper_validation_suite.py and outputs/reviewer_validation_audit.json), serving checkpoints, SHA-256 verification manifests, and the deployed web application are openly accessible under public research licenses [25]. Raw GDSC, CCLE, DepMap 20Q1, MSigDB, and STRING resources remain subject to their respective upstream open-access licenses.",
+        "All source code, evaluation and validation scripts (scripts/run_paper_validation_suite.py, scripts/run_drug_blind_and_evidence_pack.py, and outputs/reviewer_validation_audit.json), supplementary UI screenshots, sample exported PDF reports, and live API JSON payloads (docs/supplementary_evidence/), serving checkpoints, SHA-256 manifests, and the deployed web application are openly accessible under public research licenses [25]. Raw GDSC, CCLE, DepMap 20Q1, MSigDB, and STRING resources remain subject to their respective upstream open-access licenses.",
         lead_bold="DATA AND CODE AVAILABILITY. ",
         indent=False,
     )
