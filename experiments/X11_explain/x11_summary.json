@@ -1,0 +1,17 @@
+{
+  "n_stratified_heldout_pairs": 200,
+  "ig_steps": 32,
+  "ig_completeness_mean_abs_err": 0.006781034764107527,
+  "ig_completeness_max_abs_err": 0.051186973156518434,
+  "baseline_stability_zero_vs_median": {
+    "spearman_median": 0.384270954268052,
+    "spearman_mean": 0.3886411608064267,
+    "top20_jaccard_mean": 0.5079419213204721
+  },
+  "baseline_stability_zero_vs_random_avg": {
+    "spearman_median": 0.9281727444917643,
+    "spearman_mean": 0.9253072050472844,
+    "top20_jaccard_mean": 0.7670785736003127
+  },
+  "elapsed_seconds": 4.5
+}

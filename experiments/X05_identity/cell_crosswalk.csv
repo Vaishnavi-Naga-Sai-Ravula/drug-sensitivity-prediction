@@ -1,0 +1,798 @@
+source,source_cell_id,canonical_bio_id,cell_line_name,cancer_lineage,cancer_type,mapping_method
+GDSC,SIDM00145,ACH-001127,MOLT-4,Lymphoid,T-Lymphoblastic Leukemia/Lymphoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00414,ACH-000545,VM-CUB1,Bladder/Urinary Tract,Bladder Urothelial Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00417,ACH-000626,U266B1,Lymphoid,Mature B-Cell Neoplasms,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00328,ACH-000605,TE-6,Esophagus/Stomach,Esophageal Squamous Cell Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01198,ACH-000567,ST486,Lymphoid,Mature B-Cell Neoplasms,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00054,SIDM00054,Unavailable,Unavailable,Unavailable,Unresolved_source_id
+GDSC,SIDM01114,ACH-001383,PWR-1E,Prostate,Non-Cancerous,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00199,ACH-002099,CS1,Bone,Chondrosarcoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00242,ACH-002067,NOS-1,Bone,Osteosarcoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00374,ACH-002062,SLVL,Lymphoid,Mature B-Cell Neoplasms,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00320,ACH-001233,VMRC-LCD,Lung,Non-Small Cell Lung Cancer,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00527,ACH-000935,MDST8,Bowel,Colorectal Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00832,ACH-000680,SW948,Bowel,Colorectal Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00309,ACH-002131,H2803,Pleura,Pleural Mesothelioma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00326,ACH-000452,TE-8,Esophagus/Stomach,Esophageal Squamous Cell Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00252,ACH-001861,TGBC1TKB,Biliary Tract,Intracholecystic Papillary Neoplasm,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00732,ACH-002225,D-263MG,CNS/Brain,Adult-Type Diffuse Glioma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01011,ACH-002254,KARPAS-1106P,Lymphoid,Mature B-Cell Neoplasms,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00833,ACH-000421,SW837,Bowel,Colorectal Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00411,ACH-000332,YAPC,Pancreas,Pancreatic Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01047,ACH-000295,EM-2,Myeloid,Myeloproliferative Neoplasms,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00583,ACH-001107,KP-1N,Pancreas,Pancreatic Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00562,ACH-002163,MRK-nu-1,Breast,Invasive Breast Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01179,ACH-001702,VA-ES-BJ,Soft Tissue,Epithelioid Sarcoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00532,ACH-001125,MOG-G-CCM,CNS/Brain,Adult-Type Diffuse Glioma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00241,ACH-002179,OCUB-M,Breast,Invasive Breast Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00103,ACH-002124,H2373,Pleura,Pleural Mesothelioma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00953,ACH-001049,CPC-N,Lung,Lung Neuroendocrine Tumor,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00198,ACH-002114,EW-16,Bone,Ewing Sarcoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00969,ACH-001063,DOV13,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00410,ACH-002317,YT,Lymphoid,Non-Hodgkin Lymphoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00346,ACH-000301,LAMA-84,Myeloid,Myeloproliferative Neoplasms,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00379,ACH-002304,SK-MG-1,CNS/Brain,Adult-Type Diffuse Glioma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00263,ACH-002106,ES5,Bone,Ewing Sarcoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01042,ACH-001065,Evsa-T,Breast,Invasive Breast Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00544,ACH-001716,GOTO,Peripheral Nervous System,Neuroblastoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00444,ACH-001368,OAC-M5.1,Esophagus/Stomach,Esophagogastric Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01229,ACH-002217,BE2-M17,Peripheral Nervous System,Neuroblastoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00310,ACH-002132,H2804,Pleura,Pleural Mesothelioma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00259,ACH-002278,NB10,Peripheral Nervous System,Neuroblastoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00195,ACH-002117,EW-24,Bone,Ewing Sarcoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00549,ACH-002267,LC4-1,Lymphoid,B-Cell Acute Lymphoblastic Leukemia,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00049,ACH-002233,DIFI,Bowel,Colorectal Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00077,ACH-001331,BICR 10,Head and Neck,Head and Neck Squamous Cell Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01228,ACH-001024,CHL-1,Skin,Melanoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00388,ACH-002272,MHH-PREB-1,Lymphoid,Non-Hodgkin Lymphoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00466,ACH-000443,OVKATE,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00501,ACH-001332,BICR 78,Head and Neck,Head and Neck Squamous Cell Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00930,ACH-001715,CAL-72,Bone,Osteosarcoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00099,ACH-002128,H2722,Pleura,Pleural Mesothelioma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00211,ACH-002209,ALL-PO,Lymphoid,B-Cell Acute Lymphoblastic Leukemia,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00975,ACH-002206,WM278,Skin,Melanoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00974,ACH-002207,WM35,Skin,Melanoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00539,ACH-001496,ESO26,Esophagus/Stomach,Esophagogastric Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00781,ACH-001199,SNUC2B,Bowel,Colorectal Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00418,ACH-000716,TT2609-C02,Thyroid,Well-Differentiated Thyroid Cancer,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00137,ACH-000337,NCI-H3122,Lung,Non-Small Cell Lung Cancer,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00230,ACH-002145,IST-SL2,Lung,Lung Neuroendocrine Tumor,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00596,ACH-001517,HEC-1,Uterus,Endometrial Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00406,ACH-000660,SU-DHL-5,Lymphoid,Mature B-Cell Neoplasms,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00896,ACH-002214,BC-1,Lymphoid,Mature B-Cell Neoplasms,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00250,ACH-000917,TE-4,Esophagus/Stomach,Esophageal Squamous Cell Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00299,ACH-002271,MFH-ino,Soft Tissue,Undifferentiated Pleomorphic Sarcoma/Malignant Fibrous Histiocytoma/High-Grade Spindle Cell Sarcoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00266,ACH-002103,ES1,Bone,Ewing Sarcoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00792,ACH-002170,NCI-H1688,Lung,Lung Neuroendocrine Tumor,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00362,ACH-002293,P32-ISH,Lymphoid,Mature B-Cell Neoplasms,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01090,ACH-000943,RKO,Bowel,Colorectal Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01159,ACH-002310,SW872,Soft Tissue,Liposarcoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01247,ACH-002300,Ramos-2G6-4C10,Lymphoid,Mature B-Cell Neoplasms,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00120,ACH-000979,DU 145,Prostate,Prostate Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00519,ACH-002135,H2869,Pleura,Pleural Mesothelioma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00323,ACH-002313,TK,Lymphoid,Non-Hodgkin Lymphoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00551,ACH-002263,KYSE-220,Esophagus/Stomach,Esophageal Squamous Cell Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00448,ACH-001638,RC-K8,Lymphoid,Mature B-Cell Neoplasms,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00064,ACH-001089,HLE,Liver,Hepatocellular Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01183,ACH-001417,UMC-11,Lung,Lung Neuroendocrine Tumor,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00003,ACH-002159,M14,Skin,Melanoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00808,ACH-002252,JiyoyeP-2003,Lymphoid,Mature B-Cell Neoplasms,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00951,ACH-002222,CTV-1,Lymphoid,T-Lymphoblastic Leukemia/Lymphoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00679,ACH-001525,HT-3,Cervix,Cervical Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00970,ACH-002235,DSH1,Bladder/Urinary Tract,Bladder Urothelial Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00859,ACH-001498,Farage,Lymphoid,Mature B-Cell Neoplasms,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00846,ACH-001086,HeLa,Cervix,Cervical Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00261,ACH-002109,ES8,Bone,Ewing Sarcoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00591,ACH-002045,HO-1-u-1,Head and Neck,Head and Neck Squamous Cell Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00251,ACH-000949,TGBC11TKB,Esophagus/Stomach,Esophagogastric Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00224,ACH-000569,IST-MES1,Pleura,Pleural Mesothelioma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00377,ACH-001655,SKN,Uterus,Uterine Sarcoma/Mesenchymal,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00561,ACH-002274,MLMA,Lymphoid,Mature B-Cell Neoplasms,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01126,ACH-001599,NCI-H64,Lung,Lung Neuroendocrine Tumor,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00490,ACH-001016,Becker,CNS/Brain,Adult-Type Diffuse Glioma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00227,ACH-001344,GI-ME-N,Peripheral Nervous System,Neuroblastoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00543,ACH-002120,GAK,Vulva/Vagina,Mucosal Melanoma of the Vulva/Vagina,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00350,ACH-001641,SAT,Head and Neck,Head and Neck Squamous Cell Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00047,ACH-002102,EMC-BAC-2,Lung,Non-Small Cell Lung Cancer,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00889,ACH-001333,C-33 A,Cervix,Cervical Squamous Cell Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00181,ACH-002266,LB831-BLC,Bladder/Urinary Tract,Bladder Urothelial Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00482,ACH-002302,RPMI-8866,Myeloid,Myeloproliferative Neoplasms,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00257,ACH-002280,NB13,Peripheral Nervous System,Neuroblastoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00044,ACH-002295,PCI-30,Head and Neck,Head and Neck Squamous Cell Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00541,ACH-000926,HT-55,Bowel,Colorectal Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00316,ACH-000469,YH-13,CNS/Brain,Adult-Type Diffuse Glioma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00424,ACH-001680,U-698-M,Lymphoid,Non-Hodgkin Lymphoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00121,ACH-001738,CCRF-CEM,Lymphoid,T-Lymphoblastic Leukemia/Lymphoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00576,ACH-002290,NKM-1,Myeloid,Acute Myeloid Leukemia,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00600,ACH-001528,IHH-4,Thyroid,Well-Differentiated Thyroid Cancer,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00218,ACH-001384,RO82-W-1,Thyroid,Well-Differentiated Thyroid Cancer,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01133,ACH-002177,NCI-H835,Lung,Lung Neuroendocrine Tumor,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00508,ACH-001489,COR-L32,Lung,Non-Small Cell Lung Cancer,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00127,ACH-002250,JHU-022,Head and Neck,Head and Neck Squamous Cell Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00203,ACH-002111,EW-11,Bone,Ewing Sarcoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00542,ACH-002227,D-392MG,CNS/Brain,Adult-Type Diffuse Glioma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00317,ACH-000171,VMRC-RCZ,Kidney,Renal Cell Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00244,ACH-002083,NB69,Peripheral Nervous System,Neuroblastoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00394,ACH-001650,SISO,Cervix,Cervical Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00491,ACH-001443,ASH-3,Thyroid,Anaplastic Thyroid Cancer,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00102,ACH-002125,H2461,Pleura,Pleural Mesothelioma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00256,ACH-002281,NB14,Peripheral Nervous System,Neuroblastoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00550,ACH-002264,KYSE-50,Esophagus/Stomach,Esophageal Squamous Cell Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00488,ACH-002345,CaR-1,Bowel,Colorectal Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00274,ACH-000047,GCIY,Esophagus/Stomach,Esophagogastric Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00538,ACH-001497,ESO51,Esophagus/Stomach,Esophagogastric Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00201,ACH-002119,EW-7,Bone,Ewing Sarcoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00216,ACH-000989,SNU-175,Bowel,Colorectal Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01237,ACH-001021,C3A,Liver,Hepatoblastoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00422,ACH-001203,SUP-HD1,Lymphoid,Hodgkin Lymphoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01259,ACH-002238,GR-ST,Lymphoid,B-Cell Acute Lymphoblastic Leukemia,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00837,ACH-000958,SW48,Bowel,Colorectal Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00489,ACH-002043,Ca9-22,Head and Neck,Head and Neck Squamous Cell Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00504,ACH-001126,MOG-G-UVW,CNS/Brain,Adult-Type Diffuse Glioma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00156,ACH-002285,NB7,Peripheral Nervous System,Neuroblastoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00487,ACH-000963,CCK-81,Bowel,Colorectal Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00842,ACH-002219,COLO-320-HSR,Bowel,Colorectal Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00441,ACH-002273,ML-2,Myeloid,Acute Myeloid Leukemia,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01220,ACH-002269,LNZTA3WT4,CNS/Brain,Adult-Type Diffuse Glioma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00292,ACH-002077,Lu-165,Lung,Lung Neuroendocrine Tumor,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00420,ACH-000566,SW-1710,Bladder/Urinary Tract,Bladder Urothelial Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00623,ACH-002339,MOT,Lymphoid,Mature B-Cell Neoplasms,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00553,ACH-002262,KY821,Myeloid,Acute Myeloid Leukemia,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00136,ACH-000552,HT-29,Bowel,Colorectal Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00311,ACH-002133,H2810,Pleura,Pleural Mesothelioma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00655,ACH-001578,NCCIT,Testis,Non-Seminomatous Germ Cell Tumor,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00967,ACH-002181,OVCA420,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01132,ACH-001711,PFSK-1,CNS/Brain,Embryonal Tumor,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00964,ACH-001453,BPH-1,Prostate,Non-Cancerous,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01175,ACH-002309,SW684,Soft Tissue,Fibrosarcoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00534,ACH-000986,HT115,Bowel,Colorectal Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00043,ACH-002297,PCI-4B,Head and Neck,Head and Neck Squamous Cell Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00636,ACH-002270,MC-CAR,Lymphoid,Non-Cancerous,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00700,ACH-001363,NCI-H2135,Lung,Non-Small Cell Lung Cancer,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00834,ACH-000470,SW1463,Bowel,Colorectal Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00324,ACH-001674,TGW,Peripheral Nervous System,Neuroblastoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00923,ACH-001336,Ca Ski,Cervix,Cervical Squamous Cell Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00056,ACH-002148,K5,Thyroid,Well-Differentiated Thyroid Cancer,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00810,ACH-000757,A427,Lung,Non-Small Cell Lung Cancer,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00905,ACH-001334,C-4 I,Cervix,Cervical Squamous Cell Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00351,ACH-002029,SAS,Head and Neck,Head and Neck Squamous Cell Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00935,ACH-002091,CAL-39,Vulva/Vagina,Squamous Cell Carcinoma of the Vulva/Vagina,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00465,ACH-002183,OVMIU,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00289,ACH-002241,HAL-01,Lymphoid,B-Cell Acute Lymphoblastic Leukemia,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00783,ACH-000971,HCT 116,Bowel,Colorectal Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00565,ACH-001626,OSC-20,Head and Neck,Head and Neck Squamous Cell Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00104,ACH-002123,H2369,Pleura,Pleural Mesothelioma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00814,ACH-001401,SW-13,Adrenal Gland,Adrenocortical Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00381,ACH-002020,SKG-IIIa,Cervix,Cervical Squamous Cell Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01050,ACH-001494,EGI-1,Biliary Tract,Intraductal Papillary Neoplasm of the Bile Duct,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01098,ACH-000149,SK-N-SH,Peripheral Nervous System,Neuroblastoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00841,ACH-000651,SW 620,Bowel,Colorectal Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01041,ACH-001500,FLO-1,Esophagus/Stomach,Esophagogastric Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00520,ACH-002134,H2818,Pleura,Pleural Mesothelioma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00826,ACH-001039,COLO 205,Bowel,Colorectal Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00621,ACH-002113,EW-13,Bone,Ewing Sarcoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00642,ACH-001591,NCI-H1417,Lung,Lung Neuroendocrine Tumor,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00308,ACH-000074,KU812,Myeloid,Myeloproliferative Neoplasms,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00294,ACH-001549,Lu-135,Lung,Lung Neuroendocrine Tumor,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00197,ACH-002115,EW-18,Bone,Ewing Sarcoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01163,ACH-000677,SW 1573,Lung,Non-Small Cell Lung Cancer,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00114,ACH-002138,H513,Lung,Non-Small Cell Lung Cancer,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00111,ACH-000232,U-251 MG,CNS/Brain,Adult-Type Diffuse Glioma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00699,ACH-001138,NCI-H2141,Lung,Lung Neuroendocrine Tumor,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00384,ACH-001642,SCC-3,Lymphoid,Non-Hodgkin Lymphoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00291,ACH-002040,HMV-II,Vulva/Vagina,Mucosal Melanoma of the Vulva/Vagina,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00606,ACH-000858,KNS-62,Lung,Non-Small Cell Lung Cancer,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00100,ACH-002127,H2595,Pleura,Pleural Mesothelioma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00258,ACH-002279,NB12,Peripheral Nervous System,Neuroblastoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01168,ACH-001399,SW 626,Bowel,Colorectal Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00528,ACH-000934,MDA-MB-361,Breast,Invasive Breast Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01233,ACH-000009,C2BBe1,Bowel,Colorectal Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01245,ACH-002216,BE-13,Lymphoid,T-Lymphoblastic Leukemia/Lymphoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00976,ACH-002205,WM1552C,Skin,Melanoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01145,ACH-000581,SNU-16,Esophagus/Stomach,Esophagogastric Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00863,ACH-001064,EB-2,Lymphoid,Mature B-Cell Neoplasms,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00416,ACH-001703,VAL,Lymphoid,Mature B-Cell Neoplasms,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00094,ACH-002199,SN12C,Kidney,Renal Cell Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00948,ACH-002232,DG-75,Lymphoid,Mature B-Cell Neoplasms,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00438,ACH-002275,MN-60,Lymphoid,Mature B-Cell Neoplasms,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00285,ACH-001338,CHP-134,Peripheral Nervous System,Neuroblastoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00118,ACH-001081,HCC2998,Bowel,Colorectal Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00267,ACH-002312,TGBC24TKB,Biliary Tract,Intracholecystic Papillary Neoplasm,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01160,ACH-000384,SW 780,Bladder/Urinary Tract,Bladder Urothelial Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00677,ACH-000007,LS513,Bowel,Colorectal Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00393,ACH-001653,SK-GT-2,Esophagus/Stomach,Esophagogastric Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00917,ACH-002218,CESS,Myeloid,Acute Myeloid Leukemia,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00517,ACH-002239,H3118,Head and Neck,Salivary Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00364,ACH-002059,P30/OHK,Lymphoid,B-Cell Acute Lymphoblastic Leukemia,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00719,ACH-001364,NCI-H345,Lung,Lung Neuroendocrine Tumor,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00659,ACH-001118,M059J,CNS/Brain,Adult-Type Diffuse Glioma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01007,ACH-002256,KARPAS-45,Lymphoid,T-Lymphoblastic Leukemia/Lymphoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00577,ACH-001603,NH-12,Peripheral Nervous System,Neuroblastoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00632,ACH-002247,IM-9,Myeloid,Non-Cancerous,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00260,ACH-002161,MKN28,Esophagus/Stomach,Esophagogastric Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00535,ACH-001519,H-EMC-SS,Bone,Chondrosarcoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00537,ACH-001345,GP5d,Bowel,Colorectal Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00631,ACH-001358,MDA-MB-330,Breast,Invasive Breast Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00427,SIDM00427,Unavailable,Unavailable,Unavailable,Unresolved_source_id
+GDSC,SIDM00885,ACH-000111,HCC1187,Breast,Invasive Breast Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00638,ACH-001360,MS751,Cervix,Cervical Squamous Cell Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00302,ACH-002149,KGN,Ovary/Fallopian Tube,Sex Cord Stromal Tumor,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00129,ACH-002121,G-MEL,Skin,Melanoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00176,ACH-002094,CHSA8926,Bone,Chondrosarcoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00498,ACH-000970,SNU-C5,Bowel,Colorectal Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00579,ACH-002277,NB(TU)1-10,Peripheral Nervous System,Neuroblastoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01197,ACH-000722,SNU-C1,Bowel,Colorectal Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00789,ACH-000997,HCT-15,Bowel,Colorectal Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01149,ACH-001365,NCI-H847,Lung,Lung Neuroendocrine Tumor,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00214,ACH-000955,SNU-407,Bowel,Colorectal Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00375,ACH-002305,SKN-3,Head and Neck,Head and Neck Squamous Cell Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00813,ACH-001182,RPMI 6666,Lymphoid,B-Cell Acute Lymphoblastic Leukemia,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00960,ACH-000798,CL-40,Bowel,Colorectal Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00472,ACH-001630,PEO1,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01006,ACH-000193,KARPAS-620,Lymphoid,Mature B-Cell Neoplasms,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01205,ACH-002314,TUR,Myeloid,Acute Myeloid Leukemia,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00234,ACH-002201,TC-YIK,Cervix,Small Cell Carcinoma of the Cervix,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00045,ACH-002141,HSC-39,Esophagus/Stomach,Esophagogastric Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01092,ACH-002301,RF-48,Lymphoid,Non-Hodgkin Lymphoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00954,ACH-001820,COLO 824,Breast,"Breast Neoplasm, NOS",DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01248,ACH-001023,CGTH-W-1,Head and Neck,Head and Neck Squamous Cell Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00182,ACH-002265,LB771-HNC,Head and Neck,Head and Neck Squamous Cell Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00193,ACH-000991,SNU-81,Bowel,Colorectal Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00367,ACH-002197,SBC-3,Lung,Lung Neuroendocrine Tumor,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00293,ACH-002052,Lu-139,Lung,Lung Neuroendocrine Tumor,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00042,ACH-002186,PL4,Pancreas,Pancreatic Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01097,ACH-001193,SK-PN-DW,Bone,Ewing Sarcoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00968,ACH-002140,Hey,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00929,ACH-000516,CAL-78,Bone,Chondrosarcoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00962,ACH-000432,BV-173,Lymphoid,B-Cell Acute Lymphoblastic Leukemia,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00864,ACH-001341,DoTc2 4510,Cervix,Mixed Cervical Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00668,ACH-002245,Hs-445,Lymphoid,Hodgkin Lymphoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00202,ACH-002118,EW-3,Bone,Ewing Sarcoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01122,ACH-000853,NCI-H661,Lung,Non-Small Cell Lung Cancer,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01155,ACH-000437,SW 1088,CNS/Brain,Adult-Type Diffuse Glioma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00154,ACH-002130,H2795,Pleura,Pleural Mesothelioma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00971,ACH-000828,ZR-75-30,Breast,Invasive Breast Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01251,ACH-002240,H9,Lymphoid,Mature T and NK Neoplasms,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00835,ACH-000489,SW1116,Bowel,Colorectal Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00412,ACH-001709,WSU-NHL,Lymphoid,Mature B-Cell Neoplasms,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00900,ACH-002210,ARH-77,Myeloid,Non-Cancerous,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00958,ACH-000920,CML-T1,Myeloid,Myeloproliferative Neoplasms,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01187,ACH-000568,UACC-812,Breast,Invasive Breast Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00688,ACH-002253,JSC-1,Lymphoid,Mature B-Cell Neoplasms,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01206,ACH-002248,IMR-5,Peripheral Nervous System,Neuroblastoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01095,ACH-001189,SJRH-30,Soft Tissue,Rhabdomyosarcoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00231,ACH-002167,NCC010,Kidney,Renal Cell Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00540,ACH-002234,DOK,Head and Neck,"Head and Neck Carcinoma, Other",DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00277,ACH-000198,EOL-1,Myeloid,Acute Myeloid Leukemia,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00264,ACH-002105,ES4,Bone,Ewing Sarcoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01073,ACH-002242,HC-1,Lymphoid,Mature B-Cell Neoplasms,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00371,ACH-000652,SUIT-2,Pancreas,Pancreatic Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00086,ACH-002195,RXF393,Kidney,Renal Cell Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00180,ACH-002155,LB996-RCC,Kidney,Renal Cell Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00445,ACH-002292,OACp4C,Esophagus/Stomach,Esophagogastric Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00758,ACH-001137,NCI-H1993,Lung,Non-Small Cell Lung Cancer,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01174,ACH-001402,SW756,Cervix,Cervical Squamous Cell Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00569,ACH-002178,NY,Bone,Osteosarcoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00091,ACH-001151,OVCAR-5,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00875,ACH-000624,HCC1806,Breast,Breast Ductal Carcinoma In Situ,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00612,ACH-002257,KINGS-1,CNS/Brain,Adult-Type Diffuse Glioma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00243,ACH-002288,NEC8,Testis,Non-Seminomatous Germ Cell Tumor,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00584,ACH-002142,HuO-3N1,Bone,Osteosarcoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00174,ACH-002213,BB49-HNC,Head and Neck,Head and Neck Squamous Cell Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00082,ACH-001190,SK-MEL-2,Skin,Melanoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00496,ACH-001350,HTC-C3,Thyroid,Anaplastic Thyroid Cancer,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00530,ACH-001544,KYAE-1,Esophagus/Stomach,Esophagogastric Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00627,ACH-001359,ME-180,Cervix,Cervical Squamous Cell Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00269,ACH-002108,ES7,Bone,Ewing Sarcoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00098,ACH-002129,H2731,Pleura,Pleural Mesothelioma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01140,ACH-001374,PA-1 [PA1],Ovary/Fallopian Tube,Ovarian Germ Cell Tumor,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00483,ACH-001654,SK-GT-4,Esophagus/Stomach,Esophagogastric Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00101,ACH-002126,H2591,Pleura,Pleural Mesothelioma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00188,ACH-002139,HA7-RCC,Kidney,Renal Cell Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00389,ACH-000271,SU-DHL-10,Lymphoid,Mature B-Cell Neoplasms,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00205,ACH-002110,EW-1,Bone,Ewing Sarcoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00599,ACH-001526,HuO9,Bone,Osteosarcoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00332,ACH-001819,MFM-223,Breast,Invasive Breast Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00407,ACH-000611,SU-DHL-6,Lymphoid,Mature B-Cell Neoplasms,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01120,ACH-002174,NCI-H720,Lung,Lung Neuroendocrine Tumor,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01064,ACH-000267,HDLM-2,Lymphoid,Hodgkin Lymphoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00793,ACH-002236,EB-3,Lymphoid,Mature B-Cell Neoplasms,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01146,ACH-000932,SNU-1,Esophagus/Stomach,Esophagogastric Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00023,ACH-002311,TE-12,Esophagus/Stomach,Esophageal Squamous Cell Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00973,ACH-000827,WM793,Skin,Melanoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00113,ACH-001208,TK-10,Kidney,Renal Cell Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00343,ACH-002268,LN-405,CNS/Brain,Adult-Type Diffuse Glioma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00592,ACH-002244,HO-1-N-1,Head and Neck,Head and Neck Squamous Cell Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00680,ACH-000957,LS 180,Bowel,Colorectal Adenocarcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01019,ACH-002258,KMOE-2,Myeloid,Acute Myeloid Leukemia,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01102,ACH-002316,WIL2-NS,Myeloid,Hereditary Spherocytosis,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00190,ACH-002097,CP66-MEL,Skin,Melanoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00287,ACH-002211,BALL-1,Lymphoid,B-Cell Acute Lymphoblastic Leukemia,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00262,ACH-002107,ES6,Bone,Ewing Sarcoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00225,ACH-002143,IST-MEL1,Skin,Melanoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00721,ACH-002171,NCI-H250,Lung,Lung Neuroendocrine Tumor,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00817,ACH-002191,RCC-JW,Kidney,Renal Cell Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00096,ACH-000338,SR-786,Lymphoid,Mature T and NK Neoplasms,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01161,ACH-001274,SW982,Soft Tissue,Synovial Sarcoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00196,ACH-002116,EW-22,Bone,Ewing Sarcoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00233,ACH-002058,ATN-1,Lymphoid,T-Lymphoblastic Leukemia/Lymphoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM01093,ACH-000556,SIHA,Cervix,Cervical Squamous Cell Carcinoma,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+GDSC,SIDM00276,ACH-002237,ETK-1,Biliary Tract,Intraductal Papillary Neoplasm of the Bile Duct,DepMap_Model_csv_exact_SangerModelID_to_ModelID
+CCLE,ACH-000001,ACH-000001,NIH:OVCAR-3,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,DepMap_ModelID_native
+CCLE,ACH-000005,ACH-000005,HEL 92.1.7,Myeloid,Acute Myeloid Leukemia,DepMap_ModelID_native
+CCLE,ACH-000007,ACH-000007,LS513,Bowel,Colorectal Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000009,ACH-000009,C2BBe1,Bowel,Colorectal Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000012,ACH-000012,HCC-827,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000013,ACH-000013,ONCO-DG-1,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,DepMap_ModelID_native
+CCLE,ACH-000014,ACH-000014,Hs 294T,Skin,Melanoma,DepMap_ModelID_native
+CCLE,ACH-000015,ACH-000015,NCI-H1581,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000017,ACH-000017,SK-BR-3,Breast,Invasive Breast Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000018,ACH-000018,T24,Bladder/Urinary Tract,Bladder Urothelial Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000019,ACH-000019,MCF-7,Breast,Invasive Breast Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000021,ACH-000021,NCI-H1693,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000024,ACH-000024,OPM-2,Lymphoid,Mature B-Cell Neoplasms,DepMap_ModelID_native
+CCLE,ACH-000030,ACH-000030,PC-14,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000035,ACH-000035,NCI-H1650,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000040,ACH-000040,U-118 MG,CNS/Brain,Adult-Type Diffuse Glioma,DepMap_ModelID_native
+CCLE,ACH-000042,ACH-000042,Panc 02.03,Pancreas,Pancreatic Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000043,ACH-000043,Hs 895.T,Fibroblast,Non-Cancerous,DepMap_ModelID_native
+CCLE,ACH-000046,ACH-000046,ACHN,Kidney,Renal Cell Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000047,ACH-000047,GCIY,Esophagus/Stomach,Esophagogastric Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000048,ACH-000048,TOV-112D,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,DepMap_ModelID_native
+CCLE,ACH-000051,ACH-000051,TE 617.T,Soft Tissue,Rhabdomyosarcoma,DepMap_ModelID_native
+CCLE,ACH-000052,ACH-000052,A-673,Bone,Ewing Sarcoma,DepMap_ModelID_native
+CCLE,ACH-000053,ACH-000053,KARPAS-299,Lymphoid,Mature T and NK Neoplasms,DepMap_ModelID_native
+CCLE,ACH-000054,ACH-000054,HT-1080,Soft Tissue,Fibrosarcoma,DepMap_ModelID_native
+CCLE,ACH-000056,ACH-000056,DOHH-2,Lymphoid,Mature B-Cell Neoplasms,DepMap_ModelID_native
+CCLE,ACH-000060,ACH-000060,Panc 10.05,Pancreas,Pancreatic Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000061,ACH-000061,HH,Lymphoid,Non-Hodgkin Lymphoma,DepMap_ModelID_native
+CCLE,ACH-000062,ACH-000062,RERF-LC-MS,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000065,ACH-000065,OCI-AML5,Myeloid,Acute Myeloid Leukemia,DepMap_ModelID_native
+CCLE,ACH-000066,ACH-000066,HCC4006,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000067,ACH-000067,Hs 683,CNS/Brain,Adult-Type Diffuse Glioma,DepMap_ModelID_native
+CCLE,ACH-000070,ACH-000070,697,Lymphoid,B-Cell Acute Lymphoblastic Leukemia,DepMap_ModelID_native
+CCLE,ACH-000072,ACH-000072,MEG-01,Myeloid,Myeloproliferative Neoplasms,DepMap_ModelID_native
+CCLE,ACH-000073,ACH-000073,GRANTA-519,Lymphoid,Mature B-Cell Neoplasms,DepMap_ModelID_native
+CCLE,ACH-000074,ACH-000074,KU812,Myeloid,Myeloproliferative Neoplasms,DepMap_ModelID_native
+CCLE,ACH-000075,ACH-000075,U-87 MG,CNS/Brain,Adult-Type Diffuse Glioma,DepMap_ModelID_native
+CCLE,ACH-000076,ACH-000076,NCO2,Myeloid,Myeloproliferative Neoplasms,DepMap_ModelID_native
+CCLE,ACH-000077,ACH-000077,MJ,Lymphoid,Non-Hodgkin Lymphoma,DepMap_ModelID_native
+CCLE,ACH-000080,ACH-000080,BDCM,Myeloid,Acute Myeloid Leukemia,DepMap_ModelID_native
+CCLE,ACH-000087,ACH-000087,SK-ES-1,Bone,Ewing Sarcoma,DepMap_ModelID_native
+CCLE,ACH-000090,ACH-000090,PC-3,Prostate,Prostate Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000092,ACH-000092,NCI-H2452,Pleura,Pleural Mesothelioma,DepMap_ModelID_native
+CCLE,ACH-000094,ACH-000094,HPAF-II,Pancreas,Pancreatic Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000096,ACH-000096,G-401,Kidney,Rhabdoid Cancer,DepMap_ModelID_native
+CCLE,ACH-000097,ACH-000097,ZR-75-1,Breast,Invasive Breast Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000098,ACH-000098,GAMG,CNS/Brain,Adult-Type Diffuse Glioma,DepMap_ModelID_native
+CCLE,ACH-000099,ACH-000099,SIMA,Peripheral Nervous System,Neuroblastoma,DepMap_ModelID_native
+CCLE,ACH-000102,ACH-000102,GMS-10,CNS/Brain,Adult-Type Diffuse Glioma,DepMap_ModelID_native
+CCLE,ACH-000105,ACH-000105,ALL-SIL,Lymphoid,T-Lymphoblastic Leukemia/Lymphoma,DepMap_ModelID_native
+CCLE,ACH-000107,ACH-000107,Capan-2,Pancreas,Pancreatic Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000108,ACH-000108,KP-3,Pancreas,Adenosquamous Carcinoma of the Pancreas,DepMap_ModelID_native
+CCLE,ACH-000109,ACH-000109,NCI-H3255,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000111,ACH-000111,HCC1187,Breast,Invasive Breast Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000112,ACH-000112,SIG-M5,Myeloid,Acute Myeloid Leukemia,DepMap_ModelID_native
+CCLE,ACH-000113,ACH-000113,OCI-AML2,Myeloid,Acute Myeloid Leukemia,DepMap_ModelID_native
+CCLE,ACH-000114,ACH-000114,SU.86.86,Pancreas,Pancreatic Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000118,ACH-000118,HUP-T3,Pancreas,Pancreatic Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000120,ACH-000120,CHP-212,Peripheral Nervous System,Neuroblastoma,DepMap_ModelID_native
+CCLE,ACH-000129,ACH-000129,NCI-H1341,Cervix,Small Cell Neuroendocrine Carcinoma of the Cervix,DepMap_ModelID_native
+CCLE,ACH-000131,ACH-000131,Hs 229.T,Fibroblast,Non-Cancerous,DepMap_ModelID_native
+CCLE,ACH-000132,ACH-000132,JHOS-2,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,DepMap_ModelID_native
+CCLE,ACH-000133,ACH-000133,Hs 729,Fibroblast,Non-Cancerous,DepMap_ModelID_native
+CCLE,ACH-000137,ACH-000137,8-MG-BA,CNS/Brain,Adult-Type Diffuse Glioma,DepMap_ModelID_native
+CCLE,ACH-000139,ACH-000139,Panc 03.27,Pancreas,Pancreatic Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000140,ACH-000140,Pfeiffer,Lymphoid,Mature B-Cell Neoplasms,DepMap_ModelID_native
+CCLE,ACH-000144,ACH-000144,RERF-GC-1B,Esophagus/Stomach,Esophagogastric Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000145,ACH-000145,SK-LMS-1,Soft Tissue,Leiomyosarcoma,DepMap_ModelID_native
+CCLE,ACH-000147,ACH-000147,T-47D,Breast,Invasive Breast Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000148,ACH-000148,Hs 578T,Breast,Invasive Breast Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000149,ACH-000149,SK-N-SH,Peripheral Nervous System,Neuroblastoma,DepMap_ModelID_native
+CCLE,ACH-000150,ACH-000150,HCC2935,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000151,ACH-000151,JM1,Lymphoid,B-Cell Acute Lymphoblastic Leukemia,DepMap_ModelID_native
+CCLE,ACH-000153,ACH-000153,NCI-H2052,Pleura,Pleural Mesothelioma,DepMap_ModelID_native
+CCLE,ACH-000155,ACH-000155,SW 1990,Pancreas,Pancreatic Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000161,ACH-000161,COR-L105,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000163,ACH-000163,SW579,Head and Neck,Head and Neck Squamous Cell Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000167,ACH-000167,KE-97,Lymphoid,Mature B-Cell Neoplasms,DepMap_ModelID_native
+CCLE,ACH-000169,ACH-000169,RD,Soft Tissue,Rhabdomyosarcoma,DepMap_ModelID_native
+CCLE,ACH-000171,ACH-000171,VMRC-RCZ,Kidney,Renal Cell Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000176,ACH-000176,LOU-NH91,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000178,ACH-000178,Hs 766T,Pancreas,Pancreatic Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000181,ACH-000181,SCC-9,Head and Neck,Head and Neck Squamous Cell Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000183,ACH-000183,L-363,Lymphoid,Mature B-Cell Neoplasms,DepMap_ModelID_native
+CCLE,ACH-000186,ACH-000186,NCI-H2444,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000188,ACH-000188,SCC-25,Head and Neck,Head and Neck Squamous Cell Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000190,ACH-000190,HD-MY-Z,Myeloid,Acute Myeloid Leukemia,DepMap_ModelID_native
+CCLE,ACH-000192,ACH-000192,MFE-280,Uterus,Endometrial Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000193,ACH-000193,KARPAS-620,Lymphoid,Mature B-Cell Neoplasms,DepMap_ModelID_native
+CCLE,ACH-000201,ACH-000201,A-204,Kidney,Rhabdoid Cancer,DepMap_ModelID_native
+CCLE,ACH-000202,ACH-000202,COLO-320,Bowel,Colorectal Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000204,ACH-000204,LP-1,Lymphoid,Mature B-Cell Neoplasms,DepMap_ModelID_native
+CCLE,ACH-000205,ACH-000205,PK-59,Pancreas,Pancreatic Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000207,ACH-000207,Detroit 562,Head and Neck,Head and Neck Squamous Cell Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000211,ACH-000211,Daoy,CNS/Brain,Embryonal Tumor,DepMap_ModelID_native
+CCLE,ACH-000213,ACH-000213,HUP-T4,Pancreas,Pancreatic Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000217,ACH-000217,JHH-6,Liver,Hepatocellular Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000219,ACH-000219,A-375,Skin,Melanoma,DepMap_ModelID_native
+CCLE,ACH-000220,ACH-000220,Mino,Lymphoid,Mature B-Cell Neoplasms,DepMap_ModelID_native
+CCLE,ACH-000221,ACH-000221,SNU-398,Liver,Hepatocellular Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000222,ACH-000222,AsPC-1,Pancreas,Pancreatic Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000226,ACH-000226,SUP-M2,Lymphoid,Mature T and NK Neoplasms,DepMap_ModelID_native
+CCLE,ACH-000231,ACH-000231,KALS-1,CNS/Brain,Adult-Type Diffuse Glioma,DepMap_ModelID_native
+CCLE,ACH-000233,ACH-000233,DEL,Lymphoid,Mature T and NK Neoplasms,DepMap_ModelID_native
+CCLE,ACH-000234,ACH-000234,Caki-2,Kidney,Renal Cell Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000235,ACH-000235,Panc 04.03,Pancreas,Pancreatic Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000236,ACH-000236,SW1417,Bowel,Colorectal Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000242,ACH-000242,RT4,Bladder/Urinary Tract,Bladder Urothelial Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000244,ACH-000244,DK-MG,CNS/Brain,Adult-Type Diffuse Glioma,DepMap_ModelID_native
+CCLE,ACH-000245,ACH-000245,BL-41,Lymphoid,Mature B-Cell Neoplasms,DepMap_ModelID_native
+CCLE,ACH-000247,ACH-000247,OCUM-1,Esophagus/Stomach,Esophagogastric Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000248,ACH-000248,AU565,Breast,Invasive Breast Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000253,ACH-000253,COLO 201,Bowel,Colorectal Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000256,ACH-000256,COV318,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,DepMap_ModelID_native
+CCLE,ACH-000259,ACH-000259,KELLY,Peripheral Nervous System,Neuroblastoma,DepMap_ModelID_native
+CCLE,ACH-000260,ACH-000260,SK-N-AS,Peripheral Nervous System,Neuroblastoma,DepMap_ModelID_native
+CCLE,ACH-000261,ACH-000261,RERF-LC-AI,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000264,ACH-000264,Calu-6,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000265,ACH-000265,KP-4,Pancreas,Pancreatic Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000270,ACH-000270,HPAC,Pancreas,Pancreatic Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000271,ACH-000271,SU-DHL-10,Lymphoid,Mature B-Cell Neoplasms,DepMap_ModelID_native
+CCLE,ACH-000274,ACH-000274,Hs 852.T,Skin,Melanoma,DepMap_ModelID_native
+CCLE,ACH-000281,ACH-000281,KP-2,Pancreas,Pancreatic Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000284,ACH-000284,Hs 840.T,Fibroblast,Non-Cancerous,DepMap_ModelID_native
+CCLE,ACH-000285,ACH-000285,Toledo,Lymphoid,Mature B-Cell Neoplasms,DepMap_ModelID_native
+CCLE,ACH-000288,ACH-000288,BT-549,Breast,Invasive Breast Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000291,ACH-000291,OV-90,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,DepMap_ModelID_native
+CCLE,ACH-000293,ACH-000293,KLE,Uterus,Endometrial Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000295,ACH-000295,EM-2,Myeloid,Myeloproliferative Neoplasms,DepMap_ModelID_native
+CCLE,ACH-000304,ACH-000304,WM-115,Skin,Melanoma,DepMap_ModelID_native
+CCLE,ACH-000307,ACH-000307,PK-1,Pancreas,Pancreatic Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000308,ACH-000308,EFO-21,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,DepMap_ModelID_native
+CCLE,ACH-000309,ACH-000309,SK-LU-1,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000310,ACH-000310,IMR-32,Peripheral Nervous System,Neuroblastoma,DepMap_ModelID_native
+CCLE,ACH-000311,ACH-000311,NCI-H2122,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000312,ACH-000312,SK-N-BE(2),Peripheral Nervous System,Neuroblastoma,DepMap_ModelID_native
+CCLE,ACH-000315,ACH-000315,KARPAS-422,Lymphoid,Mature B-Cell Neoplasms,DepMap_ModelID_native
+CCLE,ACH-000319,ACH-000319,MPP 89,Pleura,Pleural Mesothelioma,DepMap_ModelID_native
+CCLE,ACH-000320,ACH-000320,PSN1,Pancreas,Pancreatic Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000322,ACH-000322,HT-144,Skin,Melanoma,DepMap_ModelID_native
+CCLE,ACH-000323,ACH-000323,42-MG-BA,CNS/Brain,Adult-Type Diffuse Glioma,DepMap_ModelID_native
+CCLE,ACH-000330,ACH-000330,EFM-19,Breast,Invasive Breast Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000331,ACH-000331,IST-MES2,Pleura,Pleural Mesothelioma,DepMap_ModelID_native
+CCLE,ACH-000335,ACH-000335,MSTO-211H,Pleura,Pleural Mesothelioma,DepMap_ModelID_native
+CCLE,ACH-000341,ACH-000341,SK-N-FI,Peripheral Nervous System,Neuroblastoma,DepMap_ModelID_native
+CCLE,ACH-000343,ACH-000343,NCI-H522,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000346,ACH-000346,JVM-3,Lymphoid,Mature B-Cell Neoplasms,DepMap_ModelID_native
+CCLE,ACH-000347,ACH-000347,QGP-1,Pancreas,Pancreatic Neuroendocrine Tumor,DepMap_ModelID_native
+CCLE,ACH-000348,ACH-000348,RPMI-7951,Skin,Melanoma,DepMap_ModelID_native
+CCLE,ACH-000350,ACH-000350,COLO-678,Bowel,Colorectal Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000353,ACH-000353,TE-15,Esophagus/Stomach,Esophageal Squamous Cell Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000356,ACH-000356,MKN-45,Esophagus/Stomach,Esophagogastric Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000359,ACH-000359,MG-63,Bone,Osteosarcoma,DepMap_ModelID_native
+CCLE,ACH-000361,ACH-000361,SK-HEP-1,Liver,Hepatocellular Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000363,ACH-000363,SK-MM-2,Lymphoid,Mature B-Cell Neoplasms,DepMap_ModelID_native
+CCLE,ACH-000364,ACH-000364,U-2 OS,Bone,Osteosarcoma,DepMap_ModelID_native
+CCLE,ACH-000365,ACH-000365,SU-DHL-4,Lymphoid,Mature B-Cell Neoplasms,DepMap_ModelID_native
+CCLE,ACH-000366,ACH-000366,SK-N-DZ,Peripheral Nervous System,Neuroblastoma,DepMap_ModelID_native
+CCLE,ACH-000367,ACH-000367,NCI-H226,Pleura,Pleural Mesothelioma,DepMap_ModelID_native
+CCLE,ACH-000372,ACH-000372,P12-ICHIKAWA,Lymphoid,T-Lymphoblastic Leukemia/Lymphoma,DepMap_ModelID_native
+CCLE,ACH-000375,ACH-000375,G-402,Kidney,Rhabdoid Cancer,DepMap_ModelID_native
+CCLE,ACH-000376,ACH-000376,SF-295,CNS/Brain,Adult-Type Diffuse Glioma,DepMap_ModelID_native
+CCLE,ACH-000378,ACH-000378,NCI-H647,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000380,ACH-000380,KMS-12-BM,Lymphoid,Mature B-Cell Neoplasms,DepMap_ModelID_native
+CCLE,ACH-000381,ACH-000381,T84,Bowel,Colorectal Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000383,ACH-000383,OE33,Esophagus/Stomach,Esophagogastric Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000384,ACH-000384,SW 780,Bladder/Urinary Tract,Bladder Urothelial Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000386,ACH-000386,KG-1,Myeloid,Acute Myeloid Leukemia,DepMap_ModelID_native
+CCLE,ACH-000389,ACH-000389,H4,CNS/Brain,Adult-Type Diffuse Glioma,DepMap_ModelID_native
+CCLE,ACH-000390,ACH-000390,LUDLU-1,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000391,ACH-000391,MHH-ES-1,Bone,Ewing Sarcoma,DepMap_ModelID_native
+CCLE,ACH-000392,ACH-000392,Calu-3,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000393,ACH-000393,HLF,Liver,Hepatocellular Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000395,ACH-000395,NCI-H520,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000396,ACH-000396,J82,Bladder/Urinary Tract,Bladder Urothelial Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000397,ACH-000397,TEN,Uterus,Endometrial Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000400,ACH-000400,SK-CO-1,Bowel,Colorectal Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000402,ACH-000402,BL-70,Lymphoid,Mature B-Cell Neoplasms,DepMap_ModelID_native
+CCLE,ACH-000403,ACH-000403,NCI-H747,Bowel,Colorectal Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000404,ACH-000404,K029AX,Skin,Melanoma,DepMap_ModelID_native
+CCLE,ACH-000405,ACH-000405,MEC-1,Lymphoid,Mature B-Cell Neoplasms,DepMap_ModelID_native
+CCLE,ACH-000406,ACH-000406,U-937,Myeloid,Acute Myeloid Leukemia,DepMap_ModelID_native
+CCLE,ACH-000408,ACH-000408,TE-5,Esophagus/Stomach,Esophageal Squamous Cell Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000409,ACH-000409,OVSAHO,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,DepMap_ModelID_native
+CCLE,ACH-000410,ACH-000410,Saos-2,Bone,Osteosarcoma,DepMap_ModelID_native
+CCLE,ACH-000411,ACH-000411,769-P,Kidney,Renal Cell Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000413,ACH-000413,Hs 739.T,Fibroblast,Non-Cancerous,DepMap_ModelID_native
+CCLE,ACH-000414,ACH-000414,NCI-H1944,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000418,ACH-000418,SW 1353,Bone,Chondrosarcoma,DepMap_ModelID_native
+CCLE,ACH-000420,ACH-000420,SNU-449,Liver,Hepatocellular Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000422,ACH-000422,SNU-475,Liver,Hepatocellular Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000424,ACH-000424,TC-71,Bone,Ewing Sarcoma,DepMap_ModelID_native
+CCLE,ACH-000425,ACH-000425,UACC-62,Skin,Melanoma,DepMap_ModelID_native
+CCLE,ACH-000427,ACH-000427,NCI-N87,Esophagus/Stomach,Esophagogastric Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000430,ACH-000430,TYK-nu,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,DepMap_ModelID_native
+CCLE,ACH-000431,ACH-000431,NCI-H1694,Lung,Lung Neuroendocrine Tumor,DepMap_ModelID_native
+CCLE,ACH-000434,ACH-000434,NCI-H1915,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000435,ACH-000435,EFE-184,Uterus,Endometrial Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000437,ACH-000437,SW 1088,CNS/Brain,Adult-Type Diffuse Glioma,DepMap_ModelID_native
+CCLE,ACH-000444,ACH-000444,LU99,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000445,ACH-000445,KNS-60,CNS/Brain,Adult-Type Diffuse Glioma,DepMap_ModelID_native
+CCLE,ACH-000446,ACH-000446,KP-N-SI9s,Peripheral Nervous System,Neuroblastoma,DepMap_ModelID_native
+CCLE,ACH-000447,ACH-000447,NCI-H2228,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000448,ACH-000448,NCI-H1666,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000449,ACH-000449,MES-SA,Uterus,Uterine Sarcoma/Mesenchymal,DepMap_ModelID_native
+CCLE,ACH-000450,ACH-000450,MEL-HO,Skin,Melanoma,DepMap_ModelID_native
+CCLE,ACH-000451,ACH-000451,NCI-H2085,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000456,ACH-000456,B-CPAP,Thyroid,Poorly Differentiated Thyroid Cancer,DepMap_ModelID_native
+CCLE,ACH-000463,ACH-000463,NCI-H460,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000464,ACH-000464,CAS-1,CNS/Brain,Adult-Type Diffuse Glioma,DepMap_ModelID_native
+CCLE,ACH-000467,ACH-000467,HCC-56,Bowel,Colorectal Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000468,ACH-000468,PK-45H,Pancreas,Pancreatic Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000472,ACH-000472,HSC-2,Head and Neck,Head and Neck Squamous Cell Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000473,ACH-000473,RT-112,Bladder/Urinary Tract,Bladder Urothelial Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000475,ACH-000475,huH-1,Liver,Hepatocellular Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000476,ACH-000476,JHH-4,Liver,Hepatocellular Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000477,ACH-000477,Malme-3M,Skin,Melanoma,DepMap_ModelID_native
+CCLE,ACH-000478,ACH-000478,SNU-387,Liver,Hepatocellular Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000479,ACH-000479,KNS-81,CNS/Brain,Adult-Type Diffuse Glioma,DepMap_ModelID_native
+CCLE,ACH-000481,ACH-000481,NCI-H2170,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000483,ACH-000483,SNU-182,Liver,Hepatocellular Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000484,ACH-000484,VMRC-RCW,Kidney,Renal Cell Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000487,ACH-000487,F-36P,Myeloid,Acute Myeloid Leukemia,DepMap_ModelID_native
+CCLE,ACH-000488,ACH-000488,TE-11,Esophagus/Stomach,Esophageal Squamous Cell Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000493,ACH-000493,SNU-423,Liver,Hepatocellular Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000496,ACH-000496,NCI-H1792,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000498,ACH-000498,KO52,Myeloid,Acute Myeloid Leukemia,DepMap_ModelID_native
+CCLE,ACH-000501,ACH-000501,LS123,Bowel,Colorectal Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000505,ACH-000505,RKN,Soft Tissue,Leiomyosarcoma,DepMap_ModelID_native
+CCLE,ACH-000507,ACH-000507,KE-39,Esophagus/Stomach,Esophagogastric Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000509,ACH-000509,HuT 78,Lymphoid,Mature T and NK Neoplasms,DepMap_ModelID_native
+CCLE,ACH-000510,ACH-000510,NCI-H1299,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000511,ACH-000511,Calu-1,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000514,ACH-000514,NCI-H1092,Lung,Lung Neuroendocrine Tumor,DepMap_ModelID_native
+CCLE,ACH-000516,ACH-000516,CAL-78,Bone,Chondrosarcoma,DepMap_ModelID_native
+CCLE,ACH-000521,ACH-000521,NCI-H2030,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000522,ACH-000522,UM-UC-3,Bladder/Urinary Tract,Bladder Urothelial Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000523,ACH-000523,NCI-H1184,Lung,Lung Neuroendocrine Tumor,DepMap_ModelID_native
+CCLE,ACH-000524,ACH-000524,KURAMOCHI,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,DepMap_ModelID_native
+CCLE,ACH-000530,ACH-000530,DMS 114,Lung,SMARCA4-deficient undifferentiated tumor,DepMap_ModelID_native
+CCLE,ACH-000535,ACH-000535,BxPC-3,Pancreas,Pancreatic Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000536,ACH-000536,BT-20,Breast,Invasive Breast Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000541,ACH-000541,KMS-34,Lymphoid,Mature B-Cell Neoplasms,DepMap_ModelID_native
+CCLE,ACH-000542,ACH-000542,Hey-A8,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,DepMap_ModelID_native
+CCLE,ACH-000544,ACH-000544,OE21,Esophagus/Stomach,Esophageal Squamous Cell Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000547,ACH-000547,HT-1197,Bladder/Urinary Tract,Bladder Urothelial Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000550,ACH-000550,IGR-39,Skin,Melanoma,DepMap_ModelID_native
+CCLE,ACH-000552,ACH-000552,HT-29,Bowel,Colorectal Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000553,ACH-000553,Sq-1,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000558,ACH-000558,A-172,CNS/Brain,Adult-Type Diffuse Glioma,DepMap_ModelID_native
+CCLE,ACH-000562,ACH-000562,HCC-78,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000563,ACH-000563,EBC-1,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000564,ACH-000564,KHM-1B,Lymphoid,Mature B-Cell Neoplasms,DepMap_ModelID_native
+CCLE,ACH-000568,ACH-000568,UACC-812,Breast,Invasive Breast Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000569,ACH-000569,IST-MES1,Pleura,Pleural Mesothelioma,DepMap_ModelID_native
+CCLE,ACH-000570,ACH-000570,YKG1,CNS/Brain,Adult-Type Diffuse Glioma,DepMap_ModelID_native
+CCLE,ACH-000571,ACH-000571,T98G,CNS/Brain,Adult-Type Diffuse Glioma,DepMap_ModelID_native
+CCLE,ACH-000572,ACH-000572,G-361,Skin,Melanoma,DepMap_ModelID_native
+CCLE,ACH-000573,ACH-000573,MDA-MB-436,Breast,Invasive Breast Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000574,ACH-000574,FU-OV-1,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,DepMap_ModelID_native
+CCLE,ACH-000577,ACH-000577,JHH-2,Liver,Hepatocellular Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000579,ACH-000579,UACC-257,Skin,Melanoma,DepMap_ModelID_native
+CCLE,ACH-000580,ACH-000580,C32,Skin,Melanoma,DepMap_ModelID_native
+CCLE,ACH-000581,ACH-000581,SNU-16,Esophagus/Stomach,Esophagogastric Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000582,ACH-000582,COLO 741,Skin,Melanoma,DepMap_ModelID_native
+CCLE,ACH-000583,ACH-000583,MC116,Lymphoid,Non-Hodgkin Lymphoma,DepMap_ModelID_native
+CCLE,ACH-000584,ACH-000584,JHOS-4,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,DepMap_ModelID_native
+CCLE,ACH-000587,ACH-000587,NCI-H1975,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000588,ACH-000588,KMS-26,Lymphoid,Mature B-Cell Neoplasms,DepMap_ModelID_native
+CCLE,ACH-000595,ACH-000595,LN-229,CNS/Brain,Adult-Type Diffuse Glioma,DepMap_ModelID_native
+CCLE,ACH-000599,ACH-000599,PA-TU-8902,Pancreas,Pancreatic Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000601,ACH-000601,MIA PaCa-2,Pancreas,Pancreatic Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000607,ACH-000607,KYM-1,Kidney,Rhabdoid Cancer,DepMap_ModelID_native
+CCLE,ACH-000609,ACH-000609,SF126,CNS/Brain,Adult-Type Diffuse Glioma,DepMap_ModelID_native
+CCLE,ACH-000611,ACH-000611,SU-DHL-6,Lymphoid,Mature B-Cell Neoplasms,DepMap_ModelID_native
+CCLE,ACH-000613,ACH-000613,HOS,Bone,Osteosarcoma,DepMap_ModelID_native
+CCLE,ACH-000614,ACH-000614,RVH-421,Skin,Melanoma,DepMap_ModelID_native
+CCLE,ACH-000616,ACH-000616,Hs 746T,Esophagus/Stomach,Esophagogastric Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000617,ACH-000617,OVCAR-4,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,DepMap_ModelID_native
+CCLE,ACH-000621,ACH-000621,MDA-MB-157,Breast,Invasive Breast Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000622,ACH-000622,KNS-42,CNS/Brain,Adult-Type Diffuse Glioma,DepMap_ModelID_native
+CCLE,ACH-000624,ACH-000624,HCC1806,Breast,Breast Ductal Carcinoma In Situ,DepMap_ModelID_native
+CCLE,ACH-000625,ACH-000625,Hep 3B2.1-7,Liver,Hepatocellular Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000627,ACH-000627,LCLC-103H,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000632,ACH-000632,Hs 944.T,Skin,Melanoma,DepMap_ModelID_native
+CCLE,ACH-000633,ACH-000633,FU97,Esophagus/Stomach,Esophagogastric Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000636,ACH-000636,RPMI-8402,Lymphoid,T-Lymphoblastic Leukemia/Lymphoma,DepMap_ModelID_native
+CCLE,ACH-000637,ACH-000637,KYSE-520,Esophagus/Stomach,Esophageal Squamous Cell Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000638,ACH-000638,NCI-H441,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000639,ACH-000639,NCI-H211,Lung,Lung Neuroendocrine Tumor,DepMap_ModelID_native
+CCLE,ACH-000640,ACH-000640,SK-MEL-31,Skin,Melanoma,DepMap_ModelID_native
+CCLE,ACH-000643,ACH-000643,HDQ-P1,Breast,Invasive Breast Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000646,ACH-000646,OVMANA,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,DepMap_ModelID_native
+CCLE,ACH-000647,ACH-000647,TE-1,Esophagus/Stomach,Esophageal Squamous Cell Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000648,ACH-000648,NCI-H28,Pleura,Pleural Mesothelioma,DepMap_ModelID_native
+CCLE,ACH-000649,ACH-000649,786-O,Kidney,Renal Cell Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000650,ACH-000650,IGR-37,Skin,Melanoma,DepMap_ModelID_native
+CCLE,ACH-000651,ACH-000651,SW 620,Bowel,Colorectal Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000652,ACH-000652,SUIT-2,Pancreas,Pancreatic Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000654,ACH-000654,Raji,Lymphoid,Non-Hodgkin Lymphoma,DepMap_ModelID_native
+CCLE,ACH-000656,ACH-000656,SU-DHL-8,Lymphoid,Mature B-Cell Neoplasms,DepMap_ModelID_native
+CCLE,ACH-000657,ACH-000657,A2780,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,DepMap_ModelID_native
+CCLE,ACH-000661,ACH-000661,WM1799,Skin,Melanoma,DepMap_ModelID_native
+CCLE,ACH-000662,ACH-000662,COR-L23,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000663,ACH-000663,OVTOKO,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,DepMap_ModelID_native
+CCLE,ACH-000665,ACH-000665,SK-MES-1,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000666,ACH-000666,NCI-H1355,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000667,ACH-000667,HCC-44,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000668,ACH-000668,HCC70,Breast,Invasive Breast Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000669,ACH-000669,SW 900,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000670,ACH-000670,SBC-5,Lung,Lung Neuroendocrine Tumor,DepMap_ModelID_native
+CCLE,ACH-000672,ACH-000672,IA-LM,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000674,ACH-000674,NUGC-4,Esophagus/Stomach,Esophagogastric Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000677,ACH-000677,SW 1573,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000678,ACH-000678,MKN7,Esophagus/Stomach,Esophagogastric Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000681,ACH-000681,A549,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000684,ACH-000684,KMRC-1,Kidney,Renal Cell Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000685,ACH-000685,L3.3,Pancreas,Adenosquamous Carcinoma of the Pancreas,DepMap_ModelID_native
+CCLE,ACH-000687,ACH-000687,CI-1,Lymphoid,Non-Hodgkin Lymphoma,DepMap_ModelID_native
+CCLE,ACH-000693,ACH-000693,KYSE-180,Esophagus/Stomach,Esophageal Squamous Cell Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000694,ACH-000694,TE-9,Esophagus/Stomach,Esophageal Squamous Cell Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000696,ACH-000696,OVCAR-8,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,DepMap_ModelID_native
+CCLE,ACH-000699,ACH-000699,HCC1395,Breast,Invasive Breast Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000707,ACH-000707,P3HR-1,Lymphoid,Mature B-Cell Neoplasms,DepMap_ModelID_native
+CCLE,ACH-000709,ACH-000709,KMRC-2,Kidney,Renal Cell Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000714,ACH-000714,KMS-11,Lymphoid,Mature B-Cell Neoplasms,DepMap_ModelID_native
+CCLE,ACH-000716,ACH-000716,TT2609-C02,Thyroid,Well-Differentiated Thyroid Cancer,DepMap_ModelID_native
+CCLE,ACH-000720,ACH-000720,TCCSUP,Bladder/Urinary Tract,Bladder Urothelial Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000721,ACH-000721,HMC-1-8,Breast,Invasive Breast Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000724,ACH-000724,HT-1376,Bladder/Urinary Tract,Bladder Urothelial Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000728,ACH-000728,KASUMI-2,Lymphoid,B-Cell Acute Lymphoblastic Leukemia,DepMap_ModelID_native
+CCLE,ACH-000730,ACH-000730,SK-MEL-5,Skin,Melanoma,DepMap_ModelID_native
+CCLE,ACH-000734,ACH-000734,JHH-5,Liver,Hepatocellular Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000738,ACH-000738,GB-1,CNS/Brain,Adult-Type Diffuse Glioma,DepMap_ModelID_native
+CCLE,ACH-000739,ACH-000739,Hep G2,Liver,Hepatoblastoma,DepMap_ModelID_native
+CCLE,ACH-000740,ACH-000740,A-253,Head and Neck,Head and Neck Squamous Cell Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000745,ACH-000745,MOLP-8,Lymphoid,Mature B-Cell Neoplasms,DepMap_ModelID_native
+CCLE,ACH-000747,ACH-000747,NCI-H1703,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000748,ACH-000748,SJSA-1,Bone,Osteosarcoma,DepMap_ModelID_native
+CCLE,ACH-000750,ACH-000750,LOX IMVI,Skin,Melanoma,DepMap_ModelID_native
+CCLE,ACH-000753,ACH-000753,JMSU-1,Bladder/Urinary Tract,Bladder Urothelial Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000754,ACH-000754,L-428,Lymphoid,Hodgkin Lymphoma,DepMap_ModelID_native
+CCLE,ACH-000756,ACH-000756,GI-1,CNS/Brain,Diffuse Glioma,DepMap_ModelID_native
+CCLE,ACH-000758,ACH-000758,MKN74,Esophagus/Stomach,Esophagogastric Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000759,ACH-000759,MDA-MB-175-VII,Breast,Invasive Breast Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000764,ACH-000764,SH-10-TC,Esophagus/Stomach,Esophagogastric Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000765,ACH-000765,WM983B,Skin,Melanoma,DepMap_ModelID_native
+CCLE,ACH-000766,ACH-000766,NCI-H1648,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000770,ACH-000770,P31/FUJ,Myeloid,Acute Myeloid Leukemia,DepMap_ModelID_native
+CCLE,ACH-000775,ACH-000775,NCI-H727,Lung,Lung Neuroendocrine Tumor,DepMap_ModelID_native
+CCLE,ACH-000776,ACH-000776,ONS-76,CNS/Brain,Embryonal Tumor,DepMap_ModelID_native
+CCLE,ACH-000777,ACH-000777,KYSE-30,Esophagus/Stomach,Esophageal Squamous Cell Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000781,ACH-000781,NCI-H2023,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000783,ACH-000783,CAMA-1,Breast,Invasive Breast Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000784,ACH-000784,KYSE-70,Esophagus/Stomach,Esophageal Squamous Cell Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000788,ACH-000788,A2058,Skin,Melanoma,DepMap_ModelID_native
+CCLE,ACH-000789,ACH-000789,NCI-H810,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000790,ACH-000790,SHP-77,Lung,Lung Neuroendocrine Tumor,DepMap_ModelID_native
+CCLE,ACH-000792,ACH-000792,BFTC-909,Kidney,Renal Cell Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000796,ACH-000796,MCAS,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,DepMap_ModelID_native
+CCLE,ACH-000799,ACH-000799,Hs 695T,Skin,Melanoma,DepMap_ModelID_native
+CCLE,ACH-000801,ACH-000801,Hs 936.T,Skin,Melanoma,DepMap_ModelID_native
+CCLE,ACH-000805,ACH-000805,COLO-679,Skin,Melanoma,DepMap_ModelID_native
+CCLE,ACH-000809,ACH-000809,KYSE-410,Esophagus/Stomach,Esophageal Squamous Cell Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000810,ACH-000810,SK-MEL-30,Skin,Melanoma,DepMap_ModelID_native
+CCLE,ACH-000811,ACH-000811,SK-OV-3,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,DepMap_ModelID_native
+CCLE,ACH-000813,ACH-000813,T3M-10,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000814,ACH-000814,Hs 939.T,Skin,Melanoma,DepMap_ModelID_native
+CCLE,ACH-000819,ACH-000819,LN-18,CNS/Brain,Adult-Type Diffuse Glioma,DepMap_ModelID_native
+CCLE,ACH-000820,ACH-000820,SW403,Bowel,Colorectal Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000822,ACH-000822,SK-MEL-24,Skin,Melanoma,DepMap_ModelID_native
+CCLE,ACH-000823,ACH-000823,KYSE-140,Esophagus/Stomach,Esophageal Squamous Cell Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000824,ACH-000824,KYSE-510,Esophagus/Stomach,Esophageal Squamous Cell Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000826,ACH-000826,CAL-12T,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000827,ACH-000827,WM793,Skin,Melanoma,DepMap_ModelID_native
+CCLE,ACH-000828,ACH-000828,ZR-75-30,Breast,Invasive Breast Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000832,ACH-000832,CAL 27,Head and Neck,Head and Neck Squamous Cell Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000835,ACH-000835,GCT,Soft Tissue,Undifferentiated Pleomorphic Sarcoma/Malignant Fibrous Histiocytoma/High-Grade Spindle Cell Sarcoma,DepMap_ModelID_native
+CCLE,ACH-000837,ACH-000837,NCI-H322,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000838,ACH-000838,AMO-1,Lymphoid,Mature B-Cell Neoplasms,DepMap_ModelID_native
+CCLE,ACH-000839,ACH-000839,SCaBER,Bladder/Urinary Tract,Bladder Squamous Cell Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000841,ACH-000841,NCI-H2087,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000842,ACH-000842,SW 480,Bowel,Colorectal Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000843,ACH-000843,HARA,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000845,ACH-000845,NCI-H1373,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000846,ACH-000846,FaDu,Head and Neck,Head and Neck Squamous Cell Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000847,ACH-000847,HGC-27,Esophagus/Stomach,Esophagogastric Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000848,ACH-000848,JHH-7,Liver,Hepatocellular Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000849,ACH-000849,MDA-MB-468,Breast,Invasive Breast Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000851,ACH-000851,MOR/CPR,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000853,ACH-000853,NCI-H661,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000855,ACH-000855,KYSE-150,Esophagus/Stomach,Esophageal Squamous Cell Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000857,ACH-000857,CAL-85-1,Breast,Invasive Breast Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000858,ACH-000858,KNS-62,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000859,ACH-000859,HCC1954,Breast,Invasive Breast Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000860,ACH-000860,NCI-H358,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000862,ACH-000862,KMBC-2,Bladder/Urinary Tract,Bladder Urothelial Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000863,ACH-000863,DBTRG-05MG,CNS/Brain,Adult-Type Diffuse Glioma,DepMap_ModelID_native
+CCLE,ACH-000865,ACH-000865,KYSE-450,Esophagus/Stomach,Esophageal Squamous Cell Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000866,ACH-000866,NCI-H1048,Lung,Lung Neuroendocrine Tumor,DepMap_ModelID_native
+CCLE,ACH-000869,ACH-000869,NCI-H1568,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000876,ACH-000876,MDA-MB-415,Breast,Invasive Breast Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000877,ACH-000877,EB1,Lymphoid,Mature B-Cell Neoplasms,DepMap_ModelID_native
+CCLE,ACH-000878,ACH-000878,HCC-15,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000879,ACH-000879,MFE-296,Uterus,Endometrial Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000884,ACH-000884,MDA-MB-435S,Skin,Melanoma,DepMap_ModelID_native
+CCLE,ACH-000885,ACH-000885,TOV-21G,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,DepMap_ModelID_native
+CCLE,ACH-000886,ACH-000886,NCI-H2009,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000888,ACH-000888,NCI-H1793,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000889,ACH-000889,KMM-1,Lymphoid,Mature B-Cell Neoplasms,DepMap_ModelID_native
+CCLE,ACH-000890,ACH-000890,SW 1271,Lung,SMARCA4-deficient undifferentiated tumor,DepMap_ModelID_native
+CCLE,ACH-000892,ACH-000892,NCI-H1563,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000893,ACH-000893,NCI-H1651,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000894,ACH-000894,NCI-H1869,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000899,ACH-000899,WM88,Skin,Melanoma,DepMap_ModelID_native
+CCLE,ACH-000900,ACH-000900,NCI-H23,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000905,ACH-000905,5637,Bladder/Urinary Tract,Bladder Urothelial Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000906,ACH-000906,ES-2,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,DepMap_ModelID_native
+CCLE,ACH-000909,ACH-000909,JHUEM-2,Uterus,Endometrial Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000910,ACH-000910,MDA-MB-453,Breast,Invasive Breast Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000911,ACH-000911,NUGC-3,Esophagus/Stomach,Esophagogastric Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000912,ACH-000912,NCI-H2286,Lung,Lung Neuroendocrine Tumor,DepMap_ModelID_native
+CCLE,ACH-000913,ACH-000913,ESS-1,Uterus,Uterine Sarcoma/Mesenchymal,DepMap_ModelID_native
+CCLE,ACH-000914,ACH-000914,HT,Lymphoid,Mature B-Cell Neoplasms,DepMap_ModelID_native
+CCLE,ACH-000915,ACH-000915,IPC-298,Skin,Melanoma,DepMap_ModelID_native
+CCLE,ACH-000916,ACH-000916,NCI-H1573,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000918,ACH-000918,MOLT-16,Lymphoid,T-Lymphoblastic Leukemia/Lymphoma,DepMap_ModelID_native
+CCLE,ACH-000919,ACH-000919,IM95,Esophagus/Stomach,Esophagogastric Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000921,ACH-000921,NCI-H157-DM,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000924,ACH-000924,NCI-H2172,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000925,ACH-000925,DV-90,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000927,ACH-000927,BT-474,Breast,Invasive Breast Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000930,ACH-000930,HCC1569,Breast,Invasive Breast Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000931,ACH-000931,HMCB,Skin,Melanoma,DepMap_ModelID_native
+CCLE,ACH-000932,ACH-000932,SNU-1,Esophagus/Stomach,Esophagogastric Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000936,ACH-000936,EFO-27,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,DepMap_ModelID_native
+CCLE,ACH-000940,ACH-000940,AN3 CA,Uterus,Endometrial Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000941,ACH-000941,HEC-1-B,Uterus,Endometrial Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000943,ACH-000943,RKO,Bowel,Colorectal Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000945,ACH-000945,NCI-H650,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000946,ACH-000946,HEC-265,Uterus,Endometrial Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000953,ACH-000953,SUP-T1,Lymphoid,T-Lymphoblastic Leukemia/Lymphoma,DepMap_ModelID_native
+CCLE,ACH-000954,ACH-000954,HEC-1-A,Uterus,Endometrial Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000956,ACH-000956,22Rv1,Prostate,Prostate Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000958,ACH-000958,SW48,Bowel,Colorectal Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000960,ACH-000960,Reh,Lymphoid,B-Cell Acute Lymphoblastic Leukemia,DepMap_ModelID_native
+CCLE,ACH-000961,ACH-000961,Ishikawa (Heraklio) 02 ER-,Uterus,Endometrial Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000962,ACH-000962,OC 314,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,DepMap_ModelID_native
+CCLE,ACH-000963,ACH-000963,CCK-81,Bowel,Colorectal Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000965,ACH-000965,RL95-2,Uterus,Endometrial Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000966,ACH-000966,IGROV1,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,DepMap_ModelID_native
+CCLE,ACH-000967,ACH-000967,SNU-C2A,Bowel,Colorectal Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000971,ACH-000971,HCT 116,Bowel,Colorectal Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000972,ACH-000972,HEC-151,Uterus,Endometrial Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000973,ACH-000973,639-V,Bladder/Urinary Tract,Urethral Cancer,DepMap_ModelID_native
+CCLE,ACH-000974,ACH-000974,SNG-M,Uterus,Endometrial Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000976,ACH-000976,HuCCT1,Biliary Tract,Intraductal Papillary Neoplasm of the Bile Duct,DepMap_ModelID_native
+CCLE,ACH-000978,ACH-000978,EN,Uterus,Endometrial Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000979,ACH-000979,DU 145,Prostate,Prostate Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000980,ACH-000980,NCI-H1155,Lung,Non-Small Cell Lung Cancer,DepMap_ModelID_native
+CCLE,ACH-000983,ACH-000983,KCL-22,Myeloid,Myeloproliferative Neoplasms,DepMap_ModelID_native
+CCLE,ACH-000984,ACH-000984,HEC-6,Uterus,Endometrial Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000985,ACH-000985,LS411N,Bowel,Colorectal Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-000987,ACH-000987,MeWo,Skin,Melanoma,DepMap_ModelID_native
+CCLE,ACH-000988,ACH-000988,MFE-319,Uterus,Endometrial Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000994,ACH-000994,HEC-59,Uterus,Endometrial Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000995,ACH-000995,JURKAT,Lymphoid,T-Lymphoblastic Leukemia/Lymphoma,DepMap_ModelID_native
+CCLE,ACH-000996,ACH-000996,HEC-251,Uterus,Endometrial Carcinoma,DepMap_ModelID_native
+CCLE,ACH-000997,ACH-000997,HCT-15,Bowel,Colorectal Adenocarcinoma,DepMap_ModelID_native
+CCLE,ACH-001041,ACH-001041,CHL-1-DM,Skin,Melanoma,DepMap_ModelID_native
+CCLE,ACH-001048,ACH-001048,COV504,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,DepMap_ModelID_native
+CCLE,ACH-001129,ACH-001129,MONO-MAC-1,Myeloid,Acute Myeloid Leukemia,DepMap_ModelID_native
+CCLE,ACH-001145,ACH-001145,OC 316,Ovary/Fallopian Tube,Ovarian Epithelial Tumor,DepMap_ModelID_native
+CCLE,ACH-001190,ACH-001190,SK-MEL-2,Skin,Melanoma,DepMap_ModelID_native
+CCLE,ACH-001239,ACH-001239,WM-266-4,Skin,Melanoma,DepMap_ModelID_native
+CCLE,ACH-001306,ACH-001306,8305C,Thyroid,Anaplastic Thyroid Cancer,DepMap_ModelID_native
+CCLE,ACH-001307,ACH-001307,8505C,Thyroid,Anaplastic Thyroid Cancer,DepMap_ModelID_native
+CCLE,ACH-001318,ACH-001318,PLC/PRF/5,Liver,Hepatocellular Carcinoma,DepMap_ModelID_native

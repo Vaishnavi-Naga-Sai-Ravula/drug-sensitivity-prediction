@@ -1,0 +1,39 @@
+{
+  "hardware_and_software": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "logical_cpu_cores": 16,
+    "python_version": "3.13.7",
+    "torch_version": "2.14.1+cpu",
+    "torch_num_threads": 10,
+    "device": "cpu",
+    "warmup_calls": 1,
+    "concurrency": "single-process sequential benchmark"
+  },
+  "workloads": {
+    "single_pair_inference_1_pair": {
+      "reps": 25,
+      "mean_ms": 249.38,
+      "median_ms": 232.3,
+      "p95_ms": 374.56,
+      "min_ms": 185.4,
+      "max_ms": 395.96
+    },
+    "batch_10_pairs_inference": {
+      "reps": 20,
+      "mean_ms": 266.8,
+      "median_ms": 240.06,
+      "p95_ms": 366.42,
+      "min_ms": 214.41,
+      "max_ms": 461.01
+    },
+    "full_144_drug_single_cell_insilico_screen": {
+      "reps": 10,
+      "mean_ms": 1022.32,
+      "median_ms": 1034.97,
+      "p95_ms": 1235.56,
+      "min_ms": 787.37,
+      "max_ms": 1245.79
+    }
+  }
+}

@@ -65,7 +65,7 @@ def _build_wetlab_brief_md(cell: str, source: str, frame: pd.DataFrame, latency_
     sha = inference_model_sha256(source)
     top10 = frame.head(10)
     lines = [
-        f"# BIOVYRA Wet-Lab Prioritization Brief — {cell_name} ({cell})",
+        f"# BIOVYRA In Silico Computational Prioritization Brief — {cell_name} ({cell})",
         "",
         f"- **Generated (UTC):** {datetime.now(timezone.utc).isoformat(timespec='seconds')}",
         f"- **Cancer / Lineage Annotation:** {cancer_type}",
@@ -96,12 +96,12 @@ def _build_wetlab_brief_md(cell: str, source: str, frame: pd.DataFrame, latency_
 
 
 def render_wetlab_screening(bundle, cell: str) -> None:
-    """Real-time all-drug screening panel for wet-lab hypothesis prioritization."""
-    with st.expander("🧪 Real-time wet-lab drug screening · rank all supported compounds for this cell line"):
+    """Real-time all-drug in silico screening panel for computational prioritization."""
+    with st.expander("🧪 Real-time in silico drug screening · rank all supported compounds for this cell line"):
         st.caption(
-            "Instead of testing dozens of compounds blindly in wet-lab assays, screen every feature-complete compound "
-            "for this cancer cell line in real time. Outputs are exploratory cell-line prioritization aids — always confirm "
-            "experimentally and never use as clinical treatment advice."
+            "Screen every feature-complete compound for this cancer cell line in real time using the online serving FNN. "
+            "Outputs are exploratory in silico prioritization aids — they do not model in-vivo toxicity or pharmacokinetics, "
+            "require experimental confirmation, and are never clinical treatment advice."
         )
         revisions = tuple(inference_model_version(s) for s in ("GDSC", "CCLE"))
         key = (bundle.name, cell, revisions, "wetlab-screen-v2")
@@ -148,7 +148,7 @@ def render_wetlab_screening(bundle, cell: str) -> None:
             key=f"wetlab_drug_kw_{bundle.name}",
         ).strip()
         tier_filter = wf2.selectbox(
-            "Filter by wet-lab priority tier",
+            "Filter by computational priority tier",
             [
                 "All tiers",
                 "Priority 1 · High Relative Sensitivity Candidate",
@@ -213,7 +213,7 @@ def render_wetlab_screening(bundle, cell: str) -> None:
                 columns={
                     "screening_rank": "Rank",
                     "drug": "Compound",
-                    "wetlab_priority_tier": "Exploratory Wet-Lab Tier",
+                    "wetlab_priority_tier": "In Silico Priority Tier",
                     "predicted_ic50_uM_assuming_source_unit": "Predicted IC50 (µM*)",
                     "observed_ic50_uM_assuming_source_unit": "Measured IC50 (µM*)",
                     "predicted_ic50_zscore": "Relative IC50 Z",
@@ -235,7 +235,7 @@ def render_wetlab_screening(bundle, cell: str) -> None:
             key=f"dl_wetlab_csv_{cell}",
         )
         d2.download_button(
-            "Download wet-lab prioritization brief (.md)",
+            "Download in silico prioritization brief (.md)",
             brief_md,
             f"biovyra_wetlab_brief_{cell}.md",
             "text/markdown",
@@ -276,7 +276,7 @@ def render_readiness_ribbon() -> None:
       <div class="readiness-pill">
         <div class="pill-kicker"><span class="status-dot"></span>API &amp; Lab Reference</div>
         <strong>FastAPI + Docker Ready</strong>
-        <span>Research wet-lab prioritization reference; never a substitute for clinical validation.</span>
+        <span>In silico computational prioritization reference; never a substitute for clinical validation.</span>
       </div>
     </div>
     """
@@ -340,36 +340,36 @@ def render_v8_pair_panel(
 
     if rec is not None:
         champ_val = rec["v8_super_eb"]
-        heading = "#### 🏆 Biovyra v8 Champion Super-Ensemble (5×10-Fold GDSC Out-of-Fold Estimate)"
-        metric_prefix = "v8"
+        heading = "#### Biovyra v8 Offline 5×10-Fold OOF Ensemble Estimate (Cached GDSC Matrix-Completion Lookup)"
+        metric_prefix = "v8 OOF"
         footer = (
-            "Strictly out-of-fold estimate from the SHA-256 verified **Biovyra v8 5-Paper Super-Ensemble** "
-            "(5×10-fold CV across all 37,732 GDSC pairs: **MAE 0.2515 · MSE 0.11645 · RMSE 0.3412 · R² 0.9196 · PCC 0.9590**). "
-            "The fast 9 MB live FNN below powers real-time 30-pass MC Dropout uncertainty, exact 5-group SHAP waterfalls, and novel untested pairs."
+            "Offline out-of-fold estimate retrieved from the SHA-256 audited **Biovyra v8 5×10-Fold Repeated-CV Ensemble** "
+            "(144-drug GDSC pair-interpolation benchmark, N=37,732: **MAE 0.2515 · MSE 0.11645 · RMSE 0.3412 · R² 0.9196 · PCC 0.9590**). "
+            "**Model Separation Notice:** The online serving FNN (`artifacts/model.pt`, holdout RMSE 0.4197) shown below is a distinct lower-capacity model "
+            "that generates real-time 30-pass MC Dropout spread, exact 5-group SHAP waterfalls, and novel untested-pair inference."
         )
-        fallback_m4 = ("v8 Global RMSE", "0.3412", "-0.0088 vs 0.35 paper", "inverse")
-        fallback_m5 = ("v8 Global R² / PCC", "0.9196 / 0.9590")
+        fallback_m4 = ("v8 OOF RMSE (144-drug)", "0.3412", "-0.0368 vs matched FNN", "inverse")
+        fallback_m5 = ("v8 OOF R² / PCC", "0.9196 / 0.9590")
     elif source == "CCLE" and not cross_source:
         champ_val = float(mc_summary["mean"]) if (mc_summary and mc_summary.get("mean") is not None) else float(live_pred)
-        heading = "#### 🏆 Biovyra Joint GDSC+CCLE Champion Ensemble (Source-Calibrated + 30-Pass MC Mean)"
-        metric_prefix = "CCLE Champion"
+        heading = "#### Biovyra Joint GDSC+CCLE Source-Calibrated Ensemble (Online 30-Pass MC Mean)"
+        metric_prefix = "Joint CCLE"
         footer = (
-            "Served by the **Biovyra Joint GDSC+CCLE Source-Calibrated Champion + 30-Pass MC Ensemble** "
-            "(evaluated on 96 strictly unseen CCLE cell lines / 2,134 pairs: **MAE 0.2637 · RMSE 0.4322 · R² 0.7359 · PCC 0.8616**, "
-            "cutting CCLE assay-cap error by **70.1%** vs. GDSC-only transfer `MAE 0.8862`). "
-            "*(Note: Biovyra v8 5×10-fold OOF covers GDSC's 37,732 pairs strictly; CCLE pairs automatically route to this Joint CCLE Champion.)*"
+            "Served live by the **Biovyra Joint GDSC+CCLE Source-Calibrated FNN + 30-Pass MC Mean** "
+            "(evaluated on 74 confirmed biologically disjoint CCLE test cell lines / 1,641 pairs and 96 source-ID held-out lines / 2,134 pairs). "
+            "*(Note: Offline Biovyra v8 5×10-fold OOF covers GDSC's 37,732 matrix-completion pairs only; CCLE queries route to this online source-calibrated model.)*"
         )
-        fallback_m4 = ("Unseen-Cell CCLE MAE", "0.2637", "-70.1% vs GDSC-only", "inverse")
-        fallback_m5 = ("Unseen-Cell CCLE PCC", "0.8616")
+        fallback_m4 = ("CCLE Held-Out MAE", "0.2647", "Source-calibrated", "off")
+        fallback_m5 = ("CCLE Held-Out PCC", "0.8598")
     else:
         champ_val = float(mc_summary["mean"]) if (mc_summary and mc_summary.get("mean") is not None) else float(live_pred)
-        route_note = "Joint GDSC+CCLE Cross-Source" if cross_source else "GDSC Live Neural"
-        heading = f"#### 🏆 Biovyra Live 30-Pass MC Ensemble ({route_note} · Exploratory Novel Pair)"
-        metric_prefix = "Ensemble"
+        route_note = "Joint GDSC+CCLE Cross-Source" if cross_source else "GDSC Online Serving FNN"
+        heading = f"#### Biovyra Online 30-Pass MC Ensemble ({route_note} · Exploratory Novel Pair)"
+        metric_prefix = "Online MC"
         footer = (
-            f"Real-time **30-Pass Monte Carlo Dropout Ensemble Mean** via **{route_note}** route. "
-            "Because this drug × cell combination has no prior laboratory record in GDSC's 37,732-pair `v8` CV corpus, "
-            "Biovyra runs live multi-pass neural inference with full uncertainty spread and exact 5-group SHAP attribution."
+            f"Real-time **30-Pass Monte Carlo Dropout Mean** via the **{route_note}** serving checkpoint. "
+            "Because this drug × cell combination is absent from GDSC's offline 37,732-pair `v8` OOF table, "
+            "Biovyra runs live neural inference from the online serving FNN with corresponding MC spread and exact 5-group SHAP attribution."
         )
         mc_sd = float(mc_summary["sd"]) if (mc_summary and mc_summary.get("sd") is not None) else None
         fallback_m4 = ("MC Dropout Spread (σ)", "—" if mc_sd is None else f"±{mc_sd:.4f}", None, "off")
@@ -407,44 +407,43 @@ def render_v8_pair_panel(
 
 
 def render_benchmark_showcase(*, expanded: bool = False, key_suffix: str = "overview") -> None:
-    """Display the verified 5x10-fold CV progression (v1 -> Biovyra v8 Champion Super-Ensemble)."""
-    with st.expander("🏆 Verified Research Progression · v1 → Biovyra v8 Super-Ensemble (5×10-Fold CV vs PathDSP)", expanded=expanded):
+    """Display the audited 5x10-fold CV progression (v1 -> Biovyra v8 Offline Ensemble)."""
+    with st.expander("📊 Audited Benchmark Progression · v1 Serving FNN → Biovyra v8 Offline 5×10-Fold Ensemble", expanded=expanded):
         st.markdown(
             """
             <div class="benchmark-banner">
-              <div class="eyebrow">5×10-FOLD REPEATED CROSS-VALIDATION BENCHMARK (ALL 37,732 GDSC PAIRS · ZERO LEAKAGE)</div>
-              <h4>Biovyra v8: RMSE 0.3412 &amp; MSE 0.11645 — Strictly Beating PathDSP Table 1 RMSE/MSE (R² = 0.92, PCC = 0.96)</h4>
-              <p>Built across 50 outer folds fusing 5 research papers (PathDSP + PASO + DeepCCDS + Precily + DiffRank) with
-              Bi-Axial Attention, ARD-DD Matérn/Laplace/RBF kernels, L1/L2 GBDT/CatBoost, and Bi-Level Empirical-Bayes stacking.
-              SHA-256 audited in <code>outputs_v8_local/</code> and integrated live into Predict while keeping the 9 MB real-time FNN
-              (<code>artifacts/model.pt</code>) untouched for instant interactive SHAP &amp; 30-pass MC Dropout.</p>
+              <div class="eyebrow">GDSC 144-DRUG PAIR-INTERPOLATION BENCHMARK (37,732 PAIRS · PROTOCOL-SEPARATED SUMMARY)</div>
+              <h4>Biovyra v8 (5×10-Fold Bagged OOF): RMSE 0.3412 · MAE 0.2515 · R² 0.9196 · PCC 0.9590</h4>
+              <p>Offline 50-fold matrix-completion ensemble combining pathway-enriched neural architectures, ARD multi-kernel
+              ridge/Huber/SVR, GBDT/CatBoost, and bi-level empirical-Bayes stacking (SHA-256 audited in <code>outputs_v8_local/</code>).
+              Note: Offline v8 OOF lookup is strictly separated from the online 9 MB serving FNN (<code>artifacts/model.pt</code>, holdout RMSE 0.4197)
+              used for live novel-pair inference, SHAP, and MC Dropout.</p>
             </div>
             """,
             unsafe_allow_html=True,
         )
         m1, m2, m3, m4, m5, m6 = st.columns(6)
-        m1.metric("Biovyra v8 RMSE", "0.3412", delta="-0.0088 vs 0.35 paper", delta_color="inverse")
-        m2.metric("Biovyra v8 MSE", "0.11645", delta="-0.00605 vs 0.1225", delta_color="inverse")
-        m3.metric("Biovyra v8 MAE", "0.2515", delta="Inside 0.24 ± 0.02", delta_color="off")
-        m4.metric("Biovyra v8 R²", "0.9196", delta="0.92 (2-dec) · +0.0182 vs FNN", delta_color="off")
-        m5.metric("Biovyra v8 PCC", "0.9590", delta="0.96 (2-dec) · +0.0096 vs FNN", delta_color="off")
-        m6.metric("Spearman ρ", "0.9385", delta="+0.0241 vs v1")
+        m1.metric("Biovyra v8 RMSE", "0.3412", delta="-0.0368 vs matched FNN", delta_color="inverse")
+        m2.metric("Biovyra v8 MSE", "0.11645", delta="-0.02643 vs matched FNN", delta_color="inverse")
+        m3.metric("Biovyra v8 MAE", "0.2515", delta="-0.0268 vs matched FNN", delta_color="inverse")
+        m4.metric("Biovyra v8 R²", "0.9196", delta="+0.0182 vs matched FNN", delta_color="off")
+        m5.metric("Biovyra v8 PCC", "0.9590", delta="+0.0096 vs matched FNN", delta_color="off")
+        m6.metric("Spearman ρ", "0.9385", delta="+0.0126 vs matched FNN")
 
         dark = st.session_state.get("dark_mode", False)
         show_chart(benchmark_progression_chart(dark=dark), key=f"benchmark_progression_{key_suffix}")
         table = pd.DataFrame(RESEARCH_PROGRESSION)
         st.dataframe(table, hide_index=True, width="stretch")
         st.info(
-            "**Wet-Lab Assay Noise-Floor Audit (Why MAE Plateaus Near 0.25 Without Leakage):** "
-            "Identical-mechanism sister drugs tested on the same cell lines show negative out-of-fold residual correlations "
-            "(I-BET-762 ↔ OTX015 `r = −0.301`, PD0325901 ↔ Trametinib `r = −0.260`, Vinblastine ↔ Vinorelbine `r = −0.257`, "
-            "Docetaxel ↔ Paclitaxel `r = −0.250`, ABT737 ↔ Navitoclax `r = −0.230`) — mathematically confirming our ensemble "
-            "has saturated shared biological signal and reached GDSC's wet-lab replicate noise floor."
+            "**Exploratory Cross-Compound Residual Audit (Important Methodological Caveat):** "
+            "Related compounds sharing a target class tested on overlapping GDSC cell lines exhibit negative out-of-fold residual correlations. "
+            "Because distinct sister compounds are not technical replicate assays of the same drug–cell intervention, these correlations are reported "
+            "strictly as an exploratory cross-compound residual analysis rather than proof of an experimental assay noise floor."
         )
         st.caption(
-            "Protocol transparency: v1/v2 used an 80/20 GDSC split (7,547 test pairs); Reproduced PathDSP Author FNN & v3–v6 used "
-            "leak-free 10-fold CV (all 37,732 GDSC pairs); Biovyra v7 & v8 used PathDSP's exact 5×10-fold repeated CV (50 folds, seeds 42–46). "
-            "Separately, the Joint GDSC+CCLE adapted checkpoint (`artifacts/ccle_adapted/`) evaluates 96 strictly unseen CCLE cell lines (2,134 pairs: MAE 0.2647, PCC 0.8598)."
+            "Protocol separation notice: v1/v2 used an 80/20 GDSC split (7,547 test pairs); Matched PathDSP Author FNN & v3–v6 used "
+            "Repeat-1 10-fold CV (37,732 GDSC pairs); Biovyra v7 & v8 used 5×10-fold repeated CV (50 folds, seeds 42–46; single-repeat v7 mean RMSE 0.3482 ± 0.0006, 5-repeat bagged v8 RMSE 0.3412). "
+            "Published PathDSP Table 1 (153 drugs, RMSE 0.35 ± 0.02, MAE 0.24 ± 0.02) is historical literature context, not a directly matched split."
         )
 
 

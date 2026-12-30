@@ -1,0 +1,31 @@
+{
+  "strict_disjoint_cohort": {
+    "cells": 74,
+    "pairs": 1641
+  },
+  "source_id_cohort": {
+    "cells": 96,
+    "pairs": 2134
+  },
+  "gdsc_heldout_preservation_by_weight": {
+    "6b_source_calibrated_joint_wG50_wC50": {
+      "n": 7724,
+      "mae": 0.46059269890404125,
+      "mse": 0.38047690043274335,
+      "rmse": 0.6168280963386341,
+      "r2": 0.7375436004265086,
+      "pcc": 0.8597829949949632,
+      "spearman": 0.8032420556610409
+    },
+    "6c_source_calibrated_joint_wG25_wC75": {
+      "n": 7724,
+      "mae": 0.4451313761770109,
+      "mse": 0.35062328845662366,
+      "rmse": 0.5921345188862271,
+      "r2": 0.7581368913847897,
+      "pcc": 0.8713240266478357,
+      "spearman": 0.8214756639436526
+    }
+  },
+  "elapsed_seconds": 924.4
+}

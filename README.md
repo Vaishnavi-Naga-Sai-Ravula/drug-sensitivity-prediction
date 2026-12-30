@@ -1,78 +1,73 @@
-# Biovyra — Computational Oncology Studio
-### Explainable Cancer Drug Sensitivity Prediction Through Multi-Omic Pathway Enrichment
+# BIOVYRA — Computational Oncology Studio
+### Multi-Kernel Pathway-Enriched Ensemble Modeling and Source-Calibrated Adaptation for Cancer Drug Sensitivity Prediction
 
 - **Live Deployed Web Platform:** [https://biovyra.streamlit.app](https://biovyra.streamlit.app)
 - **GitHub Repository:** [https://github.com/Vaishnavi-Naga-Sai-Ravula/drug-sensitivity-prediction](https://github.com/Vaishnavi-Naga-Sai-Ravula/drug-sensitivity-prediction)
+- **Authors:** R. Vaishnavi Naga Sai & A.V.S. Sharvani (Dept. of CSE, Keshav Memorial Engineering College, Uppal, Hyderabad)
 
-**Biovyra** is a full-stack, research-grade precision oncology platform built on **PathDSP** (Tang & Gottlieb, *Scientific Reports* 2021) and extended with the core biological methods and limitation resolutions of **four additional peer-reviewed papers**: **DeepCCDS** (Wu et al., *Adv. Sci.* 2025), **PASO** (Wu et al., *PLOS Comput. Biol.* 2025), **Precily** (Chawla et al., *Nature Comm.* 2022), and **Wang et al.** (*BMC Med. Genomics* 2019).
+**BIOVYRA** is a pathway-enriched cancer drug sensitivity modeling framework and research web/API studio extending **PathDSP** (Tang & Gottlieb, *Scientific Reports* 2021) with biological representations and evaluation controls informed by **DrEval** (Bernett et al., *Nature Communications* 2026), **Xia et al.** (*Briefings in Bioinformatics* 2022), **DeepCCDS** (Wu et al., *Adv. Sci.* 2025), **PASO** (Wu et al., *PLOS Comput. Biol.* 2025), **Precily** (Chawla et al., *Nature Comm.* 2022), and **Wang et al.** (*BMC Med. Genomics* 2019).
 
-> **Research Scope Notice:** Biovyra is a cell-line computational oncology decision-support tool for research and wet-lab hypothesis prioritization. It is **not** validated for clinical diagnosis, patient treatment selection, or dosing.
+> **Research Scope Notice:** BIOVYRA is a cell-line computational oncology decision-support tool for **in silico screening and computational hypothesis prioritization**. It does not model in-vivo pharmacokinetics, toxicity, or patient outcomes and is **not** clinically validated.
 
 ---
 
-## Verified Benchmark Results (100% Out-of-Fold / Held-Out Test Data, SHA-256 Verified)
+## Q1-Revised Scientific Benchmark Results (100% Out-of-Fold / Held-Out Data, SHA-256 Verified)
 
-All headline metrics are computed **strictly on unseen test / out-of-fold data only** (never on training data), with zero data leakage and SHA-256 evidence manifests.
+All headline benchmarks are strictly separated by validation protocol, cohort identity, and model tier (`experiments/X01..X16/`).
 
-### 1. GDSC Primary Benchmark (`37,732` Drug–Cell Pairs · 144 Drugs × 319 Cell Lines)
+### 1. Matched 144-Drug GDSC Pair-Interpolation Benchmark (`37,732` Pairs · 144 Drugs × 319 Cell Lines)
 
-| Model / Benchmark | Protocol | MAE (↓) | MSE (↓) | RMSE (↓) | R² (↑) | PCC (↑) | Spearman (↑) |
+| Model / Benchmark | Protocol & Scope | MAE (↓) | RMSE (↓) | R² (↑) | Within-Drug R² | PCC (↑) | Spearman (↑) |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| `v1` Live Serving FNN (`artifacts/model.pt`) | GDSC 80/20 Random Pair Holdout (`7,547` test pairs) | `0.3097` | `0.17613` | `0.4197` | `0.8800` | `0.9385` | `0.9144` |
-| Reproduced Exact PathDSP Author FNN | GDSC 10-Fold CV (`37,732` OOF pairs) | `0.2783` | `0.14288` | `0.3780` | `0.9014` | `0.9494` | `0.9259` |
-| `Super v5+v6` Bi-Level EB Ensemble | GDSC 10-Fold CV (`37,732` OOF pairs) | `0.2560` | `0.12074` | `0.3475` | `0.9167` | `0.9574` | `0.9365` |
-| `Biovyra v7` 5-Paper Fusion (`5×10` CV) | GDSC 5×10-Fold CV (`50` folds, `37,732` OOF pairs) | `0.2521` | `0.11717` | `0.3423` | `0.9191` | `0.9587` | `0.9384` |
-| **`Biovyra v8` Champion Super-Ensemble** | **GDSC 5×10-Fold CV + Aux9 + Matérn-3/2 (`37,732` OOF)** | **`0.2515`** | **`0.11645`** | **`0.3412`** | **`0.9196`** | **`0.9590`** | **`0.9385`** |
-| **Biovyra v8 (2-Decimal Paper Format)** | **Exact PathDSP Table 1 Format** | **`0.25`** | **`0.12`** | **`0.34`** | **`0.92`** | **`0.96`** | **`0.94`** |
-| PathDSP Paper Reference (Table 1) | Published 5×10-Fold CV (153 drugs, 2 decimals) | `0.24 ± 0.02` | `0.1225`* | `0.35 ± 0.02` | `0.92` | `0.96` | — |
+| *Historical PathDSP [1] (Non-Matched Context)* | *Published 5×10 CV (153 drugs, 2 decimals)* | *`0.24 ± 0.02`* | *`0.35 ± 0.02`* | *`0.92`* | *—* | *`0.96`* | *—* |
+| Additive Drug + Cell Ridge (`X7` DrEval Control) | Repeat-1 10-Fold CV (`37,732` pairs) | `0.3787` | `0.5085` | `0.8216` | `0.3969` | `0.9064` | `0.8728` |
+| CatBoost (`1,031` PathDSP features, `X7`) | Repeat-1 10-Fold CV (`37,732` pairs) | `0.3476` | `0.4666` | `0.8498` | `0.4922` | `0.9220` | `0.8912` |
+| XGBoost (`1,031` PathDSP features, `X7`) | Repeat-1 10-Fold CV (`37,732` pairs) | `0.3387` | `0.4557` | `0.8567` | `0.5157` | `0.9257` | `0.8953` |
+| Biased ALS Matrix Factorization (`r=20`, `X7`) | Repeat-1 10-Fold CV (`37,732` pairs) | `0.2960` | `0.4022` | `0.8884` | `0.6227` | `0.9428` | `0.9179` |
+| Matched PathDSP Author FNN (`144` drugs) | Repeat-1 10-Fold CV (`37,732` pairs) | `0.2783` | `0.3780` | `0.9014` | — | `0.9494` | `0.9259` |
+| Tier-2 Online Serving FNN (`artifacts/model.pt`) | GDSC 80/20 Holdout (`7,547` test pairs) | `0.3097` | `0.4197` | `0.8800` | — | `0.9385` | `0.9144` |
+| BIOVYRA v7 (Single-Repeat Mean ± SD) | 5×10-Fold CV (5 single repeats, seeds 42–46) | `0.2564 ± 0.0005` | `0.3482 ± 0.0006` | `0.9163` | — | `0.9573` | `0.9363` |
+| BIOVYRA v7 (5× Bagged OOF, No Aux9) | 5×10-Fold Bagged Consensus (`37,732` OOF) | `0.2521` | `0.3423` | `0.9191` | `0.7267` | `0.9587` | `0.9384` |
+| **BIOVYRA v8 Offline 5×10-Fold Ensemble** | **5×10-Fold Bagged OOF + Aux9 + Matérn (`37,732`)** | **`0.2515`** | **`0.3412`** | **`0.9196`** | **`0.7284`** | **`0.9590`** | **`0.9385`** |
 
-*\*`0.1225 = 0.35²` implied MSE. On identical-mechanism sister drugs (`I-BET-762 ↔ OTX015 r = −0.301`, `PD0325901 ↔ Trametinib r = −0.260`, `Vinblastine ↔ Vinorelbine r = −0.257`, `Docetaxel ↔ Paclitaxel r = −0.250`, `ABT737 ↔ Navitoclax r = −0.230`), `v8` residuals exhibit negative correlation, confirming saturation of shared biological signal at GDSC's wet-lab assay replicate noise floor.*
+*All `v8` improvements over the 8 DrEval baselines are statistically significant under two-way drug × cell cluster bootstrap (`B = 2,000`, `p = 0.0005`; `experiments/X08_stats/`). Exploratory cross-compound sister-drug residual correlations (`experiments/X16_sister/`) are reported strictly as an exploratory diagnostic — all prior claims of experimental assay noise-floor saturation have been formally withdrawn.*
 
-### 2. CCLE Cross-Study & Strict Unseen Cell-Line Evaluation (`10,602` Pairs · 23 Drugs × 478 Cell Lines)
+### 2. Strict Inductive Cold-Start Generalization (`X6` · Zero Aux9 & Zero Response History)
 
-| Evaluation Design | Split Type | Test Pairs | MAE (↓) | RMSE (↓) | R² (↑) | PCC (↑) |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| GDSC-only Serving FNN → CCLE External Transfer | **Strict Cross-Study Split** (`GDSC → CCLE`, 0 CCLE train rows) | `10,602` | `0.8862` | `1.0849` | `−0.5235` | `0.5835` |
-| **Joint GDSC+CCLE Adapted FNN** (`artifacts/ccle_adapted/`) | **Strict Unseen Cell-Line Split** (`96` completely unseen CCLE cells, 0% cell overlap) | **`2,134`** | **`0.2647`** | **`0.4356`** | **`0.7318`** | **`0.8598`** |
+| Cold-Start Regime (`3-Fold GroupKFold`) | Eval Pairs | Entity Mean RMSE | PathDSP FNN RMSE | CatBoost RMSE | **Inductive BIOVYRA RMSE** | **Inductive BIOVYRA R²** |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Cell-Blind** (Unseen cell lines) | `37,732` | `0.6577` | `0.6210` | `0.5843` | **`0.5678`** (`p=0.0005`) | **`0.7775`** |
+| **Cancer-Lineage-Blind** (Unseen tissues) | `37,732` | `0.6756` | `0.6554` | `0.6063` | **`0.5906`** (`p=0.0005`) | **`0.7593`** |
+| **Drug-Blind** (Unseen compounds) | `37,732` | `1.1297` | `1.1165` | `1.1288` | **`1.0561`** (`p=0.022`) | **`0.2304`** |
+| **Both-Blind** (Unseen drug × unseen cell) | `12,582` | `1.2060` | `1.1831` | `1.1717` | **`1.1189`** (`p=0.033`) | **`0.1367`** |
+| **Chemical-Cluster-Blind** (109 Morgan clusters) | `37,732` | `1.1465` | `1.2332` | `1.1612` | **`1.1383`** (`p=0.0005`) | **`0.1058`** |
 
----
+### 3. Matched Biologically Disjoint CCLE Transfer (`X4`, `X5`, `X14` · `74` Confirmed Disjoint Cells, `1,641` Pairs)
 
-## Two-Tier Live Architecture (All 3 Models Integrated Live in Biovyra)
+Canonical DepMap `Model.csv` reconciliation maps `797` source IDs (`319` GDSC + `478` CCLE) to **`762` unique biological cell lines** (`35` shared). On the frozen **74 confirmed biologically disjoint CCLE test cells (`1,641` pairs; `57.0%` right-censored at `8 µM`)**:
+- **Zero-Shot GDSC FNN:** MAE `0.8792`, RMSE `1.0670`, R² `−0.6359`
+- **CCLE Per-Drug Train Mean:** MAE `0.2857`, RMSE `0.4435`, R² `0.7174`
+- **Naive Pooled GDSC+CCLE FNN:** MAE `0.2771`, RMSE `0.4274`, R² `0.7375`
+- **CCLE-Only FNN:** MAE `0.2602`, RMSE `0.4216`, R² `0.7446`
+- **GDSC Fine-Tuned on CCLE:** MAE `0.2648`, RMSE `0.4206`, R² `0.7458`
+- **Source-Calibrated Joint GDSC+CCLE (50/50):** MAE `0.2623`, **RMSE `0.4188`**, **R² `0.7480`**, **PCC `0.8693`** (saved serving checkpoint 75/25: RMSE `0.4278`, R² `0.7370`)
 
-1. **`Biovyra v8` Champion Super-Ensemble (`outputs_v8_local/`)** — Highlighted live at the top of **Predict** (with `v8 −log₁₀(IC50)`, `IC50 µM`, unified `−log₁₀(IC50)` **Relative Z-score**, live **IC50 & Q25–Q75 Gauge**, and error delta vs. single FNN) and at the top of **Overview** & **Evaluation**. Combines Differential Bi-Axial Attention, PASO-DeepCCDS Net, PathDSP Author FNN, Multi-Kernel ARD-DD (Matérn-3/2, Laplace, RBF, Huber-IRLS, SVR), EASE, LightGBM-L1, XGBoost-L2, CatBoost-MAE, and Bi-Level Empirical Bayes stacking.
-2. **Real-Time GDSC Serving FNN (`artifacts/model.pt`, 9 MB)** — `1031 → 1000 → 800 → 500 → 100 → 1` (`ELU`, `Dropout 0.1`, `MSELoss`, `AdamW`), powering sub-second CPU predictions, 30-pass **Monte Carlo Dropout** uncertainty, **exact 5-group SHAP** Impact Bars & Waterfalls, **144-drug wet-lab screening**, and novel untested pairs.
-3. **Joint GDSC+CCLE Source-Calibrated FNN (`artifacts/ccle_adapted/model.pt`, 9 MB)** — Automatically routed for all CCLE and cross-source queries, resolving PathDSP's CCLE `8 µM` assay-cap domain shift (`MAE 0.8862 → 0.2647`).
-
----
-
-## Five-Paper Research Integration & Solved Limitations
-
-| Paper | Implemented Methods in Biovyra | Limitation Resolved |
-| :--- | :--- | :--- |
-| **PathDSP (2021)** | 1,031 multi-omic pathway features, 4-layer ELU FNN, exact 5-group & feature SHAP, 5×10-fold CV | Added 30-pass MC Dropout uncertainty, Q25–Q75 gauges, CCLE adaptation, `v8` Super-Ensemble, live 3D Web/API Studio |
-| **DeepCCDS (2025)** | DepMap CRISPR driver & target-gene essentiality, denoising encoders (`GatedPathDAE`), Gauss-Legendre **Integrated Gradients (IG)** | Added live **IG-vs-SHAP agreement audit**, MC stability intervals, and interactive web/API tools |
-| **PASO (2025)** | Aligned 196-pathway drug–cell interactions, **Mann–Whitney U + BH-FDR**, live **Log-Likelihood G-test** for mutation/CNV enrichment | Added unified `ln(IC50) ↔ −log₁₀(IC50) ↔ µM` scale bridge, Q25/Q75 bands, and real-time uncertainty |
-| **Precily (2022)** | Executable **ssGSEA** expression pathway scorer + recovered 196-pathway RNA-seq scores | Fused RNA-seq with MUT-Net, CNV-Net, DG-Net, and DepMap CRISPR rather than expression-only features |
-| **Wang et al. (2019)** | Unified executable **4-Method Pathway Scorer** (**DiffRank**, **Pathway Z-score**, **PLAGE SVD PC1**, **Mann–Whitney U**) | Replaced per-drug linear Elastic Net with pan-drug nonlinear deep + kernel ensembles (`DiffRank_196` top modality) |
-
----
-
-## Key Platform Features
-
-- **Interactive 3D WebGL Studio & 60-FPS Orbit Visualizations:** 6 interactive 3D scenes (`ui/studio.html`), plus real-time 60-FPS `▶ Orbit 3D / ⏸ Pause / ⟳ Reset` across 3D Wet-Lab Candidate Landscapes, 3D Cancer-Tissue Cohorts, 3D Error Terrain, 3D Molecular Conformers, 3D SHAP & Drug–Gene Evidence Networks, and 3D Neural Architecture.
-- **Complete 7-Workspace Clinical-Reference UI (Dark & Light Modes):**
-  1. `Overview` — Live Command Center, Telemetry Strip, Readiness Ribbon, and `Biovyra v8` Benchmark Showcase.
-  2. `Predict` — Smart **Cancer Tissue / Lineage / Disease & Keyword Filtering** (e.g., search `skin`, `melanoma`, `lung`, `MCF-7`), highlighted **`Biovyra v8`** card + **Z-score & IC50/Q25–Q75 Gauge**, Live FNN + Wet-Lab Comparison, 30-pass MC Dropout Stability, Dual-Mode SHAP (`Impact Bars` & `Waterfall`), 1-Click PDF Brief, Multi-Drug & Multi-Cell Comparisons, Tissue-Filtered Cell-Line Ranking, and 144-Drug Wet-Lab Screening.
-  3. `Explorer` — Filterable 48,334-pair GDSC+CCLE browser with Cancer Tissue/Lineage, Disease Type, and Keyword filtering plus 1-click jump to Predict.
-  4. `Evaluation` — `Biovyra v8` Top Showcase, GDSC/CCLE Holdout & Unseen-Cell Audits, 3D Error Landscape, and downloadable HTML/PDF/ZIP evidence bundles.
-  5. `Explainability` — Exact 5-Group SHAP, Gradient SHAP, DeepCCDS Integrated Gradients, IG-vs-SHAP audit, and 3D pathway networks.
-  6. `History` — Persistent multi-user SQLite WAL history (`app_data/biovyra_studio.db`, auto-created on startup) with PBKDF2-HMAC-SHA256 passkey auth (`Member Access`, `Register Lab Profile`, and instant `Explore as Guest`).
-  7. `Methods & deploy` — Executable 5-paper workflows (Precily ssGSEA, PASO G-test, 4-Method Wang+PASO Pathway Scoring, live Sanger metadata) + FastAPI/Docker deployment notes.
-- **Production REST API (`api.py`) & Docker Support (`Dockerfile`):** `/health/live`, `/health/ready`, `/v1/intended-use`, `/v1/predict`, `/v1/model-card`, **123 passing automated tests**, and a verified **128,317-pair catalog routing audit** (`0` errors).
+### 4. Uncertainty Calibration, Explanation Fidelity, & Biological Cohorts (`X10`–`X13`)
+- **Disjoint Split-Conformal Calibration (`X10`):** Corrects raw 30-pass MC Dropout undercoverage (`39.4% / 48.7% / 55.6%`) to **`80.9% / 90.5% / 95.1%`** (Serving FNN MC-Normalized) and **`80.0% / 89.3% / 94.4%`** (BIOVYRA v8 OOF) at 80%/90%/95% nominal levels.
+- **Attribution Fidelity & Sanity (`X11`):** 32-step Integrated Gradients mean completeness error `0.0068`, top-10 masking shifts predictions `7.35×` more than random-10 masking (`p = 2.9×10⁻³³`), full-network weight randomization collapses signed Spearman to `−0.011`.
+- **4 Pre-Registered CRISPR Biomarker Cohorts (`X12`):** Trametinib/MAPK (`q=0.0089`), Afatinib/EGFR-ERBB2 (`q=8.0×10⁻⁶`), Navitoclax/BCL2-BCL2L1 (`q=0.0152`), and AZD4547/FGFR (`q=0.0343`) all show concordant sensitivity gains in predicted and measured responses (with verified `HSC-39` `FGFR2 = −1.6171` single-case audit).
+- **In Silico Prioritization (`X13`):** Per-cell drug ranking `Precision@10 = 0.839`, `NDCG@10 = 0.976`; within-drug cell-line prioritization `Precision@10 = 0.488` vs. `0.023` Drug Mean and `0.216` Additive.
 
 ---
 
-## Quick Start (Local Windows / Linux / macOS)
+## Two-Tier Architecture (Strict Offline vs. Online Separation)
+
+1. **Tier 1 — Offline `BIOVYRA v8` 5×10-Fold Ensemble (`outputs_v8_local/`):** 50-fold matrix-completion OOF table (`RMSE 0.3412`) displayed in Predict, Overview, and Evaluation strictly as an offline out-of-fold lookup.
+2. **Tier 2 — Online Serving FNN (`artifacts/model.pt`, 9 MB) & Joint GDSC+CCLE FNN (`artifacts/ccle_adapted/model.pt`, 9 MB):** Powers real-time CPU inference (median `232 ms` / 1 pair, `1.03 s` / 144-drug single-cell in silico screen), 30-pass MC Dropout + conformal intervals, exact 5-group SHAP, Integrated Gradients, and FastAPI `/v1/predict`.
+
+---
+
+## Quick Start & Reproduction
 
 ```powershell
 git clone https://github.com/Vaishnavi-Naga-Sai-Ravula/drug-sensitivity-prediction.git
@@ -83,46 +78,30 @@ python -m pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Optional FastAPI service:
-```powershell
-uvicorn api:app --host 0.0.0.0 --port 8000
-```
-
-Run the full automated verification suite (`123` tests):
+Run all `123` automated functional tests:
 ```powershell
 python -m unittest discover -s tests -q
 ```
 
-Reproduce all six journal-validation tasks (per-drug mean baseline, FastAPI exact equivalence `4.77×10⁻⁷`, Q25–Q75 confusion matrices with specificity & balanced accuracy, `T = 10/30/50/100` MC Dropout sweep, functional test matrix & CPU latencies, and 6 held-out case studies):
+Reproduce the complete Q1 experimental audit suite (`X1–X16`, `A1–A14`), manuscript (`docs/Biovyra_IEEE_Research_Paper.docx`), and point-by-point reviewer response (`docs/BIOVYRA_Point_by_Point_Reviewer_Response.docx`):
 ```powershell
-python scripts/run_paper_validation_suite.py
-```
-
-Regenerate the complete IEEE two-column manuscript (`docs/Biovyra_IEEE_Research_Paper.docx`, 10 tables, 9 empirical 300-DPI figures including live cloud UI evidence):
-```powershell
-python scripts/generate_ieee_paper.py
+python scripts/q1_phase1_identity_and_leakage.py
+python scripts/q1_phase2_baselines_and_ablation.py
+python scripts/q1_phase3_ccle_and_sensitivity.py
+python scripts/q1_phase4_coldstart.py
+python scripts/q1_phase5_stats_subgroups_conformal.py
+python scripts/q1_phase6_explain_biology_ranking.py
+python scripts/q1_m40_latency_benchmark.py
+python scripts/generate_q1_revised_paper.py
+python scripts/generate_reviewer_response.py
 ```
 
 ---
 
-## Repository Data Packaging, Paper Artifacts & Raw Source Archives
+## Repository Artifacts & Upstream Licensing
 
-All processed datasets, trained serving checkpoints, biological bundles, paper validation evidence, supplementary UI/PDF/API artifacts, and verified `v8` predictions required to run **100% of Biovyra, the API, all 123 tests, the 6-task + drug-blind validation audit, and Colab training notebooks** are included directly in this repository:
-- `docs/Biovyra_IEEE_Research_Paper.docx` & `docs/paper_figures/fig1..fig9.png` — Complete IEEE manuscript & 9 empirical 300-DPI figures.
-- `docs/supplementary_evidence/` — Task 4 evidence pack: live `https://biovyra.streamlit.app` UI screenshots (`ui_01..ui_03.jpg`), real exported PDF reports (`BIOVYRA_Sample_Report_Afatinib_SIDM00003.pdf`, `BIOVYRA_HeldOut_Report_Bortezomib_SIDM00406.pdf`), and real FastAPI `/v1/predict` & `/v1/model-card` JSON payloads.
-- `docs/papers/PathDSP_Base_Paper_Tang_Gottlieb_2021.pdf` — Open-access (CC BY 4.0) PathDSP base research paper.
-- `scripts/run_paper_validation_suite.py`, `scripts/run_drug_blind_and_evidence_pack.py`, & `outputs/reviewer_validation_audit.json` — Reproducible empirical validation audit (regression CIs, per-drug baseline, drug-blind 29-unseen-drug split, Q25–Q75 specificity & balanced accuracy, `T = 10/30/50/100` MC sweep, API/PDF parity & latency, 6 held-out case studies).
-- `app_data/pathdsp_core.zip` (`5.25 MB`) — All 12 aligned GDSC & CCLE response + feature matrices (`48,334` pairs).
-- `app_data/pathdsp_v7_bio_bundle.zip` (`17.50 MB`) — Enriched 4-paper biological features (DepMap CRISPR, Rebuilt-196 RNA-seq, cancer lineage, drug–gene evidence).
-- `artifacts/` (`model.pt`, `ccle_adapted/model.pt`, manifests & metadata).
-- `outputs_v8_local/` (`out_of_fold_predictions_v8.csv`, `v8_summary.json`, `pooled_metrics.csv`, SHA-256 `evidence_manifest.json`).
-- All Colab GPU training notebooks (`PathDSP_v3` → `PathDSP_v7_PaperFusion_Colab_GPU.ipynb`) and local training/fusion scripts (`train.py`, `train_v2.py` → `train_v7_paper_fusion.py`, `run_v8_aux9_local_fusion.py`).
-
-Multi-hundred-megabyte raw upstream public source files (`OmicsCNGeneMC_WES.csv` 1.33 GB, `OmicsSomaticMutations.csv` 580 MB, `CRISPRGeneEffect.csv` 440 MB, `CRISPRGeneDependency.csv` 432 MB, `OmicsCNGeneWGS.csv` 409 MB, `9606.protein_name.links.v11.0.pkl` 311 MB, raw `input.txt` 593 MB) exceed GitHub's 100 MB per-file limit and are excluded via `.gitignore`; all features derived from them are already packaged losslessly inside `app_data/pathdsp_core.zip` and `app_data/pathdsp_v7_bio_bundle.zip`.
-
----
-
-## Attribution
-
-Base methodology and processed GDSC/CCLE pathway tables: Tang & Gottlieb, *"Explainable drug sensitivity prediction through cancer pathway enrichment,"* **Scientific Reports** 11, 3128 (2021) (MIT License preserved in `PathDSP-main/`).
-Extended with methods from Wu et al. (*Adv. Sci.* 2025, DeepCCDS), Wu et al. (*PLOS Comput. Biol.* 2025, PASO), Chawla et al. (*Nature Comm.* 2022, Precily), and Wang et al. (*BMC Med. Genomics* 2019).
+- `docs/Biovyra_IEEE_Research_Paper.docx` & `docs/paper_figures_q1/fig1..fig9.png` — Q1-revised manuscript & 9 300-DPI figures.
+- `docs/BIOVYRA_Point_by_Point_Reviewer_Response.docx` — Complete point-by-point response letter mapping `C1–C10`, `M1–M47`, `N1–N16`, `X1–X16`, and `A1–A14`.
+- `experiments/X01_matched/` through `experiments/X16_sister/` — Complete auditable CSV/JSON evidence manifests.
+- `app_data/pathdsp_core.zip` & `app_data/pathdsp_v7_bio_bundle.zip` — Derived processed feature packages (raw multi-hundred-MB upstream DepMap/GDSC/CCLE CSVs exceed GitHub's 100 MB limit and remain governed by their respective upstream public licenses: PathDSP MIT, Broad DepMap CC-BY-4.0, GDSC/Sanger, MSigDB).
+- `artifacts/` (`model.pt`, `ccle_adapted/model.pt`, manifests & metadata) & `outputs_v8_local/`.

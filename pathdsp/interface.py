@@ -45,7 +45,7 @@ def apply_theme():
 def molecular_intro(page="Overview"):
     """A responsive local illustration; no CDN, external structures or user HTML."""
     copy = {
-        "Predict": ("From pathways to predictions.", "Find a drug–cell pair, run real-time inference with MC stability & PDF reports, rank wet-lab candidates, and inspect SHAP."),
+        "Predict": ("From pathways to predictions.", "Find a drug–cell pair, run real-time inference with MC spread & PDF reports, rank in silico candidates, and inspect SHAP."),
         "Explorer": ("Search 48,334 benchmark pairs.", "Filter every measured GDSC and CCLE pair by drug, cell line, or cancer tissue, and launch directly into live inference."),
         "Evaluation": ("Evidence before confidence.", "Separate development fit, held-out performance, cross-study transfer, and verified 10-fold CV research benchmarks."),
         "Explainability": ("Understand the model’s reasoning.", "Explore in 3D how chemical fingerprints and cancer pathway enrichment drive every response estimate."),

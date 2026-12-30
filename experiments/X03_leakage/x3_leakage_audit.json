@@ -1,0 +1,26 @@
+{
+  "total_outer_folds_audited": 50,
+  "all_50_folds_zero_pair_overlap": true,
+  "test_label_corruption_invariance": {
+    "scaler_max_abs_diff": 0.0,
+    "additive_bias_pred_max_abs_diff": 0.0,
+    "q25_threshold_max_abs_diff": 0.0,
+    "passed": true
+  },
+  "aux9_audit": {
+    "aux9_drugs": [
+      "GNE-317",
+      "KRAS (G12C) Inhibitor-12",
+      "LJI308",
+      "Mirin",
+      "PRIMA-1MET",
+      "Picolinici-acid",
+      "Pyridostatin",
+      "Telomerase Inhibitor IX",
+      "YK-4-279"
+    ],
+    "overlap_with_144_evaluated_drugs": 0,
+    "regime_permission": "Permitted ONLY in pair-interpolation matrix completion where auxiliary drug panel measurements on known cell lines exist; DISABLED in cell-blind, drug-blind, both-blind, and CCLE inductive cold-start evaluations."
+  },
+  "honest_disclosure": "No train/test leakage detected by the specified fold-disjointness and label-permutation audits; model-selection across development versions v3->v8 reused the same 144-drug GDSC cohort and is disclosed explicitly as a selection-bias limitation."
+}

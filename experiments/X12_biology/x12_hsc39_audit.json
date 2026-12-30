@@ -1,0 +1,10 @@
+{
+  "drug": "AZD4547",
+  "cell": "SIDM00045",
+  "cell_line_name": "HSC-39",
+  "lineage": "Esophagus/Stomach",
+  "ach_id": "ACH-002141",
+  "fgfr2_crispr_gene_effect": -1.617098577291437,
+  "measured_neglog10_ic50": 1.929201,
+  "v8_oof_pred_neglog10_ic50": 0.203477
+}

@@ -121,7 +121,7 @@ def screening_landscape_3d(frame: pd.DataFrame, cell_label: str, *, dark: bool =
     fig.update_layout(
         template="plotly_dark" if dark else "plotly_white",
         height=540,
-        title=f"3D Wet-Lab Candidate Landscape · {cell_label} ({len(data)} compounds)",
+        title=f"3D In Silico Candidate Landscape · {cell_label} ({len(data)} compounds)",
         scene=dict(
             xaxis=dict(axis, title="Sensitivity Rank (1 = lowest IC50)"),
             yaxis=dict(axis, title="Predicted −log10(IC50)"),
@@ -147,8 +147,8 @@ RESEARCH_PROGRESSION = [
     {"Stage": "PathDSP v6 · Bi-Level EB + Super-ARD", "Protocol": "GDSC 10-fold CV (37,732 pairs)", "MAE": 0.2579, "MSE": 0.1227, "RMSE": 0.3503, "R2": 0.9153, "PCC": 0.9567, "Spearman": 0.9356},
     {"Stage": "Super-Ensemble (v5 + v6 Bi-Level EB)", "Protocol": "GDSC 10-fold CV (37,732 pairs)", "MAE": 0.2560, "MSE": 0.1207, "RMSE": 0.3475, "R2": 0.9167, "PCC": 0.9574, "Spearman": 0.9365},
     {"Stage": "Biovyra v7 · 5×10 CV 5-Paper Fusion", "Protocol": "GDSC 5×10-fold CV (37,732 pairs)", "MAE": 0.2521, "MSE": 0.1172, "RMSE": 0.3423, "R2": 0.9191, "PCC": 0.9587, "Spearman": 0.9384},
-    {"Stage": "Biovyra v8 · Champion Super-Ensemble", "Protocol": "GDSC 5×10-fold CV + Aux9 + Matérn (37,732)", "MAE": 0.2515, "MSE": 0.1164, "RMSE": 0.3412, "R2": 0.9196, "PCC": 0.9590, "Spearman": 0.9385},
-    {"Stage": "PathDSP Paper Reference (Table 1)", "Protocol": "Published 5×10-fold CV (2 decimals, ±0.02)", "MAE": 0.2400, "MSE": 0.1225, "RMSE": 0.3500, "R2": 0.9200, "PCC": 0.9600, "Spearman": None},
+    {"Stage": "Biovyra v8 · Offline 5×10-Fold Ensemble", "Protocol": "GDSC 5×10-fold bagged CV + Aux9 + Matérn (37,732)", "MAE": 0.2515, "MSE": 0.1164, "RMSE": 0.3412, "R2": 0.9196, "PCC": 0.9590, "Spearman": 0.9385},
+    {"Stage": "PathDSP Historical Reference (153 drugs)", "Protocol": "Published 5×10-fold CV (non-matched 153-drug cohort, ±0.02)", "MAE": 0.2400, "MSE": 0.1225, "RMSE": 0.3500, "R2": 0.9200, "PCC": 0.9600, "Spearman": None},
 ]
 
 
@@ -184,20 +184,20 @@ def benchmark_progression_chart(*, dark: bool = False) -> go.Figure:
         y=0.3500,
         line_dash="dash",
         line_color="#ffb580" if dark else "#c95b38",
-        annotation_text="PathDSP Paper RMSE Target (0.3500) — Beaten by v8 (0.3412)",
+        annotation_text="Historical PathDSP Published RMSE (0.35 ± 0.02, 153 drugs)",
         annotation_position="top right",
     )
     fig.add_hline(
         y=0.2400,
         line_dash="dot",
         line_color="#b69cff" if dark else "#6d4fc2",
-        annotation_text="PathDSP Paper MAE Target (0.24 ± 0.02)",
+        annotation_text="Historical PathDSP Published MAE (0.24 ± 0.02, 153 drugs)",
         annotation_position="bottom right",
     )
     fig.update_layout(
         template="plotly_dark" if dark else "plotly_white",
         height=420,
-        title="Verified Model Progression · v1 → Biovyra v8 Champion Super-Ensemble (GDSC 37,732 Pairs)",
+        title="Model Iteration Summary · Serving FNN → Biovyra v8 Offline Ensemble (Separate Protocols Labeled)",
         yaxis_title="Error on −log10(IC50) scale",
         xaxis_tickangle=-24,
         paper_bgcolor="#0c1d2c" if dark else "#ffffff",

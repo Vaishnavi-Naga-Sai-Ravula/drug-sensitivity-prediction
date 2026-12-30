@@ -1,0 +1,9 @@
+{
+  "ccle_8uM_censoring_value_neglog10": -0.9030899869919435,
+  "ccle_all_pairs": 10602,
+  "ccle_all_censored_count": 5712,
+  "ccle_all_censored_pct": 53.87662705149972,
+  "ccle_strict_test_pairs": 1641,
+  "ccle_strict_test_censored_count": 936,
+  "ccle_strict_test_censored_pct": 57.038391224862885
+}

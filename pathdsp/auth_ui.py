@@ -76,7 +76,7 @@ def ensure_authenticated_session() -> dict[str, str]:
               </p>
               <div class="auth-feature-grid">
                 <div class="auth-feat"><strong>48,334 Pairs</strong><span>GDSC + CCLE dual-study coverage across 167 compounds &amp; 797 cell IDs</span></div>
-                <div class="auth-feat"><strong>3D WebGL Lab</strong><span>Interactive 3D molecules, pathway hubs, error terrain &amp; wet-lab landscapes</span></div>
+                <div class="auth-feat"><strong>3D WebGL Lab</strong><span>Interactive 3D molecules, pathway hubs, error terrain &amp; in silico landscapes</span></div>
                 <div class="auth-feat"><strong>SHAP + MC</strong><span>Impact bars, waterfall decomposition, 30-pass stability &amp; PDF briefs</span></div>
                 <div class="auth-feat"><strong>Zero Downtime</strong><span>Embedded SQLite WAL vault persists every account &amp; analysis locally</span></div>
               </div>

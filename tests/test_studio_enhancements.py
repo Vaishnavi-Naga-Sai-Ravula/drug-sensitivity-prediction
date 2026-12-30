@@ -213,7 +213,7 @@ class StudioEnhancementTests(unittest.TestCase):
         self.assertGreater(len(dark_3d.frames), 10)
 
         brief = _build_wetlab_brief_md("SIDM00003", source, frame, latency_ms)
-        self.assertIn("BIOVYRA Wet-Lab Prioritization Brief", brief)
+        self.assertIn("BIOVYRA In Silico Computational Prioritization Brief", brief)
         self.assertIn("not** a clinical treatment recommendation", brief)
 
         prog_light = benchmark_progression_chart(dark=False)
@@ -292,19 +292,19 @@ class StudioEnhancementTests(unittest.TestCase):
         predict_submit.click().run()
         self.assertFalse(app.exception, f"Exception on GDSC measured Predict: {app.exception}")
         self.assertTrue(
-            any("Biovyra v8 Champion Super-Ensemble" in str(m.value) for m in app.markdown),
-            "Expected Biovyra v8 Champion Super-Ensemble panel on GDSC measured pair",
+            any("Biovyra v8 Offline 5×10-Fold OOF Ensemble" in str(m.value) for m in app.markdown),
+            "Expected Biovyra v8 Offline 5×10-Fold OOF Ensemble panel on GDSC measured pair",
         )
 
-        # 2. Click Predict response on CCLE pair (exercises Joint GDSC+CCLE adapted model + Champion card)
+        # 2. Click Predict response on CCLE pair (exercises Joint GDSC+CCLE adapted model)
         app.selectbox(key="predict_catalogue_drug").set_value("17-AAG")
         app.selectbox(key="predict_catalogue_cell").set_value("ACH-000001")
         predict_submit = next(b for b in app.button if b.label == "Predict response")
         predict_submit.click().run()
         self.assertFalse(app.exception, f"Exception on CCLE Predict: {app.exception}")
         self.assertTrue(
-            any("Biovyra Joint GDSC+CCLE Champion Ensemble" in str(m.value) for m in app.markdown),
-            "Expected Biovyra Joint GDSC+CCLE Champion Ensemble panel on CCLE pair",
+            any("Biovyra Joint GDSC+CCLE Source-Calibrated Ensemble" in str(m.value) for m in app.markdown),
+            "Expected Biovyra Joint GDSC+CCLE Source-Calibrated Ensemble panel on CCLE pair",
         )
 
         # 3. Click Predict response on novel / unmeasured GDSC×CCLE cross-source pair
@@ -314,8 +314,8 @@ class StudioEnhancementTests(unittest.TestCase):
         predict_submit.click().run()
         self.assertFalse(app.exception, f"Exception on unmeasured Predict: {app.exception}")
         self.assertTrue(
-            any("Biovyra Live 30-Pass MC Ensemble" in str(m.value) for m in app.markdown),
-            "Expected Biovyra Live 30-Pass MC Ensemble panel on cross-source novel pair",
+            any("Biovyra Online 30-Pass MC Ensemble" in str(m.value) for m in app.markdown),
+            "Expected Biovyra Online 30-Pass MC Ensemble panel on cross-source novel pair",
         )
 
         # 4. Run full wet-lab drug screening

@@ -1,0 +1,2 @@
+FORMAL WITHDRAWAL OF ASSAY NOISE-FLOOR SATURATION CLAIM (C8):
+Sister-drug pairs are distinct chemical compounds with different off-target profiles, pharmacokinetics, and assay variance; they are NOT technical replicate assays of the same drug-cell pair and cannot establish an irreducible experimental noise floor. All 'noise-floor saturation' claims have been removed from the manuscript. These correlations are reported strictly as an exploratory cross-compound residual correlation analysis suggesting shared unmodeled pathway or assay variance.

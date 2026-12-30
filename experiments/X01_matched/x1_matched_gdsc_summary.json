@@ -1,0 +1,92 @@
+{
+  "protocol_note": "Strictly separates historical published 153-drug PathDSP reference from exact matched 144-drug GDSC cohort (N=37,732), and strictly separates single-repeat 5x10-fold mean +/- SD from 5-repeat bagged ensemble consensus.",
+  "historical_published_pathdsp_153drugs_NOT_DIRECTLY_MATCHED": {
+    "cohort": "153 drugs, 5x10-fold CV (Tang & Gottlieb, 2021, Table 1, 2 decimals)",
+    "mae": "0.24 +/- 0.02",
+    "rmse": "0.35 +/- 0.02",
+    "r2": 0.92,
+    "pcc": 0.96
+  },
+  "matched_144drug_single_repeat_comparison": {
+    "matched_pathdsp_author_fnn_rmse_rep1": {
+      "model": "author_fnn_rmse",
+      "n": 37732,
+      "mae": 0.2782609893087477,
+      "mse": 0.1428835930388047,
+      "rmse": 0.3779994616911574,
+      "r2": 0.9013990018324144,
+      "pcc": 0.9494315688732664,
+      "spearman": 0.9259374461504788
+    },
+    "matched_pathdsp_author_fnn_l1_rep1": {
+      "model": "author_fnn_l1",
+      "n": 37732,
+      "mae": 0.2773416327570715,
+      "mse": 0.142580692359151,
+      "rmse": 0.377598586278009,
+      "r2": 0.9016080272966004,
+      "pcc": 0.949550861487428,
+      "spearman": 0.9261382425353016
+    },
+    "biovyra_v7_single_repeat_5rep_mean_sd": {
+      "repeats": 5,
+      "per_repeat_rmse": [
+        0.347222,
+        0.348215,
+        0.348048,
+        0.348989,
+        0.348421
+      ],
+      "per_repeat_mae": [
+        0.255498,
+        0.256543,
+        0.256415,
+        0.256997,
+        0.256441
+      ],
+      "rmse_mean": 0.34817881540889795,
+      "rmse_sd": 0.0006421198456521956,
+      "mae_mean": 0.25637884098010666,
+      "mae_sd": 0.000545600478353016,
+      "r2_mean": 0.9163425125058253,
+      "r2_sd": 0.0003084760268099027,
+      "pcc_mean": 0.95726017454721,
+      "pcc_sd": 0.00016119620096649356,
+      "spearman_mean": 0.9362743852141145,
+      "spearman_sd": 0.00020265003888966457
+    },
+    "biovyra_v7_rep1_eb": {
+      "model": "v7_rep1_eb",
+      "n": 37732,
+      "mae": 0.255497714265907,
+      "mse": 0.1205628678309944,
+      "rmse": 0.3472216407872563,
+      "r2": 0.9168020704318776,
+      "pcc": 0.957500137052268,
+      "spearman": 0.9363732861190844
+    }
+  },
+  "matched_144drug_5repeat_bagged_consensus": {
+    "biovyra_v7_repbag_eb_no_aux9": {
+      "n": 37732,
+      "mae": 0.2520573833888451,
+      "mse": 0.11716866408935328,
+      "rmse": 0.3422990857267271,
+      "r2": 0.9191443398960776,
+      "pcc": 0.9587262434138446,
+      "spearman": 0.9384247065525861
+    },
+    "biovyra_v8_super_eb_with_aux9": {
+      "n": 37732,
+      "mae": 0.25147752473463864,
+      "mse": 0.11644896326702024,
+      "rmse": 0.3412461915787783,
+      "r2": 0.9196409904768394,
+      "pcc": 0.9589888086403712,
+      "spearman": 0.9385275292596588
+    },
+    "bagging_gain_v7_single_to_v7_5xbag_rmse": -0.00587972968217082,
+    "aux9_matern_gain_v7_5xbag_to_v8_rmse": -0.0010528941479488463
+  },
+  "elapsed_seconds": 1299.1
+}
