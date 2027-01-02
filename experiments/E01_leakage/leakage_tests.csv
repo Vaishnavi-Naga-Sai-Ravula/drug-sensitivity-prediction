@@ -1,0 +1,14 @@
+check_name,n_compared,max_abs_diff,mean_abs_diff,overlap_count,tolerance,passed
+test_label_corruption_invariance::scaled_features_first_row,1031,0.0,0.0,0,1e-12,True
+test_label_corruption_invariance::crispr_top400_cols,400,0.0,0.0,0,1e-12,True
+test_label_corruption_invariance::crispr_pca_te,120768,0.0,0.0,0,1e-12,True
+test_label_corruption_invariance::q25_thresholds,144,0.0,0.0,0,1e-12,True
+test_label_corruption_invariance::additive_pred_te,3774,0.0,0.0,0,1e-12,True
+test_label_corruption_invariance::cell_ease_pred_te,3774,0.0,0.0,0,1e-12,True
+test_label_corruption_invariance::inductive_bio_krr_pred_te,3774,0.0,0.0,0,1e-12,True
+test_label_corruption_invariance::ard_multikernel_pred_te,3774,0.0,0.0,0,1e-12,True
+test_label_corruption_invariance::inner_oof_meta_stack_pred_te,3774,0.0,0.0,0,1e-12,True
+test_label_corruption_invariance::meta_weights,3,0.0,0.0,0,1e-12,True
+outer_and_inner_fold_disjointness_53_splits,53,0.0,0.0,0,0.0,True
+fit_index_zero_outer_test_exposure,10,0.0,0.0,0,0.0,True
+aux9_zero_overlap_with_144_evaluated_drugs,9,0.0,0.0,0,0.0,True

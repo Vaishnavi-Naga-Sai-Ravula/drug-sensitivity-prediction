@@ -1,0 +1,6 @@
+{
+  "experiment": "E2_fair_repeated_baselines",
+  "n_repeats": 5,
+  "n_folds_per_repeat": 10,
+  "elapsed_sec": 7271.6
+}

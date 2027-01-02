@@ -1,0 +1,11 @@
+{
+  "experiment": "E7_censor_aware_tobit_ccle_adaptation",
+  "verified_ccle_min_y": -0.9030900001525879,
+  "theoretical_cap_minus_log10_8uM": -0.9030899869919435,
+  "ccle_total_pairs": 10602,
+  "ccle_total_left_censored": 5709,
+  "strict_74cell_test_pairs": 1641,
+  "strict_74cell_uncensored": 706,
+  "strict_74cell_left_censored": 935,
+  "elapsed_sec": 538.2
+}

@@ -1,0 +1,8 @@
+{
+  "experiment": "E6_clean_conformal_calibration",
+  "train_cells": 191,
+  "cal_cells": 64,
+  "test_cells": 64,
+  "clean_fnn_test_rmse": 0.6208851779816749,
+  "elapsed_sec": 104.9
+}

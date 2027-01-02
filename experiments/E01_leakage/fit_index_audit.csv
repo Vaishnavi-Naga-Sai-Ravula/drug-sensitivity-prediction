@@ -1,0 +1,11 @@
+stage,n_fit_indices,n_test_indices,fit_test_overlap,note
+feature_z_standardizer,33958,3774,0,"1,031 PathDSP features"
+crispr_top400_variance_selector,33958,3774,0,Selected on 319 training cells
+crispr_pca_32,33958,3774,0,Fit strictly on 319 training cells
+additive_drug_cell_ridge,33958,3774,0,Zero outer-test labels accessed
+cell_ease_response_fill,33958,3774,0,Interpolation-only fill using training R_obs + disjoint Aux9
+ard_multikernel_krr,33958,3774,0,Matérn-3/2 + Laplace + RBF + Linear + Enriched Bio (LOO-BMA)
+inner_oof_fold_1,22638,3774,0,Inner val size=11320; strictly disjoint from outer test
+inner_oof_fold_2,22639,3774,0,Inner val size=11319; strictly disjoint from outer test
+inner_oof_fold_3,22639,3774,0,Inner val size=11319; strictly disjoint from outer test
+meta_stacker_simplex_fit,33958,3774,0,Fit strictly on inner-fold OOF predictions inside outer train

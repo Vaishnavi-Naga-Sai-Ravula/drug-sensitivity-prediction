@@ -1,0 +1,24 @@
+{
+  "experiment": "E1_complete_pipeline_leakage_audit",
+  "gate_passed": true,
+  "n_checks": 13,
+  "n_passed": 13,
+  "max_final_prediction_drift": 0.0,
+  "outer_folds_verified": 50,
+  "inner_folds_verified_sample": 3,
+  "aux9_drugs": [
+    "GNE-317",
+    "KRAS (G12C) Inhibitor-12",
+    "LJI308",
+    "Mirin",
+    "PRIMA-1MET",
+    "Picolinici-acid",
+    "Pyridostatin",
+    "Telomerase Inhibitor IX",
+    "YK-4-279"
+  ],
+  "aux9_overlap_with_144_drugs": 0,
+  "core_zip_sha256": "4446efe2966a92089684f9b423d1c2cde7c99f3a2fe04d860682af0ac40b2129",
+  "bio_bundle_sha256": "ec8c2eb1f517e8a60fd12af0e79c19e8e20a0283c12eaacacc7c1e836dfe94f6",
+  "elapsed_sec": 104.19
+}
