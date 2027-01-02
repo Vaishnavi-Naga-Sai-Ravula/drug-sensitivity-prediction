@@ -26,6 +26,7 @@ ROOT = Path(__file__).resolve().parents[1]
 EXP = ROOT / "experiments"
 FIG_DIR = ROOT / "docs" / "paper_figures_q1"
 OUT_DOCX = ROOT / "docs" / "Biovyra_IEEE_Research_Paper.docx"
+OUT_DOCX_SINGLE = ROOT / "docs" / "Biovyra_Single_Column_Research_Paper.docx"
 
 LIVE_URL = "https://biovyra.streamlit.app"
 GITHUB_URL = "https://github.com/Vaishnavi-Naga-Sai-Ravula/drug-sensitivity-prediction"
@@ -47,27 +48,41 @@ def _set_rc() -> None:
     })
 
 
-def _box(ax, x, y, w, h, text, fc, ec, tc="#0f172a", fontsize=8.3, bold=False, lw=1.3):
-    patch = FancyBboxPatch(
+def _card(ax, x, y, w, h, title, body_lines, fc, ec, header_fc, title_tc="#ffffff", body_tc="#0f172a", title_fs=9.0, body_fs=8.0, header_h=0.042):
+    """Draw a clean publication card with a dedicated header bar and padded body text (zero overflow)."""
+    # Outer card body
+    outer = FancyBboxPatch(
         (x, y), w, h,
-        boxstyle="round,pad=0.012,rounding_size=0.022",
-        facecolor=fc, edgecolor=ec, linewidth=lw,
+        boxstyle="round,pad=0.004,rounding_size=0.014",
+        facecolor=fc, edgecolor=ec, linewidth=1.35, zorder=2,
     )
-    ax.add_patch(patch)
+    ax.add_patch(outer)
+    # Header bar inside top of card
+    hdr = FancyBboxPatch(
+        (x + 0.002, y + h - header_h), w - 0.004, header_h,
+        boxstyle="round,pad=0.002,rounding_size=0.010",
+        facecolor=header_fc, edgecolor="none", zorder=3,
+    )
+    ax.add_patch(hdr)
     ax.text(
-        x + w / 2, y + h / 2, text,
-        ha="center", va="center", color=tc,
-        fontsize=fontsize, fontweight="bold" if bold else "normal",
-        linespacing=1.22,
+        x + w / 2, y + h - header_h / 2, title,
+        ha="center", va="center", color=title_tc,
+        fontsize=title_fs, fontweight="bold", zorder=4,
+    )
+    body_text = "\n".join(body_lines)
+    ax.text(
+        x + w / 2, y + (h - header_h) / 2, body_text,
+        ha="center", va="center", color=body_tc,
+        fontsize=body_fs, linespacing=1.34, zorder=4,
     )
 
 
-def _arrow(ax, x1, y1, x2, y2, color="#334155", lw=1.35):
+def _arrow(ax, x1, y1, x2, y2, color="#334155", lw=1.6):
     ax.add_patch(
         FancyArrowPatch(
             (x1, y1), (x2, y2),
-            arrowstyle="-|>,head_length=5.5,head_width=3.2",
-            color=color, linewidth=lw, mutation_scale=1.0,
+            arrowstyle="-|>,head_length=6.5,head_width=3.8",
+            color=color, linewidth=lw, mutation_scale=1.0, zorder=5,
         )
     )
 
@@ -77,91 +92,236 @@ def _arrow(ax, x1, y1, x2, y2, color="#334155", lw=1.35):
 # =============================================================================
 
 def make_fig1_architecture() -> Path:
-    """Fig. 1: Full Computational Architecture separating Tier 1 (v8 Offline Ensemble) & Tier 2 (Online Serving FNN)."""
+    """Fig. 1: Spacious, ultra-clean BIOVYRA Two-Tier Computational Architecture (zero text overflow)."""
     _set_rc()
-    fig, ax = plt.subplots(figsize=(9.6, 5.2))
+    fig, ax = plt.subplots(figsize=(13.2, 8.2))
     ax.set_xlim(0, 1)
     ax.set_ylim(0, 1)
     ax.axis("off")
 
+    # Main figure banner
     ax.text(
-        0.5, 0.965,
-        "BIOVYRA Two-Tier Computational Architecture: Offline v8 Multi-Kernel Ensemble vs. Online Serving FNN",
-        ha="center", va="center", fontsize=11.0, fontweight="bold", color="#0f172a",
+        0.50, 0.972,
+        "BIOVYRA Two-Tier Computational Architecture",
+        ha="center", va="center", fontsize=14.0, fontweight="bold", color="#0f172a",
+    )
+    ax.text(
+        0.50, 0.942,
+        "Strict Separation Between Offline v8 Multi-Kernel Ensemble (Tier 1) and Online Serving Network (Tier 2)",
+        ha="center", va="center", fontsize=10.2, style="italic", color="#475569",
     )
 
-    # Row 1: Inputs & Identity Reconciliation
-    _box(ax, 0.015, 0.77, 0.30, 0.145,
-         "1. Multi-Modal Inputs & Identity Audit (X5)\nPathDSP Base (1,031d): CHEM(256), DG-Net(196),\nEXP(187), MUT-Net(196), CNV-Net(196)\n797 Source IDs -> 762 Unique Bio Cells",
-         "#eaf4fb", "#0284c7", fontsize=7.8, bold=False)
-    _box(ax, 0.34, 0.77, 0.31, 0.145,
-         "2. Biological Enrichment (Zero Target Leakage)\nDepMap CRISPR (400 drivers + 4d Target-CRISPR)\nRebuilt RNA-seq (196 PID) + DiffRank (196)\nOncotree Lineage One-Hot + Aligned 196 Diffs",
-         "#ecfdf5", "#059669", fontsize=7.8, bold=False)
-    _box(ax, 0.675, 0.77, 0.31, 0.145,
-         "3. Strict Fold-Local Leakage Guard (X3)\n50 Outer-Fold Manifests (Seeds 42-46)\nTest-Label Corruption Drift = 0.000000\nAux9 (9 Disjoint Drugs): Interpolation ONLY",
-         "#fef3c7", "#d97706", fontsize=7.8, bold=False)
-    _arrow(ax, 0.315, 0.84, 0.34, 0.84)
-    _arrow(ax, 0.65, 0.84, 0.675, 0.84)
+    # -------------------------------------------------------------------------
+    # ROW 1 (y: 0.755 -> 0.905): Data, Bio Enrichment & Leakage Guard
+    # -------------------------------------------------------------------------
+    _card(
+        ax, 0.015, 0.755, 0.305, 0.150,
+        "1. Multi-Modal Inputs & Identity Audit (X5)",
+        [
+            "PathDSP Base (1,031 features): CHEM (256),",
+            "DG-Net (196), EXP (187), MUT (196), CNV (196)",
+            "797 Source IDs → 762 Unique Biological Cells",
+            "74 Confirmed Disjoint CCLE Test Cells (1,641)",
+        ],
+        fc="#f0f9ff", ec="#0284c7", header_fc="#0369a1",
+        title_fs=8.9, body_fs=8.1, header_h=0.036,
+    )
+    _card(
+        ax, 0.348, 0.755, 0.305, 0.150,
+        "2. Unsupervised Biological Enrichment",
+        [
+            "DepMap CRISPR: 400 Drivers + 4d Target-CRISPR",
+            "Rebuilt RNA-seq (196 PID) + DiffRank (196)",
+            "Oncotree Cancer Lineage One-Hot Features",
+            "Strictly Zero Access to Target IC50 Labels",
+        ],
+        fc="#ecfdf5", ec="#059669", header_fc="#047857",
+        title_fs=8.9, body_fs=8.1, header_h=0.036,
+    )
+    _card(
+        ax, 0.680, 0.755, 0.305, 0.150,
+        "3. Fold-Local Leakage Guard (X3)",
+        [
+            "50 Outer-Fold Manifests (5×10 CV, Seeds 42–46)",
+            "Label-Corruption Drift Test = 0.000000",
+            "Aux9 (9 Disjoint Drugs): Interpolation ONLY",
+            "Disabled in All 5 Cold-Start Regimes (X6)",
+        ],
+        fc="#fffbeb", ec="#d97706", header_fc="#b45309",
+        title_fs=8.9, body_fs=8.1, header_h=0.036,
+    )
+    _arrow(ax, 0.320, 0.830, 0.348, 0.830)
+    _arrow(ax, 0.653, 0.830, 0.680, 0.830)
 
-    # Row 2: Tier 1 Offline v8 Ensemble (left-center) vs Tier 2 Online Serving FNN (right)
-    _box(ax, 0.015, 0.34, 0.635, 0.38,
-         "", "#f8fafc", "#0f766e", lw=1.6)
-    ax.text(0.332, 0.695,
-            "TIER 1: OFFLINE BIOVYRA v8 ENSEMBLE (5x10-Fold Pair-Interpolation OOF, RMSE 0.3412 | Disabled in Cold-Start)",
-            ha="center", va="center", fontsize=8.1, fontweight="bold", color="#0f766e")
+    # -------------------------------------------------------------------------
+    # ROW 2 (y: 0.285 -> 0.705): TIER 1 (Left 0.625) vs TIER 2 (Right 0.325)
+    # -------------------------------------------------------------------------
+    # Tier 1 outer container
+    t1_outer = FancyBboxPatch(
+        (0.015, 0.285), 0.625, 0.420,
+        boxstyle="round,pad=0.005,rounding_size=0.016",
+        facecolor="#f8fafc", edgecolor="#0f766e", linewidth=1.8, zorder=1,
+    )
+    ax.add_patch(t1_outer)
+    t1_hdr = FancyBboxPatch(
+        (0.018, 0.663), 0.619, 0.039,
+        boxstyle="round,pad=0.002,rounding_size=0.010",
+        facecolor="#0f766e", edgecolor="none", zorder=2,
+    )
+    ax.add_patch(t1_hdr)
+    ax.text(
+        0.3275, 0.6825,
+        "TIER 1: OFFLINE BIOVYRA v8 ENSEMBLE (5×10-Fold OOF, RMSE 0.3412 | Interpolation)",
+        ha="center", va="center", fontsize=8.2, fontweight="bold", color="#ffffff", zorder=3,
+    )
 
-    _box(ax, 0.03, 0.52, 0.185, 0.14,
-         "Neural Families\nDiffBiAxialEASENet\nGatedPathDAE (SWA)\nPASO-DeepCCDS Net\nAuthor FNN (1000..1)",
-         "#e0f2fe", "#0369a1", fontsize=7.4)
-    _box(ax, 0.23, 0.52, 0.20, 0.14,
-         "ARD Multi-Kernel & EASE\nMatérn-3/2 + Laplace +\nRBF + Linear + Bio Kernels\nLOO-BMA / Huber-IRLS / SVR\nCell-EASE (153-drug Ext.)",
-         "#ccfbf1", "#0f766e", fontsize=7.4)
-    _box(ax, 0.445, 0.52, 0.19, 0.14,
-         "Tree Residual Boosters\nXGBoost (L2) + CatBoost\n(MAE) + GBDT (L1/L2)\non Inner-OOF + Enriched\nBio Context",
-         "#fef9c3", "#b45309", fontsize=7.4)
+    # Three inner Tier 1 model-family cards (cleanly spaced inside 0.028..0.626)
+    _card(
+        ax, 0.028, 0.468, 0.190, 0.175,
+        "Neural Encoders",
+        [
+            "DiffBiAxialEASENet",
+            "GatedPathDAE (SWA)",
+            "PASO-DeepCCDS Net",
+            "PathDSP Author FNN",
+            "(1031→1000..100→1)",
+        ],
+        fc="#eff6ff", ec="#2563eb", header_fc="#1d4ed8",
+        title_fs=8.4, body_fs=7.9, header_h=0.032,
+    )
+    _card(
+        ax, 0.232, 0.468, 0.196, 0.175,
+        "ARD Multi-Kernel & EASE",
+        [
+            "Matérn-3/2 + Laplace",
+            "+ RBF + Linear + Bio",
+            "LOO-BMA Kernel Ridge",
+            "Huber-IRLS & ε-SVR",
+            "Cell-EASE (153-drug)",
+        ],
+        fc="#f0fdfa", ec="#0d9488", header_fc="#0f766e",
+        title_fs=8.4, body_fs=7.9, header_h=0.032,
+    )
+    _card(
+        ax, 0.442, 0.468, 0.184, 0.175,
+        "Tree Boosters",
+        [
+            "XGBoost (L2 Loss)",
+            "CatBoost (MAE Loss)",
+            "GBDT (L1 & L2)",
+            "Trained on Inner-OOF",
+            "+ Bio Context Views",
+        ],
+        fc="#fefce8", ec="#ca8a04", header_fc="#a16207",
+        title_fs=8.4, body_fs=7.9, header_h=0.032,
+    )
 
-    _box(ax, 0.10, 0.365, 0.47, 0.11,
-         "Nested-CV Bi-Level Empirical Bayes Meta-Stacker (Eq. 6)\nDrug Shrinkage (lam_d=0.20, 65%) + Cell Shrinkage (lam_c=0.45, 35%) -> Simplex w_g\nOutputs: SHA-256 Verified 37,732 GDSC OOF Table + Split-Conformal Intervals",
-         "#d1fae5", "#047857", fontsize=7.6, bold=True)
+    # Tier 1 Meta-Stacker Card (symmetrically aligned with the 3 cards above: x=0.028..0.626)
+    _card(
+        ax, 0.028, 0.302, 0.598, 0.123,
+        "Nested-CV Bi-Level Empirical Bayes Meta-Stacker (Eq. 4)",
+        [
+            "Drug Shrinkage (λ_d=0.20, 65%) + Cell Shrinkage (λ_c=0.45, 35%) → Simplex w_g",
+            "Output: SHA-256 Audited 37,732-Pair OOF Table + Conformal Intervals (94.4% at 95%)",
+        ],
+        fc="#ecfdf5", ec="#047857", header_fc="#065f46",
+        title_fs=8.5, body_fs=7.8, header_h=0.032,
+    )
 
-    _arrow(ax, 0.122, 0.52, 0.22, 0.475)
-    _arrow(ax, 0.33, 0.52, 0.33, 0.475)
-    _arrow(ax, 0.54, 0.52, 0.45, 0.475)
-    _arrow(ax, 0.33, 0.77, 0.33, 0.72)
+    # Arrows inside Tier 1
+    _arrow(ax, 0.123, 0.468, 0.210, 0.425)
+    _arrow(ax, 0.330, 0.468, 0.330, 0.425)
+    _arrow(ax, 0.534, 0.468, 0.450, 0.425)
 
-    # Tier 2 Box
-    _box(ax, 0.675, 0.34, 0.31, 0.38,
-         "", "#fff7ed", "#c2410c", lw=1.6)
-    ax.text(0.83, 0.695,
-            "TIER 2: ONLINE SERVING FNN\n(Live Inference, Novel Pairs, SHAP, MC)",
-            ha="center", va="center", fontsize=8.0, fontweight="bold", color="#9a3412")
-    _box(ax, 0.69, 0.52, 0.28, 0.135,
-         "GDSC Serving FNN (9 MB)\n1031->1000->800->500->100->1\nELU, Dropout 0.1, Holdout RMSE 0.4197\nJoint GDSC+CCLE Source-Calibrated FNN",
-         "#ffedd5", "#c2410c", fontsize=7.3)
-    _box(ax, 0.69, 0.365, 0.28, 0.125,
-         "Live Calibration & Explanations\n30-Pass MC + Split-Conformal (95.1%)\nExact 5-Group SHAP (32 coalitions)\nIntegrated Gradients (7.35x fidelity)",
-         "#fce7f3", "#be185d", fontsize=7.3)
-    _arrow(ax, 0.83, 0.77, 0.83, 0.72)
-    _arrow(ax, 0.83, 0.52, 0.83, 0.49)
+    # Tier 2 outer container (Right: x=0.665 -> 0.985)
+    t2_outer = FancyBboxPatch(
+        (0.665, 0.285), 0.320, 0.420,
+        boxstyle="round,pad=0.005,rounding_size=0.016",
+        facecolor="#fff7ed", edgecolor="#c2410c", linewidth=1.8, zorder=1,
+    )
+    ax.add_patch(t2_outer)
+    t2_hdr = FancyBboxPatch(
+        (0.668, 0.663), 0.314, 0.039,
+        boxstyle="round,pad=0.002,rounding_size=0.010",
+        facecolor="#c2410c", edgecolor="none", zorder=2,
+    )
+    ax.add_patch(t2_hdr)
+    ax.text(
+        0.825, 0.6825,
+        "TIER 2: ONLINE SERVING FNN (Live)",
+        ha="center", va="center", fontsize=8.7, fontweight="bold", color="#ffffff", zorder=3,
+    )
 
-    # Row 3: Validation & Software Platform
-    _box(ax, 0.015, 0.06, 0.47, 0.21,
-         "4. Rigorous Scientific Validation Suite (X1-X16)\n- Matched 144-drug CV vs. 8 DrEval Baselines & A1-A14 Ablations\n- 5 Inductive Cold-Start Regimes (Zero Aux9 / Zero Response History)\n- Strict 74-Cell Biologically Disjoint CCLE Transfer + 8 uM Censoring\n- 4 Pre-Registered CRISPR Biomarker Cohorts (all BH-FDR q < 0.035)",
-         "#f1f5f9", "#475569", fontsize=7.7)
-    _box(ax, 0.515, 0.06, 0.47, 0.21,
-         "5. Deployed Computational Oncology Platform (Secondary Contribution)\n- Streamlit 1.65 Studio (7 Workspaces, 3D WebGL, SQLite WAL Auth)\n- FastAPI 0.162 REST API (/v1/predict, strict Pydantic schema)\n- Real-Time In Silico Drug Prioritization (144 drugs in 1.03 s median)\n- 123 Automated Software Verification Tests (Functional, Non-Clinical)",
-         "#eef2ff", "#4338ca", fontsize=7.7)
-    _arrow(ax, 0.25, 0.34, 0.25, 0.27)
-    _arrow(ax, 0.83, 0.34, 0.75, 0.27)
+    _card(
+        ax, 0.680, 0.478, 0.290, 0.165,
+        "Deterministic PyTorch Checkpoints",
+        [
+            "GDSC FNN (9 MB): 1031→1000→800",
+            "→500→100→1, ELU, Dropout(0.1)",
+            "GDSC Holdout RMSE = 0.4197",
+            "Joint GDSC+CCLE Source-Calibrated",
+        ],
+        fc="#ffedd5", ec="#ea580c", header_fc="#9a3412",
+        title_fs=8.4, body_fs=7.9, header_h=0.032,
+    )
+    _card(
+        ax, 0.680, 0.302, 0.290, 0.145,
+        "Live Conformal & Explainability",
+        [
+            "30-Pass MC + Split-Conformal (95.1%)",
+            "Exact 5-Group SHAP (32 Coalitions)",
+            "Integrated Gradients (7.35× Fidelity)",
+            "Novel Untested Pair CPU Inference",
+        ],
+        fc="#fdf2f8", ec="#db2777", header_fc="#9d174d",
+        title_fs=8.4, body_fs=7.9, header_h=0.032,
+    )
+    _arrow(ax, 0.825, 0.478, 0.825, 0.447)
+
+    # Arrows from Row 1 -> Tier 1 & Tier 2
+    _arrow(ax, 0.330, 0.755, 0.330, 0.705)
+    _arrow(ax, 0.825, 0.755, 0.825, 0.705)
+
+    # -------------------------------------------------------------------------
+    # ROW 3 (y: 0.030 -> 0.235): Scientific Validation vs Deployed Platform
+    # -------------------------------------------------------------------------
+    _card(
+        ax, 0.015, 0.030, 0.475, 0.205,
+        "4. Scientific Validation Suite (X1–X16, Real Audited Evidence)",
+        [
+            "• Matched 144-Drug GDSC vs. 8 DrEval Baselines & A1–A14 Ablations",
+            "• 5 Inductive Cold-Start Regimes (Zero Aux9 / Zero Response History)",
+            "• Matched 74-Cell Biologically Disjoint CCLE Transfer + 8 μM Censoring",
+            "• 4 Pre-Registered CRISPR Biomarker Cohorts (All BH-FDR q < 0.035)",
+            "• Two-Way Drug × Cell Cluster Bootstrap CIs (B = 2,000) & Ranking",
+        ],
+        fc="#f8fafc", ec="#475569", header_fc="#334155",
+        title_fs=8.9, body_fs=8.1, header_h=0.036,
+    )
+    _card(
+        ax, 0.510, 0.030, 0.475, 0.205,
+        "5. Deployed Research Studio & REST API (Secondary Contribution)",
+        [
+            "• Streamlit 1.65 Studio: 7 Workspaces, 3D WebGL, Dark/Light Themes",
+            "• FastAPI 0.162 Backend (/v1/predict, Strict Pydantic Validation)",
+            "• Real-Time In Silico Drug Prioritization (144 Drugs in 1.03 s Median)",
+            "• 123 Automated Software Verification Tests (Functional, Non-Clinical)",
+            "• Full SHA-256 Artifact Provenance & One-Click PDF Brief Export",
+        ],
+        fc="#eef2ff", ec="#4338ca", header_fc="#3730a3",
+        title_fs=8.9, body_fs=8.1, header_h=0.036,
+    )
+    _arrow(ax, 0.280, 0.285, 0.252, 0.235)
+    _arrow(ax, 0.825, 0.285, 0.748, 0.235)
 
     p = FIG_DIR / "fig1_q1_architecture.png"
-    fig.savefig(p, bbox_inches="tight", pad_inches=0.06)
+    fig.savefig(p, bbox_inches="tight", pad_inches=0.08, facecolor="#ffffff")
     plt.close(fig)
     return p
 
 
 def make_fig2_matched_baselines() -> Path:
-    """Fig. 2: Matched 144-Drug GDSC Comparison against 8 DrEval Baselines + Historical Reference Separator."""
+    """Fig. 2: Matched 144-Drug GDSC Comparison against 8 DrEval Baselines + Within-Drug R2."""
     _set_rc()
     x7 = pd.read_csv(EXP / "X07_baselines" / "x7_baselines_summary.csv")
     x1 = json.loads((EXP / "X01_matched" / "x1_matched_gdsc_summary.json").read_text(encoding="utf-8"))
@@ -194,25 +354,24 @@ def make_fig2_matched_baselines() -> Path:
     ]
     colors = ["#94a3b8", "#94a3b8", "#64748b", "#3b82f6", "#2563eb", "#7c3aed", "#d97706", "#14b8a6", "#0d9488", "#0f766e"]
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.2, 4.3), gridspec_kw={"width_ratios": [1.35, 1.0]})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.8, 4.7), gridspec_kw={"width_ratios": [1.3, 1.0]})
     y_pos = np.arange(len(labels))
-    bars = ax1.barh(y_pos, rmses, color=colors, edgecolor="#1e293b", linewidth=0.6, height=0.68)
+    bars = ax1.barh(y_pos, rmses, color=colors, edgecolor="#1e293b", linewidth=0.6, height=0.66)
     ax1.axvline(0.35, color="#dc2626", linestyle="--", linewidth=1.3, label="Historical PathDSP [1] (0.35 ± 0.02, 153 drugs)")
     ax1.axvspan(0.33, 0.37, color="#fecaca", alpha=0.22)
     ax1.set_yticks(y_pos)
     ax1.set_yticklabels(labels)
     ax1.invert_yaxis()
     ax1.set_xlabel("Pooled OOF RMSE on −log₁₀(IC50) (lower is better)")
-    ax1.set_title("(a) Matched 144-Drug GDSC Benchmark (N = 37,732)", fontweight="bold")
-    ax1.set_xlim(0.28, 0.74)
+    ax1.set_title("(a) Matched 144-Drug GDSC Benchmark\n(N = 37,732 Pairs)", fontweight="bold", pad=8)
+    ax1.set_xlim(0.28, 0.76)
     for b, val in zip(bars, rmses):
-        ax1.text(val + 0.006, b.get_y() + b.get_height() / 2, f"{val:.4f}", va="center", fontsize=8.0, fontweight="bold")
-    ax1.legend(loc="lower right", frameon=True, fontsize=7.6)
+        ax1.text(val + 0.007, b.get_y() + b.get_height() / 2, f"{val:.4f}", va="center", fontsize=8.1, fontweight="bold")
+    ax1.legend(loc="lower right", frameon=True, fontsize=7.8)
     ax1.grid(axis="x", linestyle=":", alpha=0.5)
 
-    # Panel (b): Within-Drug Mean-Centered R2 (removes between-drug potency!)
     wd_models = ["drug_mean", "ridge_1031", "additive_drug_cell_ridge", "catboost_1031", "xgboost_1031", "biased_als_mf_r20", "biovyra_v7_5xbag", "biovyra_v8_5xbag"]
-    wd_labels = ["Drug Mean", "Ridge", "Additive D+C", "CatBoost", "XGBoost", "ALS MF", "BIOVYRA v7", "BIOVYRA v8"]
+    wd_labels = ["Drug Mean", "Ridge", "Additive", "CatBoost", "XGBoost", "ALS MF", "BIOVYRA v7", "BIOVYRA v8"]
     wd_r2 = [max(0.0, float(x9.loc[m, "within_drug_centered_r2"])) for m in wd_models]
     wd_pcc = [max(0.0, float(x9.loc[m, "per_drug_pcc_median"])) for m in wd_models]
     x_pos = np.arange(len(wd_models))
@@ -220,31 +379,30 @@ def make_fig2_matched_baselines() -> Path:
     ax2.bar(x_pos - w / 2, wd_r2, width=w, color="#0f766e", label="Within-Drug Centered R²", edgecolor="#1e293b", lw=0.5)
     ax2.bar(x_pos + w / 2, wd_pcc, width=w, color="#2563eb", label="Median Per-Drug Pearson r", edgecolor="#1e293b", lw=0.5)
     ax2.set_xticks(x_pos)
-    ax2.set_xticklabels(wd_labels, rotation=32, ha="right")
+    ax2.set_xticklabels(wd_labels, rotation=30, ha="right")
     ax2.set_ylabel("Score (higher is better)")
-    ax2.set_ylim(0.0, 1.0)
-    ax2.set_title("(b) Within-Drug Cell Differentiation (138 Drugs ≥10 Cells)", fontweight="bold")
-    ax2.legend(loc="upper left", frameon=True, fontsize=7.8)
+    ax2.set_ylim(0.0, 1.04)
+    ax2.set_title("(b) Within-Drug Cell Differentiation\n(138 Drugs with n ≥ 10 Cells)", fontweight="bold", pad=8)
+    ax2.legend(loc="upper left", frameon=True, fontsize=8.0)
     ax2.grid(axis="y", linestyle=":", alpha=0.5)
     for i, (r2v, pcv) in enumerate(zip(wd_r2, wd_pcc)):
         if i >= 5:
-            ax2.text(i - w / 2, r2v + 0.015, f"{r2v:.2f}", ha="center", fontsize=7.2, fontweight="bold")
-            ax2.text(i + w / 2, pcv + 0.015, f"{pcv:.2f}", ha="center", fontsize=7.2, fontweight="bold")
+            ax2.text(i - w / 2, r2v + 0.018, f"{r2v:.2f}", ha="center", fontsize=7.4, fontweight="bold")
+            ax2.text(i + w / 2, pcv + 0.018, f"{pcv:.2f}", ha="center", fontsize=7.4, fontweight="bold")
 
-    fig.tight_layout()
+    fig.tight_layout(w_pad=3.2)
     p = FIG_DIR / "fig2_q1_matched_baselines.png"
-    fig.savefig(p, bbox_inches="tight", pad_inches=0.06)
+    fig.savefig(p, bbox_inches="tight", pad_inches=0.08, facecolor="#ffffff")
     plt.close(fig)
     return p
 
 
 def make_fig3_controlled_ablation() -> Path:
-    """Fig. 3: Controlled A1-A14 Ablation Matrix (Inductive Bio Views, Kernel Family, Stacking, & LOCO)."""
+    """Fig. 3: Controlled A1-A14 Ablation Matrix (zero overlapping annotations)."""
     _set_rc()
     abl = pd.read_csv(EXP / "X02_ablation" / "x2_ablation_matrix.csv").set_index("ablation_id")
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.2, 4.2))
-    # Panel (a): Inductive Biological Views (A1 -> A4) vs Matrix-Completion Kernels (A5 -> A8)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.0, 4.7))
     k_ids = [
         ("A1_inductive_base5", "A1: Ind. Base-5"),
         ("A2_inductive_plus_crispr", "A2: + CRISPR"),
@@ -259,21 +417,23 @@ def make_fig3_controlled_ablation() -> Path:
     labs1 = [l for _, l in k_ids]
     cols1 = ["#60a5fa", "#3b82f6", "#2563eb", "#1d4ed8", "#5eead4", "#2dd4bf", "#0d9488", "#0f766e"]
     yp = np.arange(len(vals1))
-    b1 = ax1.barh(yp, vals1, color=cols1, edgecolor="#1e293b", lw=0.6, height=0.65)
-    ax1.axhline(3.5, color="#475569", linestyle="--", lw=1.0)
-    ax1.text(0.425, 3.22, "Inductive Bio KRR (No History)", fontsize=7.6, style="italic", color="#1e40af")
-    ax1.text(0.425, 3.85, "Matrix-Completion ARD-DD", fontsize=7.6, style="italic", color="#0f766e")
+    b1 = ax1.barh(yp, vals1, color=cols1, edgecolor="#1e293b", lw=0.6, height=0.62)
+    ax1.axhline(3.5, color="#475569", linestyle="--", lw=1.1)
     ax1.set_yticks(yp)
     ax1.set_yticklabels(labs1)
     ax1.invert_yaxis()
-    ax1.set_xlim(0.34, 0.495)
+    ax1.set_xlim(0.33, 0.568)
+    # Place clean boxed group labels in the wide open right corridor (x > 0.505, zero bar overlap!)
+    ax1.text(0.562, 1.50, "Inductive Bio KRR\n(No History)", ha="right", va="center", fontsize=7.6, style="italic", color="#1e40af",
+             bbox=dict(boxstyle="round,pad=0.28", fc="#eff6ff", ec="#93c5fd", lw=0.7))
+    ax1.text(0.562, 5.50, "Matrix-Completion\nARD-DD Kernels", ha="right", va="center", fontsize=7.6, style="italic", color="#0f766e",
+             bbox=dict(boxstyle="round,pad=0.28", fc="#f0fdfa", ec="#5eead4", lw=0.7))
     ax1.set_xlabel("Repeat-1 10-Fold OOF RMSE (N = 37,732)")
-    ax1.set_title("(a) Feature-View & Kernel Ablations (A1–A8)", fontweight="bold")
+    ax1.set_title("(a) Feature-View & Kernel Ablations (A1–A8)", fontweight="bold", pad=8)
     for b, v in zip(b1, vals1):
-        ax1.text(v + 0.002, b.get_y() + b.get_height() / 2, f"{v:.4f}", va="center", fontsize=7.8, fontweight="bold")
+        ax1.text(v + 0.0025, b.get_y() + b.get_height() / 2, f"{v:.4f}", va="center", fontsize=8.0, fontweight="bold")
     ax1.grid(axis="x", linestyle=":", alpha=0.5)
 
-    # Panel (b): Stacking & Leave-One-Component-Out (A10–A14)
     s_ids = [
         ("A10_simple_equal_avg_8streams", "A10: Simple Equal Avg"),
         ("A14_drop_all_v7_aux9_only", "A14: Aux9-Only (Drop v7)"),
@@ -287,26 +447,26 @@ def make_fig3_controlled_ablation() -> Path:
     labs2 = [l for _, l in s_ids]
     cols2 = ["#94a3b8", "#f59e0b", "#14b8a6", "#38bdf8", "#64748b", "#64748b", "#0f766e"]
     yp2 = np.arange(len(vals2))
-    b2 = ax2.barh(yp2, vals2, color=cols2, edgecolor="#1e293b", lw=0.6, height=0.62)
+    b2 = ax2.barh(yp2, vals2, color=cols2, edgecolor="#1e293b", lw=0.6, height=0.60)
     ax2.set_yticks(yp2)
     ax2.set_yticklabels(labs2)
     ax2.invert_yaxis()
-    ax2.set_xlim(0.339, 0.350)
+    ax2.set_xlim(0.339, 0.3505)
     ax2.set_xlabel("5×10-Fold Bagged OOF RMSE (N = 37,732)")
-    ax2.set_title("(b) Meta-Stacking & Leave-One-Out Ablations (A10–A14)", fontweight="bold")
+    ax2.set_title("(b) Meta-Stacking & Leave-One-Out (A10–A14)", fontweight="bold", pad=8)
     for b, v in zip(b2, vals2):
-        ax2.text(v + 0.00018, b.get_y() + b.get_height() / 2, f"{v:.4f}", va="center", fontsize=7.8, fontweight="bold")
+        ax2.text(v + 0.0002, b.get_y() + b.get_height() / 2, f"{v:.4f}", va="center", fontsize=8.0, fontweight="bold")
     ax2.grid(axis="x", linestyle=":", alpha=0.5)
 
-    fig.tight_layout()
+    fig.tight_layout(w_pad=3.2)
     p = FIG_DIR / "fig3_q1_controlled_ablation.png"
-    fig.savefig(p, bbox_inches="tight", pad_inches=0.06)
+    fig.savefig(p, bbox_inches="tight", pad_inches=0.08, facecolor="#ffffff")
     plt.close(fig)
     return p
 
 
 def make_fig4_coldstart() -> Path:
-    """Fig. 4: Strictly Inductive Cold-Start Generalization Across All 5 Regimes (X6, Zero Aux9)."""
+    """Fig. 4: Strictly Inductive Cold-Start Generalization Across All 5 Regimes (shared top legend)."""
     _set_rc()
     x6 = pd.read_csv(EXP / "X06_coldstart" / "x6_coldstart_summary.csv")
     regimes = ["cell_blind", "cancer_lineage_blind", "drug_blind", "both_blind", "chemical_cluster_blind"]
@@ -318,42 +478,52 @@ def make_fig4_coldstart() -> Path:
         ("inductive_biovyra_enriched_bio", "Inductive BIOVYRA (No Aux9)", "#0f766e"),
     ]
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.2, 4.1))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.8, 4.6))
     x = np.arange(len(regimes))
     w = 0.20
+    handles = []
     for idx, (mkey, mlab, col) in enumerate(models):
         sub = x6[x6["model"] == mkey].set_index("regime")
         rmses = [float(sub.loc[r, "rmse"]) for r in regimes]
         r2s = [float(sub.loc[r, "r2"]) for r in regimes]
         offset = (idx - 1.5) * w
-        ax1.bar(x + offset, rmses, width=w, color=col, label=mlab, edgecolor="#1e293b", lw=0.5)
-        ax2.bar(x + offset, r2s, width=w, color=col, label=mlab, edgecolor="#1e293b", lw=0.5)
+        b = ax1.bar(x + offset, rmses, width=w, color=col, label=mlab, edgecolor="#1e293b", lw=0.5)
+        ax2.bar(x + offset, r2s, width=w, color=col, edgecolor="#1e293b", lw=0.5)
+        handles.append(b)
 
     ax1.set_xticks(x)
     ax1.set_xticklabels(r_labels)
     ax1.set_ylabel("Held-Out RMSE (lower is better)")
-    ax1.set_title("(a) Cold-Start RMSE Across 5 Strictly Inductive Regimes", fontweight="bold")
-    ax1.set_ylim(0.4, 1.32)
-    ax1.legend(loc="upper left", fontsize=7.6, frameon=True)
+    ax1.set_title("(a) Cold-Start RMSE Across 5 Inductive Regimes", fontweight="bold", pad=8)
+    ax1.set_ylim(0.4, 1.35)
     ax1.grid(axis="y", linestyle=":", alpha=0.5)
 
     ax2.set_xticks(x)
     ax2.set_xticklabels(r_labels)
     ax2.axhline(0.0, color="#334155", lw=0.8)
     ax2.set_ylabel("Held-Out R² (higher is better)")
-    ax2.set_title("(b) Cold-Start R² (Zero Response-History / Aux9)", fontweight="bold")
+    ax2.set_title("(b) Cold-Start R² (Zero Response-History / Aux9)", fontweight="bold", pad=8)
     ax2.set_ylim(-0.10, 0.88)
     ax2.grid(axis="y", linestyle=":", alpha=0.5)
 
-    fig.tight_layout()
+    fig.legend(
+        handles=handles,
+        labels=[m[1] for m in models],
+        loc="upper center",
+        bbox_to_anchor=(0.5, 1.03),
+        ncol=4,
+        frameon=True,
+        fontsize=8.4,
+    )
+    fig.tight_layout(rect=[0, 0, 1, 0.93], w_pad=2.8)
     p = FIG_DIR / "fig4_q1_coldstart.png"
-    fig.savefig(p, bbox_inches="tight", pad_inches=0.06)
+    fig.savefig(p, bbox_inches="tight", pad_inches=0.08, facecolor="#ffffff")
     plt.close(fig)
     return p
 
 
 def make_fig5_ccle_and_censoring() -> Path:
-    """Fig. 5: Matched 74-Cell Confirmed Biologically Disjoint CCLE Transfer + 8 uM Censoring Breakdown (X4 & X14)."""
+    """Fig. 5: Matched 74-Cell Confirmed Biologically Disjoint CCLE Transfer + 8 uM Censoring Breakdown."""
     _set_rc()
     x4 = pd.read_csv(EXP / "X04_ccle_transfer" / "x4_matched_ccle_transfer_table.csv").set_index("method")
     x14 = pd.read_csv(EXP / "X14_sensitivity" / "x14_ccle_censoring_audit.csv").set_index("method")
@@ -372,21 +542,20 @@ def make_fig5_ccle_and_censoring() -> Path:
     maes = [float(x4.loc[k, "strict_74cells_mae"]) for k, _ in order]
     labs = [l for _, l in order]
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.2, 4.1), gridspec_kw={"width_ratios": [1.25, 1.0]})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.0, 4.6), gridspec_kw={"width_ratios": [1.32, 1.0]})
     yp = np.arange(len(order))
     cols = ["#dc2626", "#94a3b8", "#f59e0b", "#14b8a6", "#0d9488", "#3b82f6", "#6366f1", "#0f766e"]
-    b1 = ax1.barh(yp, rmses, color=cols, edgecolor="#1e293b", lw=0.6, height=0.64)
+    b1 = ax1.barh(yp, rmses, color=cols, edgecolor="#1e293b", lw=0.6, height=0.62)
     ax1.set_yticks(yp)
     ax1.set_yticklabels(labs)
     ax1.invert_yaxis()
     ax1.set_xlabel("Strict 74-Cell Disjoint CCLE Test RMSE (n = 1,641)")
-    ax1.set_title("(a) Matched Cohort Transfer Comparison (X4)", fontweight="bold")
-    ax1.set_xlim(0.0, 1.24)
+    ax1.set_title("(a) Matched Cohort Transfer Comparison (X4)", fontweight="bold", pad=8)
+    ax1.set_xlim(0.0, 1.68)
     for b, rv, mv in zip(b1, rmses, maes):
-        ax1.text(rv + 0.015, b.get_y() + b.get_height() / 2, f"RMSE {rv:.4f} (MAE {mv:.4f})", va="center", fontsize=7.6, fontweight="bold")
+        ax1.text(rv + 0.02, b.get_y() + b.get_height() / 2, f"RMSE {rv:.4f} (MAE {mv:.4f})", va="center", fontsize=7.8, fontweight="bold")
     ax1.grid(axis="x", linestyle=":", alpha=0.5)
 
-    # Panel (b): Uncensored (<8 uM, n=705) vs Right-Censored (8 uM cap, n=936, 57.0%)
     sub_keys = [
         ("1_zero_shot_gdsc_fnn", "Zero-Shot"),
         ("2_ccle_drug_mean", "Drug Mean"),
@@ -404,27 +573,28 @@ def make_fig5_ccle_and_censoring() -> Path:
     ax2.set_xticks(x2)
     ax2.set_xticklabels([l for _, l in sub_keys], rotation=26, ha="right")
     ax2.set_ylabel("Subgroup RMSE on −log₁₀(IC50)")
-    ax2.set_title("(b) CCLE 8 µM Assay-Ceiling Breakdown (X14)", fontweight="bold")
-    ax2.legend(loc="upper right", fontsize=7.6, frameon=True)
+    ax2.set_ylim(0.0, 1.48)
+    ax2.set_title("(b) CCLE 8 µM Assay-Ceiling Breakdown (X14)", fontweight="bold", pad=8)
+    ax2.legend(loc="upper right", fontsize=7.9, frameon=True)
     ax2.grid(axis="y", linestyle=":", alpha=0.5)
 
-    fig.tight_layout()
+    fig.tight_layout(w_pad=3.0)
     p = FIG_DIR / "fig5_q1_ccle_censoring.png"
-    fig.savefig(p, bbox_inches="tight", pad_inches=0.06)
+    fig.savefig(p, bbox_inches="tight", pad_inches=0.08, facecolor="#ffffff")
     plt.close(fig)
     return p
 
 
 def make_fig6_conformal_and_risk() -> Path:
-    """Fig. 6: Disjoint Split-Conformal Coverage Calibration (80/90/95%) & Risk-Coverage Abstention Curves (X10)."""
+    """Fig. 6: Disjoint Split-Conformal Coverage Calibration & Risk-Coverage Abstention Curves (zero bar-label crowding)."""
     _set_rc()
     cov = pd.read_csv(EXP / "X10_conformal" / "x10_conformal_calibration.csv")
     rc = pd.read_csv(EXP / "X10_conformal" / "x10_risk_coverage_curves.csv")
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.2, 4.0))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.0, 4.6))
     noms = [0.80, 0.90, 0.95]
     x = np.arange(len(noms))
-    w = 0.20
+    w = 0.21
 
     def _get(mod, meth):
         s = cov[(cov["model"] == mod) & (cov["method"] == meth)].set_index("nominal_coverage")
@@ -437,53 +607,58 @@ def make_fig6_conformal_and_risk() -> Path:
         ("Conformal Const. (v8 OOF)", _get("BIOVYRA_v8_OOF", "Split_Conformal_Constant_Residual"), "#0f766e"),
     ]
     for i, (lab, vals, col) in enumerate(series):
-        bars = ax1.bar(x + (i - 1.5) * w, vals, width=w, color=col, label=lab, edgecolor="#1e293b", lw=0.5)
+        bars = ax1.bar(x + (i - 1.5) * w, vals, width=w * 0.90, color=col, label=lab, edgecolor="#1e293b", lw=0.5)
         for b, v in zip(bars, vals):
-            ax1.text(b.get_x() + b.get_width() / 2, v + 1.2, f"{v:.1f}%", ha="center", fontsize=6.8, fontweight="bold")
+            # Vertical rotated crisp percentage labels prevent ANY horizontal touching between adjacent bars!
+            ax1.text(b.get_x() + b.get_width() / 2, v + 1.8, f"{v:.1f}%", ha="center", va="bottom", rotation=90, fontsize=7.6, fontweight="bold")
     for idx, nv in enumerate(noms):
-        ax1.plot([idx - 0.43, idx + 0.43], [nv * 100, nv * 100], color="#0f172a", linestyle="--", lw=1.2)
+        ax1.plot([idx - 0.44, idx + 0.44], [nv * 100, nv * 100], color="#0f172a", linestyle="--", lw=1.2)
     ax1.set_xticks(x)
     ax1.set_xticklabels(["80% Nominal", "90% Nominal", "95% Nominal"])
     ax1.set_ylabel("Empirical Held-Out Coverage (%)")
-    ax1.set_ylim(0, 108)
-    ax1.set_title("(a) Disjoint Split-Conformal Interval Coverage", fontweight="bold")
-    ax1.legend(loc="lower right", fontsize=7.4, frameon=True)
+    ax1.set_ylim(0, 132)
+    ax1.set_title("(a) Disjoint Split-Conformal Interval Coverage", fontweight="bold", pad=8)
+    ax1.legend(loc="upper center", ncol=2, fontsize=7.7, frameon=True)
     ax1.grid(axis="y", linestyle=":", alpha=0.5)
 
-    # Panel (b): Risk-Coverage Curves
     for mod, lab, col, mk in (
         ("Serving_FNN_MC_SD", "Online Serving FNN (MC SD, ρ=0.188)", "#2563eb", "o"),
         ("BIOVYRA_v8_Ensemble_SD", "Offline BIOVYRA v8 (Ensemble SD, ρ=0.087)", "#0f766e", "s"),
     ):
         s = rc[rc["model"] == mod].sort_values("coverage_retained_frac", ascending=False)
-        ax2.plot(100.0 * s["coverage_retained_frac"], s["rmse"], marker=mk, lw=2.2, color=col, label=lab)
+        ax2.plot(100.0 * s["coverage_retained_frac"], s["rmse"], marker=mk, lw=2.3, color=col, label=lab)
         for xv, yv in zip(100.0 * s["coverage_retained_frac"], s["rmse"]):
-            ax2.text(xv, yv + 0.005, f"{yv:.3f}", ha="center", fontsize=7.4)
+            ax2.text(xv, yv + 0.006, f"{yv:.3f}", ha="center", fontsize=7.8, fontweight="bold")
     ax2.invert_xaxis()
     ax2.set_xlabel("Retained Test Coverage After Uncertainty Abstention (%)")
     ax2.set_ylabel("Selective Held-Out RMSE (lower is better)")
-    ax2.set_ylim(0.28, 0.45)
-    ax2.set_title("(b) Selective Prediction Risk–Coverage Curves", fontweight="bold")
-    ax2.legend(loc="upper right", fontsize=7.6, frameon=True)
+    ax2.set_ylim(0.28, 0.46)
+    ax2.set_title("(b) Selective Prediction Risk–Coverage Curves", fontweight="bold", pad=8)
+    ax2.legend(loc="upper right", fontsize=8.0, frameon=True)
     ax2.grid(True, linestyle=":", alpha=0.5)
 
-    fig.tight_layout()
+    fig.tight_layout(w_pad=3.0)
     p = FIG_DIR / "fig6_q1_conformal_risk.png"
-    fig.savefig(p, bbox_inches="tight", pad_inches=0.06)
+    fig.savefig(p, bbox_inches="tight", pad_inches=0.08, facecolor="#ffffff")
     plt.close(fig)
     return p
 
 
 def make_fig7_biomarkers_and_fidelity() -> Path:
-    """Fig. 7: 4 Pre-Registered CRISPR Mechanism-Biomarker Cohorts (X12) & Attribution Perturbation Fidelity (X11)."""
+    """Fig. 7: 4 Pre-Registered CRISPR Biomarker Cohorts (X12) & Attribution Fidelity (X11) — zero overlaps."""
     _set_rc()
     bio = pd.read_csv(EXP / "X12_biology" / "x12_preregistered_biomarker_cohorts.csv")
     pert = pd.read_csv(EXP / "X11_explain" / "x11_perturbation_fidelity.csv")
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.2, 4.1))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.0, 4.7))
     x = np.arange(len(bio))
-    w = 0.35
-    short_names = ["Trametinib\n(MAPK, n=102/53)", "Afatinib\n(EGFR/ERBB2, n=56/103)", "Navitoclax\n(BCL2/XL, n=135/17)", "AZD4547\n(FGFR1-3, n=17/136)"]
+    w = 0.34
+    short_names = [
+        "Trametinib\nMAPK\n(n=102 / 53)",
+        "Afatinib\nEGFR/ERBB2\n(n=56 / 103)",
+        "Navitoclax\nBCL2/BCL-XL\n(n=135 / 17)",
+        "AZD4547\nFGFR1–3\n(n=17 / 136)",
+    ]
 
     p_del = bio["pred_delta_mean"].to_numpy()
     p_lo = p_del - bio["pred_delta_ci95_lo"].to_numpy()
@@ -496,45 +671,44 @@ def make_fig7_biomarkers_and_fidelity() -> Path:
     ax1.bar(x + w / 2, m_del, width=w, yerr=[m_lo, m_hi], capsize=3.5, color="#2563eb", label="Measured GDSC Δ", edgecolor="#1e293b", lw=0.5)
     for i, r in bio.iterrows():
         q_str = f"q={r['pred_bh_fdr_q']:.3g}"
-        top_y = max(r["pred_delta_ci95_hi"], r["meas_delta_ci95_hi"]) + 0.05
-        ax1.text(i, top_y, q_str, ha="center", fontsize=7.5, fontweight="bold", color="#0f766e")
+        top_y = max(r["pred_delta_ci95_hi"], r["meas_delta_ci95_hi"]) + 0.055
+        ax1.text(i, top_y, q_str, ha="center", va="bottom", fontsize=8.0, fontweight="bold", color="#0f766e")
     ax1.set_xticks(x)
-    ax1.set_xticklabels(short_names, fontsize=7.8)
+    ax1.set_xticklabels(short_names, fontsize=8.1)
     ax1.set_ylabel("Sensitivity Gain Δ(−log₁₀ IC50): Biomarker+ vs −")
-    ax1.set_ylim(0, 1.38)
-    ax1.set_title("(a) 4 Pre-Registered CRISPR Biomarker Cohorts (X12)", fontweight="bold")
-    ax1.legend(loc="upper left", fontsize=7.5, frameon=True)
+    ax1.set_ylim(0, 1.65)
+    ax1.set_title("(a) 4 Pre-Registered CRISPR Biomarker Cohorts (X12)", fontweight="bold", pad=8)
+    ax1.legend(loc="upper left", fontsize=8.0, frameon=True)
     ax1.grid(axis="y", linestyle=":", alpha=0.5)
 
-    # Panel (b): IG Top-k Perturbation Fidelity (X11)
     ks = pert["k_features_masked"].to_numpy()
     ax2.plot(ks, pert["top_k_mean_abs_delta"], marker="o", lw=2.3, color="#dc2626", label="Top-k |IG| Features Masked")
     ax2.plot(ks, pert["random_k_mean_abs_delta"], marker="s", lw=2.0, color="#64748b", linestyle="--", label="Random-k Features Masked (5-draw avg)")
-    ax2.plot(ks, pert["bottom_k_mean_abs_delta"], marker="^", lw=1.8, color="#0f766e", linestyle=":", label="Bottom-k |IG| Features Masked")
+    ax2.plot(ks, pert["bottom_k_mean_abs_delta"], marker="^", lw=1.9, color="#0f766e", linestyle=":", label="Bottom-k |IG| Features Masked")
     for k, dt, rat in zip(ks, pert["top_k_mean_abs_delta"], pert["fidelity_ratio_top_over_random"]):
-        ax2.text(k, dt + 0.018, f"{rat:.1f}×", ha="center", fontsize=8.0, fontweight="bold", color="#991b1b")
+        ax2.text(k, dt + 0.020, f"{rat:.1f}×", ha="center", fontsize=8.2, fontweight="bold", color="#991b1b")
     ax2.set_xlabel("Number of Features Masked to Training Mean (k)")
     ax2.set_ylabel("Mean Output Shift |f(x) − f(x_masked)|")
-    ax2.set_ylim(0, 0.58)
-    ax2.set_title("(b) Attribution Perturbation Fidelity (N = 200, X11)", fontweight="bold")
-    ax2.legend(loc="lower right", fontsize=7.5, frameon=True)
+    ax2.set_ylim(0, 0.60)
+    ax2.set_title("(b) Attribution Perturbation Fidelity (N = 200, X11)", fontweight="bold", pad=8)
+    # Place legend cleanly in open middle-right band (y ~ 0.25-0.38) where zero curves pass!
+    ax2.legend(loc="center right", bbox_to_anchor=(0.98, 0.48), fontsize=7.9, frameon=True)
     ax2.grid(True, linestyle=":", alpha=0.5)
 
-    fig.tight_layout()
+    fig.tight_layout(w_pad=3.0)
     p = FIG_DIR / "fig7_q1_biomarkers_fidelity.png"
-    fig.savefig(p, bbox_inches="tight", pad_inches=0.06)
+    fig.savefig(p, bbox_inches="tight", pad_inches=0.08, facecolor="#ffffff")
     plt.close(fig)
     return p
 
 
 def make_fig8_ranking_and_lineages() -> Path:
-    """Fig. 8: In Silico Ranking Validation (X13) & Per-Cancer-Lineage Generalization (X9)."""
+    """Fig. 8: In Silico Ranking Validation (X13) & Per-Cancer-Lineage Generalization (X9) — clean legend clearance."""
     _set_rc()
     rk = pd.read_csv(EXP / "X13_ranking" / "x13_insilico_ranking_validation.csv")
     lin = pd.read_csv(EXP / "X09_subgroups" / "x9_cancer_lineage_subgroups.csv")
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.2, 4.1))
-    # Panel (a): Per-Drug Cell-Line Prioritization (removes inter-drug potency!)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.0, 4.7))
     sub_d = rk[rk["ranking_task"] == "Per_Drug_CellLine_Prioritization"].set_index("model")
     m_ord = [
         ("random_baseline", "Random"),
@@ -553,50 +727,50 @@ def make_fig8_ranking_and_lineages() -> Path:
     ax1.set_xticks(x)
     ax1.set_xticklabels([l for _, l in m_ord], rotation=24, ha="right")
     ax1.set_ylabel("Within-Drug Ranking Metric (131 Drugs ≥20 Cells)")
-    ax1.set_title("(a) In Silico Cell-Line Prioritization per Drug (X13)", fontweight="bold")
-    ax1.legend(loc="upper left", fontsize=7.6, frameon=True)
+    ax1.set_ylim(-0.22, 0.92)
+    ax1.set_title("(a) In Silico Cell-Line Prioritization per Drug (X13)", fontweight="bold", pad=8)
+    ax1.legend(loc="upper left", fontsize=8.0, frameon=True)
     ax1.grid(axis="y", linestyle=":", alpha=0.5)
 
-    # Panel (b): Per-Cancer-Lineage RMSE (v8 vs Additive Drug+Cell)
     lin_s = lin.sort_values("v8_rmse")
     y2 = np.arange(len(lin_s))
     ax2.barh(y2 - 0.18, lin_s["v8_rmse"], height=0.35, color="#0f766e", label="BIOVYRA v8 OOF", edgecolor="#1e293b", lw=0.5)
     ax2.barh(y2 + 0.18, lin_s["additive_rmse"], height=0.35, color="#94a3b8", label="Additive Drug+Cell", edgecolor="#1e293b", lw=0.5)
     ax2.set_yticks(y2)
-    ax2.set_yticklabels([f"{r.cancer_lineage} (n={int(r.n_cells)})" for r in lin_s.itertuples()], fontsize=7.7)
+    ax2.set_yticklabels([f"{r.cancer_lineage} (n={int(r.n_cells)})" for r in lin_s.itertuples()], fontsize=8.0)
+    ax2.set_xlim(0.0, 0.78)
     ax2.set_xlabel("Cancer-Lineage OOF RMSE (lower is better)")
-    ax2.set_title("(b) Performance Across 13 Major Cancer Lineages (X9)", fontweight="bold")
-    ax2.legend(loc="lower right", fontsize=7.6, frameon=True)
+    ax2.set_title("(b) Performance Across 13 Major Cancer Lineages (X9)", fontweight="bold", pad=8)
+    ax2.legend(loc="lower right", fontsize=8.0, frameon=True)
     ax2.grid(axis="x", linestyle=":", alpha=0.5)
 
-    fig.tight_layout()
+    fig.tight_layout(w_pad=3.2)
     p = FIG_DIR / "fig8_q1_ranking_lineages.png"
-    fig.savefig(p, bbox_inches="tight", pad_inches=0.06)
+    fig.savefig(p, bbox_inches="tight", pad_inches=0.08, facecolor="#ffffff")
     plt.close(fig)
     return p
 
 
 def make_fig9_parity_and_residuals() -> Path:
-    """Fig. 9: BIOVYRA v8 Parity Density Plot & Exploratory Cross-Compound Sister-Drug Residuals (C8 Reframed)."""
+    """Fig. 9: BIOVYRA v8 Parity Density Plot & Exploratory Cross-Compound Sister-Drug Residuals."""
     _set_rc()
     v8 = pd.read_csv(ROOT / "outputs_v8_local" / "out_of_fold_predictions_v8.csv")
     sis = pd.read_csv(EXP / "X16_sister" / "x16_exploratory_sister_drug_residuals.csv")
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.2, 4.0), gridspec_kw={"width_ratios": [1.05, 1.15]})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.0, 4.5), gridspec_kw={"width_ratios": [1.05, 1.15]})
     yt = v8["actual"].to_numpy()
     yp = v8["pred_v8_super_eb"].to_numpy()
     hb = ax1.hexbin(yt, yp, gridsize=55, cmap="viridis", bins="log", mincnt=1)
     lo, hi = float(min(yt.min(), yp.min())), float(max(yt.max(), yp.max()))
     ax1.plot([lo, hi], [lo, hi], color="#ef4444", linestyle="--", lw=1.3, label="Identity (y = ŷ)")
-    cb = fig.colorbar(hb, ax=ax1, pad=0.02)
-    cb.set_label("log₁₀(Pair Count)", fontsize=8.0)
+    cb = fig.colorbar(hb, ax=ax1, pad=0.025)
+    cb.set_label("log₁₀(Pair Count)", fontsize=8.3)
     ax1.set_xlabel("Measured GDSC −log₁₀(IC50)")
     ax1.set_ylabel("BIOVYRA v8 5×10-Fold OOF Prediction")
-    ax1.set_title("(a) BIOVYRA v8 Parity Density (N = 37,732, R²=0.9196)", fontweight="bold")
-    ax1.legend(loc="upper left", fontsize=7.8)
+    ax1.set_title("(a) BIOVYRA v8 Parity Density (N = 37,732, R²=0.9196)", fontweight="bold", pad=8)
+    ax1.legend(loc="upper left", fontsize=8.0)
     ax1.grid(True, linestyle=":", alpha=0.4)
 
-    # Panel (b): Exploratory Sister-Drug Residual Correlations with 95% CIs (Explicitly NOT Noise Floor!)
     sis_s = sis.sort_values("residual_pearson_r")
     yp2 = np.arange(len(sis_s))
     rs = sis_s["residual_pearson_r"].to_numpy()
@@ -606,14 +780,14 @@ def make_fig9_parity_and_residuals() -> Path:
     ax2.barh(yp2, rs, xerr=[lo_e, hi_e], capsize=3, color=cols, edgecolor="#1e293b", lw=0.6, height=0.62)
     ax2.axvline(0.0, color="#334155", lw=1.0)
     ax2.set_yticks(yp2)
-    ax2.set_yticklabels([f"{r.drug_a} / {r.drug_b} (n={int(r.n_shared_cells)})" for r in sis_s.itertuples()], fontsize=7.7)
+    ax2.set_yticklabels([f"{r.drug_a} / {r.drug_b} (n={int(r.n_shared_cells)})" for r in sis_s.itertuples()], fontsize=8.0)
     ax2.set_xlabel("Exploratory Cross-Compound Residual Pearson r (±95% CI)")
-    ax2.set_title("(b) Exploratory Sister-Drug Residuals (Noise-Floor Claim Withdrawn)", fontweight="bold")
+    ax2.set_title("(b) Exploratory Sister-Drug Residuals\n(Assay Noise-Floor Claim Withdrawn)", fontweight="bold", pad=8)
     ax2.grid(axis="x", linestyle=":", alpha=0.5)
 
-    fig.tight_layout()
+    fig.tight_layout(w_pad=3.4)
     p = FIG_DIR / "fig9_q1_parity_residuals.png"
-    fig.savefig(p, bbox_inches="tight", pad_inches=0.06)
+    fig.savefig(p, bbox_inches="tight", pad_inches=0.08, facecolor="#ffffff")
     plt.close(fig)
     return p
 
@@ -630,7 +804,8 @@ def _png_size(path: Path) -> tuple[int, int]:
 
 
 class IEEEPaperBuilder:
-    def __init__(self) -> None:
+    def __init__(self, *, single_column: bool = False) -> None:
+        self.single_column = single_column
         self.blocks: list[str] = []
         self.media: list[tuple[str, Path]] = []
         self.links: list[tuple[str, str]] = []
@@ -675,6 +850,8 @@ class IEEEPaperBuilder:
         return f'<w:hyperlink r:id="{rid}" w:history="1"><w:r><w:rPr>{"".join(rpr)}</w:rPr><w:t xml:space="preserve">{xml_escape(txt)}</w:t></w:r></w:hyperlink>'
 
     def _section_break(self, cols: int) -> None:
+        if self.single_column:
+            return
         col_xml = '<w:cols w:num="1"/>' if cols == 1 else '<w:cols w:num="2" w:space="360"/>'
         self.blocks.append(
             '<w:p><w:pPr><w:spacing w:before="0" w:after="0"/><w:sectPr>'
@@ -686,22 +863,25 @@ class IEEEPaperBuilder:
         )
 
     def add_title_block(self, title: str, authors: list[tuple[str, str]], affiliation_lines: list[str]) -> None:
+        title_sz = 36 if self.single_column else 40
         self.blocks.append(
-            f'<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="40" w:after="140" w:line="260" w:lineRule="auto"/></w:pPr>'
-            f'{self._run(title, size_half_pt=40, bold=True)}</w:p>'
+            f'<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="40" w:after="140" w:line="265" w:lineRule="auto"/></w:pPr>'
+            f'{self._run(title, size_half_pt=title_sz, bold=True, color="0F172A" if self.single_column else None)}</w:p>'
         )
         total_w = 10440
         col_w = min(4000, total_w // len(authors))
         grid = "".join(f'<w:gridCol w:w="{col_w}"/>' for _ in authors)
         cells = []
+        name_sz = 22 if self.single_column else 20
+        dept_sz = 20 if self.single_column else 18
         for name, dept in authors:
             cells.append(
                 f'<w:tc><w:tcPr><w:tcW w:w="{col_w}" w:type="dxa"/>'
                 f'<w:tcBorders><w:top w:val="none"/><w:bottom w:val="none"/><w:left w:val="none"/><w:right w:val="none"/></w:tcBorders></w:tcPr>'
                 f'<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="15" w:after="15"/></w:pPr>'
-                f'{self._run(name, size_half_pt=20, bold=True)}</w:p>'
+                f'{self._run(name, size_half_pt=name_sz, bold=True)}</w:p>'
                 f'<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="20"/></w:pPr>'
-                f'{self._run(dept, size_half_pt=18, italic=True)}</w:p>'
+                f'{self._run(dept, size_half_pt=dept_sz, italic=True)}</w:p>'
                 f'</w:tc>'
             )
         author_tbl = (
@@ -713,75 +893,116 @@ class IEEEPaperBuilder:
         )
         self.blocks.append(author_tbl)
 
+        aff_sz = 20 if self.single_column else 18
         for idx, line in enumerate(affiliation_lines):
-            after = 140 if idx == len(affiliation_lines) - 1 else 25
+            is_last = idx == len(affiliation_lines) - 1
+            after = 160 if is_last else 25
+            bdr = '<w:pBdr><w:bottom w:val="single" w:sz="8" w:space="8" w:color="0F766E"/></w:pBdr>' if (is_last and self.single_column) else ""
             self.blocks.append(
-                f'<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="{45 if idx == 0 else 0}" w:after="{after}"/></w:pPr>'
-                f'{self._run(line, size_half_pt=18, italic=(idx == 1))}</w:p>'
+                f'<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="{45 if idx == 0 else 0}" w:after="{after}"/>{bdr}</w:pPr>'
+                f'{self._run(line, size_half_pt=aff_sz, italic=(idx == 1))}</w:p>'
             )
-        self._section_break(cols=1)
+        if not self.single_column:
+            self._section_break(cols=1)
 
     def add_abstract(self, abstract_text: str, index_terms: str) -> None:
-        self.blocks.append(
-            f'<w:p><w:pPr><w:jc w:val="both"/><w:spacing w:before="40" w:after="80" w:line="230" w:lineRule="auto"/></w:pPr>'
-            f'{self._run("Abstract—", size_half_pt=18, bold=True, italic=True)}'
-            f'{self._run(abstract_text, size_half_pt=18, bold=False)}</w:p>'
-        )
-        self.blocks.append(
-            f'<w:p><w:pPr><w:jc w:val="both"/><w:spacing w:before="0" w:after="140" w:line="230" w:lineRule="auto"/></w:pPr>'
-            f'{self._run("Index Terms—", size_half_pt=18, bold=True, italic=True)}'
-            f'{self._run(index_terms, size_half_pt=18, bold=False)}</w:p>'
-        )
+        if self.single_column:
+            self.blocks.append(
+                f'<w:p><w:pPr><w:jc w:val="both"/><w:ind w:left="260" w:right="260"/><w:spacing w:before="80" w:after="100" w:line="264" w:lineRule="auto"/></w:pPr>'
+                f'{self._run("Abstract—", size_half_pt=21, bold=True, italic=True)}'
+                f'{self._run(abstract_text, size_half_pt=21, bold=False)}</w:p>'
+            )
+            self.blocks.append(
+                f'<w:p><w:pPr><w:jc w:val="both"/><w:ind w:left="260" w:right="260"/><w:spacing w:before="0" w:after="180" w:line="264" w:lineRule="auto"/></w:pPr>'
+                f'{self._run("Index Terms—", size_half_pt=21, bold=True, italic=True)}'
+                f'{self._run(index_terms, size_half_pt=21, bold=False)}</w:p>'
+            )
+        else:
+            self.blocks.append(
+                f'<w:p><w:pPr><w:jc w:val="both"/><w:spacing w:before="40" w:after="80" w:line="230" w:lineRule="auto"/></w:pPr>'
+                f'{self._run("Abstract—", size_half_pt=18, bold=True, italic=True)}'
+                f'{self._run(abstract_text, size_half_pt=18, bold=False)}</w:p>'
+            )
+            self.blocks.append(
+                f'<w:p><w:pPr><w:jc w:val="both"/><w:spacing w:before="0" w:after="140" w:line="230" w:lineRule="auto"/></w:pPr>'
+                f'{self._run("Index Terms—", size_half_pt=18, bold=True, italic=True)}'
+                f'{self._run(index_terms, size_half_pt=18, bold=False)}</w:p>'
+            )
 
     def add_h1(self, text: str) -> None:
-        self.blocks.append(
-            f'<w:p><w:pPr><w:jc w:val="center"/><w:keepNext/><w:spacing w:before="160" w:after="70"/></w:pPr>'
-            f'{self._run(text, size_half_pt=20, bold=True)}</w:p>'
-        )
+        if self.single_column:
+            self.blocks.append(
+                f'<w:p><w:pPr><w:jc w:val="left"/><w:keepNext/><w:spacing w:before="230" w:after="90"/>'
+                f'<w:pBdr><w:bottom w:val="single" w:sz="6" w:space="4" w:color="0F766E"/></w:pBdr></w:pPr>'
+                f'{self._run(text, size_half_pt=25, bold=True, color="0F172A")}</w:p>'
+            )
+        else:
+            self.blocks.append(
+                f'<w:p><w:pPr><w:jc w:val="center"/><w:keepNext/><w:spacing w:before="160" w:after="70"/></w:pPr>'
+                f'{self._run(text, size_half_pt=20, bold=True)}</w:p>'
+            )
 
     def add_h2(self, text: str) -> None:
-        self.blocks.append(
-            f'<w:p><w:pPr><w:jc w:val="left"/><w:keepNext/><w:spacing w:before="115" w:after="45"/></w:pPr>'
-            f'{self._run(text, size_half_pt=20, bold=False, italic=True)}</w:p>'
-        )
+        if self.single_column:
+            self.blocks.append(
+                f'<w:p><w:pPr><w:jc w:val="left"/><w:keepNext/><w:spacing w:before="155" w:after="65"/></w:pPr>'
+                f'{self._run(text, size_half_pt=22, bold=True, italic=True, color="1E293B")}</w:p>'
+            )
+        else:
+            self.blocks.append(
+                f'<w:p><w:pPr><w:jc w:val="left"/><w:keepNext/><w:spacing w:before="115" w:after="45"/></w:pPr>'
+                f'{self._run(text, size_half_pt=20, bold=False, italic=True)}</w:p>'
+            )
 
     def add_p(self, text: str, *, lead_bold: str | None = None, indent: bool = True, align: str = "both") -> None:
-        ind = '<w:ind w:firstLine="220"/>' if indent else ""
+        sz = 22 if self.single_column else 20
+        line_sp = 276 if self.single_column else 235
+        after_sp = 115 if self.single_column else 65
+        ind = "" if self.single_column else ('<w:ind w:firstLine="220"/>' if indent else "")
         parts = []
         if lead_bold:
-            parts.append(self._run(lead_bold, size_half_pt=20, bold=True))
-        parts.append(self._run(text, size_half_pt=20))
+            parts.append(self._run(lead_bold, size_half_pt=sz, bold=True))
+        parts.append(self._run(text, size_half_pt=sz))
         self.blocks.append(
-            f'<w:p><w:pPr><w:jc w:val="{align}"/>{ind}<w:spacing w:before="0" w:after="65" w:line="235" w:lineRule="auto"/></w:pPr>'
+            f'<w:p><w:pPr><w:jc w:val="{align}"/>{ind}<w:spacing w:before="0" w:after="{after_sp}" w:line="{line_sp}" w:lineRule="auto"/></w:pPr>'
             f'{"".join(parts)}</w:p>'
         )
 
     def add_url_line(self, label: str, url: str) -> None:
+        lbl_sz = 21 if self.single_column else 18
+        lnk_sz = 20 if self.single_column else 17
         self.blocks.append(
-            f'<w:p><w:pPr><w:jc w:val="left"/><w:ind w:left="140"/><w:spacing w:before="15" w:after="25" w:line="220" w:lineRule="auto"/></w:pPr>'
-            f'{self._run(label + ": ", size_half_pt=18, bold=True)}'
-            f'{self._link_run(url, url, size_half_pt=17)}</w:p>'
+            f'<w:p><w:pPr><w:jc w:val="left"/><w:ind w:left="140"/><w:spacing w:before="20" w:after="40" w:line="240" w:lineRule="auto"/></w:pPr>'
+            f'{self._run(label + ": ", size_half_pt=lbl_sz, bold=True)}'
+            f'{self._link_run(url, url, size_half_pt=lnk_sz)}</w:p>'
         )
 
     def add_numbered_item(self, num: int, lead: str, text: str) -> None:
+        sz = 22 if self.single_column else 20
+        line_sp = 272 if self.single_column else 232
+        after_sp = 75 if self.single_column else 48
         self.blocks.append(
-            f'<w:p><w:pPr><w:jc w:val="both"/><w:ind w:left="240" w:hanging="240"/><w:spacing w:before="0" w:after="48" w:line="232" w:lineRule="auto"/></w:pPr>'
-            f'{self._run(f"{num}) ", size_half_pt=20, bold=True)}'
-            f'{self._run(lead, size_half_pt=20, italic=True)}'
-            f'{self._run(text, size_half_pt=20)}</w:p>'
+            f'<w:p><w:pPr><w:jc w:val="both"/><w:ind w:left="280" w:hanging="280"/><w:spacing w:before="0" w:after="{after_sp}" w:line="{line_sp}" w:lineRule="auto"/></w:pPr>'
+            f'{self._run(f"{num}) ", size_half_pt=sz, bold=True)}'
+            f'{self._run(lead, size_half_pt=sz, italic=True)}'
+            f'{self._run(text, size_half_pt=sz)}</w:p>'
         )
 
     def add_equation(self, eq_text: str, eq_num: str) -> None:
+        if self.single_column:
+            tot_w, eq_w, num_w, sz = 9600, 8800, 800, 21
+        else:
+            tot_w, eq_w, num_w, sz = 4860, 4260, 600, 18
         tbl = (
-            '<w:tbl><w:tblPr><w:tblW w:w="4860" w:type="dxa"/><w:jc w:val="center"/>'
+            f'<w:tbl><w:tblPr><w:tblW w:w="{tot_w}" w:type="dxa"/><w:jc w:val="center"/>'
             '<w:tblBorders><w:top w:val="none"/><w:bottom w:val="none"/><w:left w:val="none"/><w:right w:val="none"/>'
             '<w:insideH w:val="none"/><w:insideV w:val="none"/></w:tblBorders></w:tblPr>'
-            '<w:tblGrid><w:gridCol w:w="4260"/><w:gridCol w:w="600"/></w:tblGrid>'
+            f'<w:tblGrid><w:gridCol w:w="{eq_w}"/><w:gridCol w:w="{num_w}"/></w:tblGrid>'
             '<w:tr><w:trPr><w:cantSplit/></w:trPr>'
-            '<w:tc><w:tcPr><w:tcW w:w="4260" w:type="dxa"/></w:tcPr>'
-            f'<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="40" w:after="40"/></w:pPr>{self._run(eq_text, size_half_pt=18, italic=True)}</w:p></w:tc>'
-            '<w:tc><w:tcPr><w:tcW w:w="600" w:type="dxa"/></w:tcPr>'
-            f'<w:p><w:pPr><w:jc w:val="right"/><w:spacing w:before="40" w:after="40"/></w:pPr>{self._run(eq_num, size_half_pt=18)}</w:p></w:tc>'
+            f'<w:tc><w:tcPr><w:tcW w:w="{eq_w}" w:type="dxa"/></w:tcPr>'
+            f'<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="55" w:after="55"/></w:pPr>{self._run(eq_text, size_half_pt=sz, italic=True)}</w:p></w:tc>'
+            f'<w:tc><w:tcPr><w:tcW w:w="{num_w}" w:type="dxa"/></w:tcPr>'
+            f'<w:p><w:pPr><w:jc w:val="right"/><w:spacing w:before="55" w:after="55"/></w:pPr>{self._run(eq_num, size_half_pt=sz)}</w:p></w:tc>'
             '</w:tr></w:tbl>'
         )
         self.blocks.append(tbl)
@@ -790,12 +1011,13 @@ class IEEEPaperBuilder:
         rid = self._next_rid()
         self.media.append((rid, path))
         w_px, h_px = _png_size(path)
-        cx = int(width_inches * 914400)
+        w_in = min(width_inches, 6.75) if self.single_column else width_inches
+        cx = int(w_in * 914400)
         cy = int(cx * (h_px / max(w_px, 1)))
         docpr_id = self._docpr_id
         self._docpr_id += 1
         drawing = (
-            f'<w:p><w:pPr><w:jc w:val="center"/><w:keepNext/><w:spacing w:before="90" w:after="35"/></w:pPr>'
+            f'<w:p><w:pPr><w:jc w:val="center"/><w:keepNext/><w:spacing w:before="110" w:after="45"/></w:pPr>'
             f'<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0">'
             f'<wp:extent cx="{cx}" cy="{cy}"/>'
             f'<wp:effectExtent l="0" t="0" r="0" b="0"/>'
@@ -810,13 +1032,16 @@ class IEEEPaperBuilder:
             f'</wp:inline></w:drawing></w:r></w:p>'
         )
         self.blocks.append(drawing)
+        cap_sz = 19 if self.single_column else 16
+        cap_after = 145 if self.single_column else 105
+        cap_line = 236 if self.single_column else 216
         self.blocks.append(
-            f'<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="105" w:line="216" w:lineRule="auto"/></w:pPr>'
-            f'{self._run(caption, size_half_pt=16)}</w:p>'
+            f'<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="{cap_after}" w:line="{cap_line}" w:lineRule="auto"/></w:pPr>'
+            f'{self._run(caption, size_half_pt=cap_sz)}</w:p>'
         )
 
     def add_figure(self, path: Path, caption: str, *, width_inches: float = 6.7, full_width: bool = True) -> None:
-        if full_width:
+        if full_width and not self.single_column:
             self._section_break(cols=2)
             self._figure_xml(path, caption, width_inches)
             self._section_break(cols=1)
@@ -824,9 +1049,13 @@ class IEEEPaperBuilder:
             self._figure_xml(path, caption, width_inches)
 
     def _table_xml(self, caption: str, headers: list[str], rows: list[list[str]], *, note: str | None, font_half_pt: int, col_widths_twips: list[int], highlight_tags: tuple[str, ...]) -> None:
+        cap_sz = 19 if self.single_column else 16
+        eff_font = max(font_half_pt + 2, 15) if self.single_column else font_half_pt
+        pad_v = 34 if self.single_column else 22
+        pad_h = 58 if self.single_column else 48
         self.blocks.append(
-            f'<w:p><w:pPr><w:jc w:val="center"/><w:keepNext/><w:spacing w:before="90" w:after="40"/></w:pPr>'
-            f'{self._run(caption, size_half_pt=16, bold=True)}</w:p>'
+            f'<w:p><w:pPr><w:jc w:val="center"/><w:keepNext/><w:spacing w:before="120" w:after="45"/></w:pPr>'
+            f'{self._run(caption, size_half_pt=cap_sz, bold=True)}</w:p>'
         )
         tbl_grid = "".join(f'<w:gridCol w:w="{w}"/>' for w in col_widths_twips)
         tr_xml = []
@@ -836,8 +1065,8 @@ class IEEEPaperBuilder:
                 f'<w:tc><w:tcPr><w:tcW w:w="{w}" w:type="dxa"/><w:shd w:val="clear" w:color="auto" w:fill="E8F1F5"/>'
                 f'<w:tcBorders><w:top w:val="single" w:sz="8" w:color="1E293B"/><w:bottom w:val="single" w:sz="6" w:color="1E293B"/>'
                 f'<w:left w:val="none"/><w:right w:val="none"/></w:tcBorders></w:tcPr>'
-                f'<w:p><w:pPr><w:jc w:val="center"/><w:keepNext/><w:spacing w:before="24" w:after="24"/></w:pPr>'
-                f'{self._run(h, size_half_pt=font_half_pt, bold=True)}</w:p></w:tc>'
+                f'<w:p><w:pPr><w:jc w:val="center"/><w:keepNext/><w:spacing w:before="28" w:after="28"/></w:pPr>'
+                f'{self._run(h, size_half_pt=eff_font, bold=True)}</w:p></w:tc>'
             )
         tr_xml.append(f'<w:tr><w:trPr><w:tblHeader/><w:cantSplit/></w:trPr>{"".join(h_cells)}</w:tr>')
         for r_idx, row in enumerate(rows):
@@ -852,29 +1081,30 @@ class IEEEPaperBuilder:
                 c_xml.append(
                     f'<w:tc><w:tcPr><w:tcW w:w="{w}" w:type="dxa"/><w:shd w:val="clear" w:color="auto" w:fill="{fill}"/>'
                     f'<w:tcBorders><w:top w:val="none"/>{bot_border}<w:left w:val="none"/><w:right w:val="none"/></w:tcBorders></w:tcPr>'
-                    f'<w:p><w:pPr><w:jc w:val="{align}"/>{keep_next}<w:spacing w:before="20" w:after="20"/></w:pPr>'
-                    f'{self._run(val, size_half_pt=font_half_pt, bold=is_highlight)}</w:p></w:tc>'
+                    f'<w:p><w:pPr><w:jc w:val="{align}"/>{keep_next}<w:spacing w:before="24" w:after="24"/></w:pPr>'
+                    f'{self._run(val, size_half_pt=eff_font, bold=is_highlight)}</w:p></w:tc>'
                 )
             tr_xml.append(f'<w:tr><w:trPr><w:cantSplit/></w:trPr>{"".join(c_xml)}</w:tr>')
         tbl = (
             f'<w:tbl><w:tblPr><w:tblW w:w="{sum(col_widths_twips)}" w:type="dxa"/><w:jc w:val="center"/>'
-            f'<w:tblCellMar><w:top w:w="22" w:type="dxa"/><w:left w:w="48" w:type="dxa"/><w:bottom w:w="22" w:type="dxa"/><w:right w:w="48" w:type="dxa"/></w:tblCellMar>'
+            f'<w:tblCellMar><w:top w:w="{pad_v}" w:type="dxa"/><w:left w:w="{pad_h}" w:type="dxa"/><w:bottom w:w="{pad_v}" w:type="dxa"/><w:right w:w="{pad_h}" w:type="dxa"/></w:tblCellMar>'
             f'</w:tblPr><w:tblGrid>{tbl_grid}</w:tblGrid>{"".join(tr_xml)}</w:tbl>'
         )
         self.blocks.append(tbl)
         if note:
+            note_sz = 17 if self.single_column else 14
             self.blocks.append(
-                f'<w:p><w:pPr><w:jc w:val="left"/><w:spacing w:before="30" w:after="95" w:line="210" w:lineRule="auto"/></w:pPr>'
-                f'{self._run(note, size_half_pt=14, italic=True, color="334155")}</w:p>'
+                f'<w:p><w:pPr><w:jc w:val="left"/><w:spacing w:before="35" w:after="125" w:line="225" w:lineRule="auto"/></w:pPr>'
+                f'{self._run(note, size_half_pt=note_sz, italic=True, color="334155")}</w:p>'
             )
         else:
-            self.blocks.append('<w:p><w:pPr><w:spacing w:before="0" w:after="75"/></w:pPr></w:p>')
+            self.blocks.append('<w:p><w:pPr><w:spacing w:before="0" w:after="95"/></w:pPr></w:p>')
 
     def add_table(self, caption: str, headers: list[str], rows: list[list[str]], *, note: str | None = None, font_half_pt: int = 13, col_widths_twips: list[int] | None = None, full_width: bool = True, highlight_tags: tuple[str, ...] = ("BIOVYRA v8", "Inductive BIOVYRA", "Joint Cal. (50/50)", "A12/A13")) -> None:
         if col_widths_twips is None:
-            total = 10440 if full_width else 4860
+            total = 10440 if (full_width or self.single_column) else 4860
             col_widths_twips = [total // len(headers)] * len(headers)
-        if full_width:
+        if full_width and not self.single_column:
             self._section_break(cols=2)
             self._table_xml(caption, headers, rows, note=note, font_half_pt=font_half_pt, col_widths_twips=col_widths_twips, highlight_tags=highlight_tags)
             self._section_break(cols=1)
@@ -882,20 +1112,34 @@ class IEEEPaperBuilder:
             self._table_xml(caption, headers, rows, note=note, font_half_pt=font_half_pt, col_widths_twips=col_widths_twips, highlight_tags=highlight_tags)
 
     def add_reference(self, num: int, text: str) -> None:
+        sz = 19 if self.single_column else 16
+        after = 55 if self.single_column else 36
+        line_sp = 240 if self.single_column else 212
         self.blocks.append(
-            f'<w:p><w:pPr><w:jc w:val="left"/><w:ind w:left="300" w:hanging="300"/><w:spacing w:before="0" w:after="36" w:line="212" w:lineRule="auto"/></w:pPr>'
-            f'{self._run(f"[{num}] ", size_half_pt=16, bold=True)}'
-            f'{self._run(text, size_half_pt=16)}</w:p>'
+            f'<w:p><w:pPr><w:jc w:val="left"/><w:ind w:left="340" w:hanging="340"/><w:spacing w:before="0" w:after="{after}" w:line="{line_sp}" w:lineRule="auto"/></w:pPr>'
+            f'{self._run(f"[{num}] ", size_half_pt=sz, bold=True)}'
+            f'{self._run(text, size_half_pt=sz)}</w:p>'
         )
 
     def save(self, out_path: Path) -> None:
         out_path.parent.mkdir(parents=True, exist_ok=True)
-        body_xml = "".join(self.blocks) + (
-            '<w:sectPr><w:type w:val="continuous"/>'
-            '<w:pgSz w:w="12240" w:h="15840"/>'
-            '<w:pgMar w:top="1080" w:right="900" w:bottom="1080" w:left="900" w:header="720" w:footer="720" w:gutter="0"/>'
-            '<w:cols w:num="2" w:space="360"/></w:sectPr>'
-        )
+        if self.single_column:
+            final_sect = (
+                '<w:sectPr>'
+                '<w:pgSz w:w="12240" w:h="15840"/>'
+                '<w:pgMar w:top="1080" w:right="900" w:bottom="1080" w:left="900" w:header="720" w:footer="720" w:gutter="0"/>'
+                '<w:cols w:num="1"/></w:sectPr>'
+            )
+            default_sz = "22"
+        else:
+            final_sect = (
+                '<w:sectPr><w:type w:val="continuous"/>'
+                '<w:pgSz w:w="12240" w:h="15840"/>'
+                '<w:pgMar w:top="1080" w:right="900" w:bottom="1080" w:left="900" w:header="720" w:footer="720" w:gutter="0"/>'
+                '<w:cols w:num="2" w:space="360"/></w:sectPr>'
+            )
+            default_sz = "20"
+        body_xml = "".join(self.blocks) + final_sect
         document_xml = (
             '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
             '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" '
@@ -926,7 +1170,7 @@ class IEEEPaperBuilder:
             '<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
             '<w:docDefaults><w:rPrDefault><w:rPr>'
             '<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>'
-            '<w:sz w:val="20"/><w:szCs w:val="20"/>'
+            f'<w:sz w:val="{default_sz}"/><w:szCs w:val="{default_sz}"/>'
             '</w:rPr></w:rPrDefault></w:docDefaults>'
             '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style>'
             '</w:styles>'
@@ -986,7 +1230,7 @@ def build_paper() -> None:
     x16_sis = pd.read_csv(EXP / "X16_sister" / "x16_exploratory_sister_drug_residuals.csv")
     m40 = json.loads((EXP / "X15_latency" / "m40_latency_benchmark.json").read_text(encoding="utf-8"))
 
-    # Generate all 9 300-DPI figures
+    # Generate all 9 300-DPI figures once
     f1 = make_fig1_architecture()
     f2 = make_fig2_matched_baselines()
     f3 = make_fig3_controlled_ablation()
@@ -997,7 +1241,24 @@ def build_paper() -> None:
     f8 = make_fig8_ranking_and_lineages()
     f9 = make_fig9_parity_and_residuals()
 
-    doc = IEEEPaperBuilder()
+    for single_col, target_path, mode_label in (
+        (False, OUT_DOCX, "IEEE 2-COLUMN"),
+        (True, OUT_DOCX_SINGLE, "SINGLE-COLUMN"),
+    ):
+        _build_docx_variant(
+            single_column=single_col,
+            out_path=target_path,
+            mode_label=mode_label,
+            figs=(f1, f2, f3, f4, f5, f6, f7, f8, f9),
+            data=(x5, x3, x1, x7, x2, a9, x4, x14_sum, x14_cen, x14_q, x6, x8, x9_wd, x9_lin, x10_cov, x10_rc, x11_sum, x11_pert, x11_san, x12_bio, x12_hsc, x13_rk, x16_sis, m40),
+        )
+
+
+def _build_docx_variant(*, single_column: bool, out_path: Path, mode_label: str, figs: tuple[Path, ...], data: tuple) -> None:
+    f1, f2, f3, f4, f5, f6, f7, f8, f9 = figs
+    (x5, x3, x1, x7, x2, a9, x4, x14_sum, x14_cen, x14_q, x6, x8, x9_wd, x9_lin, x10_cov, x10_rc, x11_sum, x11_pert, x11_san, x12_bio, x12_hsc, x13_rk, x16_sis, m40) = data
+
+    doc = IEEEPaperBuilder(single_column=single_column)
     doc.add_title_block(
         "BIOVYRA: Multi-Kernel Pathway-Enriched Ensemble Modeling and Source-Calibrated Adaptation for Cancer Drug Sensitivity Prediction",
         [
@@ -1566,8 +1827,8 @@ def build_paper() -> None:
     for i, r in enumerate(refs, start=1):
         doc.add_reference(i, r)
 
-    doc.save(OUT_DOCX)
-    print(f"[Q1 PAPER BUILT] Saved {OUT_DOCX} ({OUT_DOCX.stat().st_size / 1024:.1f} KB) with 9 300-DPI figures and 8 tables.")
+    doc.save(out_path)
+    print(f"[Q1 PAPER BUILT - {mode_label}] Saved {out_path} ({out_path.stat().st_size / 1024:.1f} KB) with 9 300-DPI figures and 8 tables.")
 
 
 if __name__ == "__main__":

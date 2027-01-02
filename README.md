@@ -83,7 +83,7 @@ Run all `123` automated functional tests:
 python -m unittest discover -s tests -q
 ```
 
-Reproduce the complete Q1 experimental audit suite (`X1–X16`, `A1–A14`), manuscript (`docs/Biovyra_IEEE_Research_Paper.docx`), and point-by-point reviewer response (`docs/BIOVYRA_Point_by_Point_Reviewer_Response.docx`):
+Reproduce the complete Q1 experimental audit suite (`X1–X16`, `A1–A14`), manuscripts (`docs/Biovyra_IEEE_Research_Paper.docx` and `docs/Biovyra_Single_Column_Research_Paper.docx`), and point-by-point reviewer response (`docs/BIOVYRA_Point_by_Point_Reviewer_Response.docx`):
 ```powershell
 python scripts/q1_phase1_identity_and_leakage.py
 python scripts/q1_phase2_baselines_and_ablation.py
@@ -100,7 +100,7 @@ python scripts/generate_reviewer_response.py
 
 ## Repository Artifacts & Upstream Licensing
 
-- `docs/Biovyra_IEEE_Research_Paper.docx` & `docs/paper_figures_q1/fig1..fig9.png` — Q1-revised manuscript & 9 300-DPI figures.
+- `docs/Biovyra_IEEE_Research_Paper.docx` (2-column IEEE) & `docs/Biovyra_Single_Column_Research_Paper.docx` (1-column journal copy) + `docs/paper_figures_q1/fig1..fig9.png` — Q1-revised manuscripts & 9 visually verified 300-DPI figures.
 - `docs/BIOVYRA_Point_by_Point_Reviewer_Response.docx` — Complete point-by-point response letter mapping `C1–C10`, `M1–M47`, `N1–N16`, `X1–X16`, and `A1–A14`.
 - `experiments/X01_matched/` through `experiments/X16_sister/` — Complete auditable CSV/JSON evidence manifests.
 - `app_data/pathdsp_core.zip` & `app_data/pathdsp_v7_bio_bundle.zip` — Derived processed feature packages (raw multi-hundred-MB upstream DepMap/GDSC/CCLE CSVs exceed GitHub's 100 MB limit and remain governed by their respective upstream public licenses: PathDSP MIT, Broad DepMap CC-BY-4.0, GDSC/Sanger, MSigDB).

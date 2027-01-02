@@ -81,7 +81,7 @@ class ResponseDocBuilder:
             trs.append(f'<w:tr><w:trPr><w:cantSplit/></w:trPr>{"".join(cells)}</w:tr>')
         tbl = (
             f'<w:tbl><w:tblPr><w:tblW w:w="{sum(col_widths)}" w:type="dxa"/><w:jc w:val="center"/>'
-            f'<w:tblCellMar><w:top w:w="30" w:type="dxa"/><w:left w:w="65" w:type="dxa"/><w:bottom w:w="30" w:type="dxa"/><w:right w:w="65" w:type="dxa"/></w:tblCellMar>'
+            f'<w:tblCellMar><w:top w:w="45" w:type="dxa"/><w:left w:w="80" w:type="dxa"/><w:bottom w:w="45" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar>'
             f'</w:tblPr><w:tblGrid>{grid}</w:tblGrid>{"".join(trs)}</w:tbl>'
         )
         self.blocks.append(tbl)
@@ -123,7 +123,7 @@ def build_response() -> None:
     doc.add_title(
         "BIOVYRA: Point-by-Point Response to Q1 Peer-Review Report",
         "Complete Scientific Revision, Executed Experimental Evidence (X1–X16, A1–A14), & Claim Audit",
-        "Authors: R. Vaishnavi Naga Sai & A.V.S. Sharvani (Dept. of CSE, Keshav Memorial Engineering College) | Revised Manuscript: docs/Biovyra_IEEE_Research_Paper.docx",
+        "Authors: R. Vaishnavi Naga Sai & A.V.S. Sharvani (Dept. of CSE, Keshav Memorial Engineering College) | Revised Manuscripts: docs/Biovyra_IEEE_Research_Paper.docx (2-Column IEEE) & docs/Biovyra_Single_Column_Research_Paper.docx (1-Column Journal Copy)",
     )
 
     doc.add_h1("1. Executive Summary of Major Revision & Formal Claim Withdrawals")
@@ -203,7 +203,7 @@ def build_response() -> None:
         ["N1–N3", "Method-focused title, lean abstract, remove promotional terms ('Champion', 'strictly improving')", "Completed — Neutral scientific title & wording throughout manuscript and app UI."],
         ["N4–N6", "Define all abbreviations on first use, define math indices, standardize units", "Completed — All abbreviations defined; Eqs. (1)–(6) fully indexed; −log10(IC50)/μM standardized."],
         ["N7–N8", "Separate Results and Discussion; move RQs before Results", "Completed — RQ1–RQ5 in Sec. I-B; Sec. V (Results) and Sec. VI (Discussion) strictly separated."],
-        ["N9–N12", "Larger figure fonts, standardized table precision, fix 122 vs 123 tests in Fig. 1, legible Fig. 9", "Completed — All 9 figures regenerated at 300 DPI with crisp typography; Fig. 1 reports 123 tests."],
+        ["N9–N12", "Larger figure fonts, clear non-congested Fig. 1, standardized table precision, 123 tests, 1-col & 2-col copies", "Completed — Fig. 1 completely redesigned with generous card spacing and crisp headers; all 9 figures (Figs. 1–9) regenerated at 300 DPI and individually visually inspected for zero text overlaps; provided both 2-column IEEE (Biovyra_IEEE_Research_Paper.docx) and 1-column (Biovyra_Single_Column_Research_Paper.docx) copies."],
         ["N13–N16", "Reference formatting, DeepDSC full metadata, CRediT roles, author info", "Completed — Ref [6] DeepDSC updated to vol. 18, no. 2, pp. 575–582, 2021 (Epub 2019); Sec. VIII adds CRediT."],
         ["X1–X14, X16", "Core experimental & statistical program (X1–X14) + sister-drug audit (X16)", "Completed — 100% executed on real data with saved CSV/JSON evidence under experiments/X01..X16/."],
         ["X15 (Rec.)", "Independent third dataset (CTRP / PRISM with harmonized endpoints)", "Deferred (Explicitly Disclosed) — Documented transparently in Sec. VI-A Limitation #7 as future work rather than fabricating or using unharmonized AUC endpoints."],
